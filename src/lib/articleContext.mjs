@@ -7,13 +7,15 @@
 /** Palabras por minuto para el tiempo de lectura aproximado (configurable y visible en la UI como «aprox.»). */
 export const READING_WORDS_PER_MINUTE = 200;
 
-const NAMED_ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“' };
+const NAMED_ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“',
+  aacute: 'á', eacute: 'é', iacute: 'í', oacute: 'ó', uacute: 'ú', ntilde: 'ñ', uuml: 'ü',
+  Aacute: 'Á', Eacute: 'É', Iacute: 'Í', Oacute: 'Ó', Uacute: 'Ú', Ntilde: 'Ñ', iquest: '¿', iexcl: '¡' };
 
 export function decodeEntities(text) {
   return String(text ?? '')
     .replace(/&#(\d+);/g, (_m, n) => String.fromCodePoint(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_m, n) => String.fromCodePoint(parseInt(n, 16)))
-    .replace(/&([a-z]+);/gi, (m, name) => NAMED_ENTITIES[name.toLowerCase()] ?? m);
+    .replace(/&([a-z]+);/gi, (m, name) => NAMED_ENTITIES[name] ?? NAMED_ENTITIES[name.toLowerCase()] ?? m);
 }
 
 export const htmlToText = (html) =>
@@ -164,18 +166,29 @@ export function resolvePublishedDate(cmsDate, contentHtml) {
   return { trusted: Boolean(cms) && conflicts.length === 0, date: cms, conflicts };
 }
 
-/** Prompt inicial (spec §5.2). Solo título y URL canónica públicos; el usuario puede editarlo antes de copiar. */
+/**
+ * Prompt que se copia al elegir un asistente. Solo lleva el título y la URL canónica públicos del post
+ * desde el que se hace clic, más un espacio para que la persona describa su necesidad en el asistente
+ * (con aviso de no incluir datos sensibles). Pide revisar el artículo y si su escenario coincide con esa necesidad.
+ */
 export function buildReviewPrompt(title, canonicalUrl) {
-  return (
-    `Revisa este artículo público de Creativos Espacios: ${decodeEntities(title).replace(/<[^>]*>/g, '').trim()} — ${canonicalUrl}. ` +
-    'Analiza solo el artículo enlazado. Resume la idea principal; distingue lo que el artículo afirma explícitamente de tus inferencias; ' +
-    'señala afirmaciones técnicas que necesiten fuente, fecha o contexto; identifica contradicciones internas o datos que no alcanzan ' +
-    'para concluir; y propone preguntas neutrales que ayudarían al lector a evaluar el tema. ' +
+  const cleanTitle = decodeEntities(title).replace(/<[^>]*>/g, '').trim();
+  return [
+    `Lee este artículo de Creativos Espacios: ${cleanTitle} — ${canonicalUrl}`,
+    '',
+    'Mi situación o necesidad es:',
+    '[describe aquí para qué necesitas el espacio, dónde, por cuánto tiempo y qué te preocupa. No incluyas datos personales, nombres de clientes, cotizaciones ni planos.]',
+    '',
+    'Ayúdame a revisarlo: 1) resume la idea principal del artículo y distingue lo que afirma explícitamente de tus inferencias; ' +
+      '2) dime si el escenario que describe el artículo coincide con mi situación: qué partes aplican, cuáles no y qué información me falta para saberlo; ' +
+      '3) señala afirmaciones técnicas que necesiten fuente, fecha o contexto; ' +
+      '4) sugiere preguntas neutrales que debería hacer antes de decidir, incluida la opción de comparar con otros proveedores o no hacer nada por ahora.',
+    '',
     'No inventes especificaciones, precios, existencias ni condiciones comerciales. ' +
-    'No certifiques diseño estructural, cargas, seguridad, cumplimiento normativo, capacidad de almacenamiento ni viabilidad de un proyecto. ' +
-    'No interpretes esta revisión como cotización, dictamen de ingeniería ni respaldo de Creativos Espacios. ' +
-    'Si no puedes acceder al artículo exacto, dilo con claridad y no infieras el contenido.'
-  );
+      'No certifiques diseño estructural, cargas, seguridad, cumplimiento normativo, capacidad de almacenamiento ni viabilidad de un proyecto. ' +
+      'Esta revisión no es una cotización, un dictamen de ingeniería ni un respaldo de Creativos Espacios. ' +
+      'Si no puedes abrir el artículo exacto, dilo con claridad y no infieras su contenido.',
+  ].join('\n');
 }
 
 /** Destinos oficiales (solo el sitio del asistente; sin prompt en la URL). */

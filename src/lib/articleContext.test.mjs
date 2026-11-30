@@ -69,14 +69,17 @@ test('fecha: sin <time> en el contenido, el campo del CMS basta; sin campo, no h
   assert.equal(resolvePublishedDate(undefined, '<p>x</p>').trusted, false);
 });
 
-test('prompt: incluye título (sin HTML ni entidades) y canonical exacta, sin datos adicionales', () => {
+test('prompt: título limpio y URL canónica del post, espacio para la necesidad y pregunta de coincidencia', () => {
   const url = 'https://creativosespacios.mx/blog/x/';
   const p = buildReviewPrompt('¿Qué es el almac&eacute;n? &#8211; <b>Guía</b>', url);
-  assert.ok(p.includes(`— ${url}.`));
-  assert.ok(p.includes('Guía'));
-  assert.doesNotMatch(p, /<|&#8211;/);
+  assert.ok(p.startsWith('Lee este artículo de Creativos Espacios: ¿Qué es el almacén? – Guía — https://creativosespacios.mx/blog/x/\n'));
+  assert.doesNotMatch(p, /<|&#8211;|rauvia/i);
+  assert.match(p, /Mi situación o necesidad es:/);
+  assert.match(p, /No incluyas datos personales, nombres de clientes, cotizaciones ni planos/);
+  assert.match(p, /coincide con mi situación/);
   assert.match(p, /No certifiques diseño estructural/);
-  assert.match(p, /Si no puedes acceder al artículo exacto/);
+  assert.match(p, /Si no puedes abrir el artículo exacto/);
+  assert.equal((p.match(/https?:\/\//g) || []).length, 1); // solo la URL del post
 });
 
 test('asistentes: solo HTTPS oficiales, sin parámetros ni prompt en la URL', () => {

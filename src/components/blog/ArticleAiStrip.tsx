@@ -21,13 +21,41 @@ export const ArticleAiStrip: React.FC<Props> = ({ title, canonicalUrl }) => {
 
   useEffect(() => setCopy({ state: 'idle' }), [canonicalUrl]);
 
-  const copyPrompt = async (who: string) => {
-    // El enlace abre el asistente en otra pestaña; la copia nunca bloquea esa apertura.
+  /**
+   * Copia síncrona dentro del clic, antes de que el navegador abra la pestaña del asistente.
+   * La API asíncrona (navigator.clipboard) falla en Chrome si la página pierde el foco al abrirse
+   * la pestaña nueva, y el portapapeles se queda con lo que el usuario tenía antes.
+   */
+  const copyPrompt = (who: string) => {
+    const text = buildReviewPrompt(title, canonicalUrl);
+    let ok = false;
+    const active = document.activeElement as HTMLElement | null;
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;';
+    document.body.appendChild(area);
     try {
-      if (!navigator.clipboard?.writeText || !window.isSecureContext) throw new Error('clipboard unavailable');
-      await navigator.clipboard.writeText(buildReviewPrompt(title, canonicalUrl));
-      setCopy({ state: 'copied', who });
+      area.select();
+      area.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
     } catch {
+      ok = false;
+    } finally {
+      area.remove();
+      active?.focus({ preventScroll: true });
+    }
+    if (ok) {
+      setCopy({ state: 'copied', who });
+      return;
+    }
+    // Respaldo: API asíncrona (puede fallar si la pestaña ya perdió el foco).
+    if (navigator.clipboard?.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(
+        () => setCopy({ state: 'copied', who }),
+        () => setCopy({ state: 'failed', who }),
+      );
+    } else {
       setCopy({ state: 'failed', who });
     }
   };
@@ -44,7 +72,7 @@ export const ArticleAiStrip: React.FC<Props> = ({ title, canonicalUrl }) => {
               href={a.url}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => void copyPrompt(a.name)}
+              onClick={() => copyPrompt(a.name)}
               data-assistant={a.id}
             >
               <AssistantLogo id={a.id} />
