@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
-import { canonicalPath, canonicalUrl, CANONICAL_ORIGIN } from '../../../src/lib/canonicalUrl.mjs';
+import { canonicalUrl } from '../../../src/lib/canonicalUrl.mjs';
+import { OFFICE_SERVICE_ID, officeModelListSchema, officeServiceSchema } from '../../../src/lib/officeCatalog.mjs';
 
 export function generateJSONLD(knowledge, outDir) {
   const schemaDir = path.join(outDir, 'ai', 'schema');
@@ -15,7 +16,7 @@ export function generateJSONLD(knowledge, outDir) {
   const offerCatalog = {
     "@type": "OfferCatalog",
     "name": "Catálogo de Servicios",
-    "itemListElement": knowledge.services.map(s => ({
+    "itemListElement": knowledge.services.filter(s => s.id !== OFFICE_SERVICE_ID).map(s => ({
       "@type": "Offer",
       "itemOffered": {
         "@type": "Service",
@@ -64,4 +65,17 @@ export function generateJSONLD(knowledge, outDir) {
   };
 
   fs.writeFileSync(path.join(schemaDir, 'services.jsonld'), JSON.stringify(servicesJSONLD, null, 2));
+
+  const officeService = knowledge.services.find(service => service.id === OFFICE_SERVICE_ID);
+  if (officeService) {
+    const coverage = knowledge.coverage.filter(area => officeService.coverageIds.includes(area.id));
+    const officeSchema = {
+      '@context': 'https://schema.org',
+      '@graph': [
+        officeServiceSchema(officeService, coverage),
+        officeModelListSchema(officeService, knowledge['office-models'], org.name),
+      ],
+    };
+    fs.writeFileSync(path.join(schemaDir, 'office-models.jsonld'), JSON.stringify(officeSchema, null, 2));
+  }
 }

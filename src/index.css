@@ -279,6 +279,9 @@
     opacity: 0.08;
     transform: translate3d(0, 22px, 0);
   }
+  [data-office-landing] .reveal-pending {
+    opacity: 1;
+  }
   .reveal-in {
     transition: opacity var(--motion-enter) var(--ease-out), transform var(--motion-enter) var(--ease-out);
     transition-delay: var(--reveal-delay, 0ms);
@@ -350,6 +353,7 @@ main .card-industrial:hover svg.lucide.icon-badge {
 
 /* Fotografías: entrada suave al aparecer (nunca parten de transparencia total) */
 main img:not(.reveal-pending):not(.reveal-in) { animation: img-enter var(--motion-enter) var(--ease-out) backwards; }
+[data-office-landing] main header img:not(.reveal-pending):not(.reveal-in) { animation: none; }
 @keyframes img-enter { from { opacity: 0.45; } to { opacity: 1; } }
 
 /* Barra de progreso de lectura */

@@ -1,11 +1,25 @@
+import { resolveOfficeFaq } from '../../../src/lib/officeCatalog.mjs';
+
 export function resolveRelationships(knowledge) {
-  // We can build lookup maps here if needed
-  return knowledge;
+  const models = knowledge['office-models'];
+  const withOfficeModels = (collection, matches) => collection.map(item => {
+    const officeModelIds = models.filter(model => matches(model, item.id)).map(model => model.id);
+    return officeModelIds.length ? { ...item, officeModelIds } : item;
+  });
+  return {
+    ...knowledge,
+    services: withOfficeModels(knowledge.services, (model, id) => model.serviceId === id),
+    configurations: withOfficeModels(knowledge.configurations, (model, id) => model.configurationIds.includes(id)),
+    'use-cases': withOfficeModels(knowledge['use-cases'], (model, id) => model.useCaseIds.includes(id)),
+    intents: withOfficeModels(knowledge.intents, (model, id) => model.intentIds.includes(id)),
+    faq: knowledge.faq.map(entry => resolveOfficeFaq(entry, models)),
+  };
 }
 
 export function filterPublicationScope(knowledge) {
   // Remove items that shouldn't be public
   const publicKnowledge = { ...knowledge };
+  publicKnowledge['office-models'] = knowledge['office-models'].filter(model => model.publicationStatus === 'public');
   
   if (publicKnowledge.intents) {
     publicKnowledge.intents = publicKnowledge.intents.filter(i => i.status === 'published' && i.visibility !== 'internal');
@@ -81,12 +95,25 @@ export function buildKnowledgeGraph(knowledge, fingerprint) {
     if (s.useCaseIds) s.useCaseIds.forEach(uId => addEdge(s.id, uId, 'supportsUseCase'));
     if (s.industryIds) s.industryIds.forEach(iId => addEdge(s.id, iId, 'servesIndustry'));
     if (s.coverageIds) s.coverageIds.forEach(cId => addEdge(s.id, cId, 'servesArea'));
+    s.officeModelIds?.forEach(id => addEdge(s.id, id, 'supports'));
+    s.relatedServiceIds?.forEach(id => addEdge(s.id, id, 'relatedService'));
   });
 
   // Products
   knowledge.products.forEach(p => {
     addNode(p, 'Product');
     if (p.useCaseIds) p.useCaseIds.forEach(uId => addEdge(p.id, uId, 'supportsUseCase'));
+  });
+
+  knowledge['office-models'].forEach(model => {
+    addNode(model, 'OfficeModel');
+    addEdge(model.id, model.baseProductId, 'basedOnContainer');
+    model.configurationIds.forEach(id => addEdge(model.id, id, 'hasConfiguration'));
+    model.useCaseIds.forEach(id => addEdge(model.id, id, 'supportsUseCase'));
+    model.industryIds.forEach(id => addEdge(model.id, id, 'appliesToIndustry'));
+    model.coverageIds.forEach(id => addEdge(model.id, id, 'appliesTo'));
+    model.sourceIds.forEach(id => addEdge(model.id, id, 'supportedBy'));
+    model.claimIds.forEach(id => addEdge(model.id, id, 'describedBy'));
   });
 
   // Configurations
@@ -101,6 +128,9 @@ export function buildKnowledgeGraph(knowledge, fingerprint) {
     if (u.supportedProductIds) {
       u.supportedProductIds.forEach(pId => addEdge(u.id, pId, 'isSupportedByProduct'));
     }
+    u.baseProductIds?.forEach(id => addEdge(u.id, id, 'canBeAdaptedFrom'));
+    u.industryIds?.forEach(id => addEdge(u.id, id, 'appliesToIndustry'));
+    u.sourceIds?.forEach(id => addEdge(u.id, id, 'supportedBy'));
   });
   
   // Industries
@@ -176,6 +206,7 @@ export function buildKnowledgeGraph(knowledge, fingerprint) {
     if (i.coverageIds) i.coverageIds.forEach(cId => addEdge(i.id, cId, 'appliesTo'));
     if (i.sourceIds) i.sourceIds.forEach(sId => addEdge(i.id, sId, 'supportedBy'));
     if (i.commercialPolicyIds) i.commercialPolicyIds.forEach(pId => addEdge(i.id, pId, 'governedBy'));
+    i.officeModelIds?.forEach(id => addEdge(i.id, id, 'mayUseOfficeModel'));
   });
 
   // PriceBook

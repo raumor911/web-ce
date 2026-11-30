@@ -53,11 +53,11 @@
   },
   {
     "id": "intent:site-supervision-space",
-    "name": "Espacio para supervisión de obra",
-    "description": "Habilitar un espacio de trabajo en sitio para la dirección y control de proyectos.",
-    "goal": "Control y dirección en campo",
-    "need": "Oficina en terreno",
-    "transactionStage": "exploration",
+    "name": "Oficina administrativa para obra",
+    "description": "Habilitar un espacio para supervisión y coordinación de obra.",
+    "goal": "Habilitar un espacio para supervisión y coordinación de obra",
+    "need": "Oficina de campo para el equipo de obra",
+    "transactionStage": "selection",
     "useCaseIds": [
       "usecase:site-supervision"
     ],
@@ -72,15 +72,20 @@
       "industry:infrastructure"
     ],
     "exampleExpressions": [
-      "Oficina para residente de obra",
-      "Espacio para arquitectos en proyecto",
-      "Caseta para reuniones de avance"
+      "Oficina administrativa para obra",
+      "Oficina modular para supervisión de obra en CDMX"
     ],
     "sourceIds": [
-      "source:solutions-oficinas"
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
     ],
     "status": "published",
-    "visibility": "public"
+    "visibility": "public",
+    "canonicalPath": "/oficina-para-supervision-de-obra-cdmx",
+    "coverageIds": [
+      "coverage:cdmx",
+      "coverage:zmvm"
+    ]
   },
   {
     "id": "intent:need-container-warehouse",
@@ -131,10 +136,10 @@
   },
   {
     "id": "intent:need-mobile-office",
-    "name": "Necesidad de oficina móvil",
-    "description": "Habilitar un espacio de trabajo acondicionado y reubicable para funciones administrativas.",
-    "goal": "Establecer un punto de trabajo funcional en cualquier ubicación",
-    "need": "Espacio administrativo reubicable",
+    "name": "Necesidad de oficina móvil en CDMX",
+    "description": "Encontrar una oficina móvil en contenedor en CDMX.",
+    "goal": "Encontrar una oficina móvil en contenedor en CDMX",
+    "need": "Espacio de trabajo reubicable",
     "transactionStage": "exploration",
     "useCaseIds": [
       "usecase:mobile-office"
@@ -144,11 +149,24 @@
     ],
     "exampleExpressions": [
       "Necesito una oficina móvil en CDMX",
-      "Contenedor acondicionado para oficina",
-      "Espacio de trabajo temporal en planta"
+      "Dónde rentar una oficina móvil en CDMX",
+      "Oficina móvil en contenedor marítimo",
+      "Oficina modular para obra en CDMX",
+      "Oficina reubicable para planta",
+      "Caseta de oficina con baño",
+      "Oficina móvil con aire acondicionado"
     ],
     "status": "published",
-    "visibility": "public"
+    "visibility": "public",
+    "canonicalPath": "/oficinas-moviles-cdmx",
+    "coverageIds": [
+      "coverage:cdmx",
+      "coverage:zmvm"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-moviles-cdmx"
+    ]
   },
   {
     "id": "intent:container-one-trip-sale",
@@ -334,6 +352,235 @@
     ],
     "sourceIds": [
       "source:proyectos-realizados"
+    ],
+    "status": "published",
+    "visibility": "public"
+  },
+  {
+    "id": "intent:office-rental",
+    "name": "Renta de oficina móvil en CDMX",
+    "description": "Consultar una oficina en renta según plazo y disponibilidad.",
+    "goal": "Consultar una oficina en renta según plazo y disponibilidad",
+    "need": "Espacio temporal de trabajo",
+    "canonicalPath": "/oficinas-moviles-cdmx",
+    "transactionStage": "transactional",
+    "useCaseIds": [
+      "usecase:temporary-office"
+    ],
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "exampleExpressions": [
+      "Renta de oficinas móviles en CDMX",
+      "Dónde rentar una oficina móvil en CDMX"
+    ],
+    "coverageIds": [
+      "coverage:cdmx",
+      "coverage:zmvm"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-moviles-cdmx"
+    ],
+    "status": "published",
+    "visibility": "public"
+  },
+  {
+    "id": "intent:office-purchase",
+    "name": "Compra de oficina móvil en CDMX",
+    "description": "Cotizar una oficina modular para uso recurrente.",
+    "goal": "Cotizar una oficina modular para uso recurrente",
+    "need": "Oficina acondicionada en propiedad",
+    "canonicalPath": "/oficinas-moviles-cdmx",
+    "transactionStage": "transactional",
+    "useCaseIds": [
+      "usecase:mobile-office"
+    ],
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "exampleExpressions": [
+      "Comprar oficina móvil en CDMX",
+      "Venta de casetas de oficina en contenedor"
+    ],
+    "coverageIds": [
+      "coverage:cdmx",
+      "coverage:zmvm"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-moviles-cdmx"
+    ],
+    "status": "published",
+    "visibility": "public"
+  },
+  {
+    "id": "intent:office-rent-vs-buy",
+    "name": "Comparar renta y compra de oficina móvil",
+    "description": "Evaluar modalidad según duración, recurrencia y acondicionamiento.",
+    "goal": "Evaluar modalidad según duración, recurrencia y acondicionamiento",
+    "need": "Comparación de alternativas comerciales",
+    "canonicalPath": "/oficinas-moviles-cdmx",
+    "transactionStage": "comparison",
+    "useCaseIds": [
+      "usecase:mobile-office",
+      "usecase:temporary-office"
+    ],
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "exampleExpressions": [
+      "¿Conviene comprar o rentar una oficina móvil?",
+      "Comparar renta y venta de oficinas modulares"
+    ],
+    "coverageIds": [
+      "coverage:cdmx",
+      "coverage:zmvm"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-moviles-cdmx"
+    ],
+    "status": "published",
+    "visibility": "public"
+  },
+  {
+    "id": "intent:office-price-20ft",
+    "name": "Precio de oficina modular de 20 pies",
+    "description": "Consultar referencias de precio y equipamiento de modelos de 20 FT.",
+    "goal": "Consultar referencias de precio y equipamiento de modelos de 20 FT",
+    "need": "Oficina compacta de catálogo",
+    "canonicalPath": "/soluciones/oficinas",
+    "transactionStage": "comparison",
+    "useCaseIds": [],
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "exampleExpressions": [
+      "Precio de oficina modular de 20 pies",
+      "Cuánto cuesta una oficina de 20 FT"
+    ],
+    "coverageIds": [
+      "coverage:cdmx",
+      "coverage:zmvm"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published",
+    "visibility": "public"
+  },
+  {
+    "id": "intent:office-price-40ft",
+    "name": "Precio de oficina modular de 40 pies",
+    "description": "Consultar referencias de precio y equipamiento de modelos de 40 FT.",
+    "goal": "Consultar referencias de precio y equipamiento de modelos de 40 FT",
+    "need": "Oficina operativa de catálogo",
+    "canonicalPath": "/soluciones/oficinas",
+    "transactionStage": "comparison",
+    "useCaseIds": [],
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "exampleExpressions": [
+      "Precio de oficina modular de 40 pies",
+      "Cuánto cuesta una oficina de 40 FT con baño"
+    ],
+    "coverageIds": [
+      "coverage:cdmx",
+      "coverage:zmvm"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published",
+    "visibility": "public"
+  },
+  {
+    "id": "intent:office-logistics-yard",
+    "name": "Oficina móvil para patio logístico",
+    "description": "Ubicar un punto de control o coordinación en el patio.",
+    "goal": "Ubicar un punto de control o coordinación en el patio",
+    "need": "Área operativa reubicable",
+    "canonicalPath": "/oficinas-moviles-cdmx",
+    "transactionStage": "selection",
+    "useCaseIds": [
+      "usecase:logistics-yard-office"
+    ],
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "exampleExpressions": [
+      "Oficina móvil para patio logístico",
+      "Caseta de control en patio de maniobras"
+    ],
+    "coverageIds": [
+      "coverage:cdmx",
+      "coverage:zmvm"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-moviles-cdmx"
+    ],
+    "status": "published",
+    "visibility": "public"
+  },
+  {
+    "id": "intent:office-staff-expansion",
+    "name": "Oficina para ampliación temporal de personal",
+    "description": "Seleccionar espacio adicional según el equipo.",
+    "goal": "Seleccionar espacio adicional según el equipo",
+    "need": "Capacidad temporal para más personal",
+    "canonicalPath": "/soluciones/oficinas",
+    "transactionStage": "selection",
+    "useCaseIds": [
+      "usecase:staff-expansion"
+    ],
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "exampleExpressions": [
+      "Oficina para ampliación temporal de personal",
+      "Oficina modular para más puestos de trabajo"
+    ],
+    "coverageIds": [
+      "coverage:cdmx",
+      "coverage:zmvm"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published",
+    "visibility": "public"
+  },
+  {
+    "id": "intent:corporate-office-custom",
+    "name": "Oficina corporativa a medida",
+    "description": "Evaluar una oficina con varios módulos o distribución especial.",
+    "goal": "Evaluar una oficina con varios módulos o distribución especial",
+    "need": "Proyecto modular corporativo",
+    "canonicalPath": "/contenedores-one-trip-para-proyectos-corporativos-cdmx",
+    "transactionStage": "validation",
+    "useCaseIds": [
+      "usecase:multi-container-office"
+    ],
+    "serviceIds": [
+      "service:modular-projects"
+    ],
+    "exampleExpressions": [
+      "Oficina corporativa en contenedores a medida",
+      "Proyecto multi-contenedor para oficinas corporativas"
+    ],
+    "coverageIds": [
+      "coverage:cdmx",
+      "coverage:zmvm"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
     ],
     "status": "published",
     "visibility": "public"

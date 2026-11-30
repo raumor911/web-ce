@@ -16,5 +16,12 @@
     "name": "Estado de México",
     "type": "regional",
     "countryCode": "MX"
+  },
+  {
+    "id": "coverage:cdmx",
+    "name": "Ciudad de México",
+    "type": "local",
+    "countryCode": "MX",
+    "locationId": "loc:cdmx"
   }
 ]

@@ -98,7 +98,7 @@ export const OneTripIntentLanding: React.FC<Props> = ({ config }) => {
   };
 
   const jsonLd = useMemo(() => {
-    const graph: any[] = [
+    const graph: Record<string, unknown>[] = [
       {
         '@type': 'WebPage',
         '@id': webpageId,

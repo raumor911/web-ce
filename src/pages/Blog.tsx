@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { SEO } from '../components/SEO';
-import { ArrowRight, Calendar, User, Clock } from 'lucide-react';
+import { ArrowRight, Calendar } from 'lucide-react';
 import { getPosts, getTags, WordPressPost, WordPressTag } from '../services/wordpress';
 
 const PAGE_SIZE = 12;

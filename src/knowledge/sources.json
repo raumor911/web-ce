@@ -21,10 +21,10 @@
     "status": "canonical"
   },
   {
-    "id": "source:solutions-oficinas",
+    "id": "source:oficinas-page",
     "type": "webpage",
     "url": "https://creativosespacios.mx/soluciones/oficinas/",
-    "name": "Oficinas Reubicables",
+    "name": "Oficinas móviles y modulares de Creativos Espacios",
     "status": "canonical"
   },
   {
@@ -53,5 +53,19 @@
     "type": "internal-only",
     "name": "Material fotográfico de proyectos de Creativos Espacios (documento de 23 páginas)",
     "status": "internal"
+  },
+  {
+    "id": "source:oficinas-moviles-cdmx",
+    "type": "webpage",
+    "url": "https://creativosespacios.mx/oficinas-moviles-cdmx/",
+    "name": "Oficinas móviles en CDMX",
+    "status": "canonical"
+  },
+  {
+    "id": "source:oficinas-modulares-pdf",
+    "type": "document",
+    "name": "OFICINAS MODULARES.pdf — catálogo de Creativos Espacios",
+    "status": "reference",
+    "description": "Medidas y condiciones generales en págs. 2 y 4–9. Fichas y sketches en págs. 12–23."
   }
 ]

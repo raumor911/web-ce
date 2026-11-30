@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { SEO } from '../components/SEO';
-import { FAQ } from '../components/FAQ';
 import { 
   ArrowRight, 
   CheckCircle2, 
@@ -13,12 +12,10 @@ import {
   Clock, 
   Layout, 
   MessageSquare,
-  Briefcase,
   Store,
   Factory,
   Compass,
   Zap,
-  Wrench
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getHeroMotionConfig } from '../lib/heroMotion';
@@ -60,7 +57,6 @@ const ProveedorContenedoresCDMX: React.FC = () => {
   const indConstruction = Knowledge.industries.find(i => i.id === 'industry:construction');
   const indLogistics = Knowledge.industries.find(i => i.id === 'industry:logistics');
   const indManufacturing = Knowledge.industries.find(i => i.id === 'industry:manufacturing');
-  const indIndustrial = Knowledge.industries.find(i => i.id === 'industry:industrial');
   const indCommerce = Knowledge.industries.find(i => i.id === 'industry:commerce');
   const indTemp = Knowledge.industries.find(i => i.id === 'industry:temporary-projects');
 

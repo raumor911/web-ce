@@ -17,8 +17,13 @@ import intents from '../knowledge/intents.json';
 import locations from '../knowledge/locations.json';
 import pricebook from '../knowledge/pricebook.json';
 import inventory from '../knowledge/inventory.json';
+import officeModels from '../knowledge/office-models.json';
+import { resolveOfficeFaq } from '../lib/officeCatalog.mjs';
 
-import { Organization, Service, Product, Configuration, UseCase, FAQ, Claim, Source, CommercialPolicy, Coverage, Industry, Case, Terminology, CanonicalAnswer, Intent, Location, PriceBookEntry, InventoryEntry } from '../types/semantic';
+import { Organization, Service, Product, Configuration, UseCase, FAQ, Claim, Source, CommercialPolicy, Coverage, Industry, Case, Terminology, CanonicalAnswer, Intent, Location, PriceBookEntry, InventoryEntry, OfficeModel } from '../types/semantic';
+
+const publicOfficeModels = (officeModels as unknown as OfficeModel[])
+  .filter(model => model.publicationStatus === 'public');
 
 export const Knowledge = {
   organization: organization as unknown as Organization,
@@ -26,7 +31,7 @@ export const Knowledge = {
   products: products as unknown as Product[],
   configurations: configurations as unknown as Configuration[],
   useCases: useCases as unknown as UseCase[],
-  faq: faq as unknown as FAQ[],
+  faq: (faq as FAQ[]).map(entry => resolveOfficeFaq(entry, publicOfficeModels)),
   claims: claims as unknown as Claim[],
   sources: sources as unknown as Source[],
   commercial: commercial as unknown as CommercialPolicy[],
@@ -38,5 +43,6 @@ export const Knowledge = {
   intents: intents as unknown as Intent[],
   locations: locations as unknown as Location[],
   pricebook: pricebook as unknown as PriceBookEntry[],
-  inventory: inventory as unknown as InventoryEntry[]
+  inventory: inventory as unknown as InventoryEntry[],
+  officeModels: publicOfficeModels
 };

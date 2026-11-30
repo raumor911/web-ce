@@ -1,7 +1,6 @@
-import { getCanonicalPath } from '../lib/canonical';
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Box, Building2, Warehouse, CheckCircle2, Zap, Truck, MessageSquare } from 'lucide-react';
+import { ArrowRight, Box, Zap, Truck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SEO } from '../components/SEO';
 import { Reveal } from '../components/Reveal';
@@ -13,7 +12,6 @@ import { PublicContainerOffer } from '../types/semantic';
 
 const Home: React.FC = () => {
   const org = SemanticSelectors.getOrganization();
-  const services = SemanticSelectors.getServices();
 
   // General quote entry points on Home: all supported commercial container offers.
   const generalQuoteOffers = SemanticSelectors.getGeneralContainerQuoteOffers();
@@ -26,27 +24,6 @@ const Home: React.FC = () => {
     setIsDrawerOpen(true);
   };
   
-  const iconMap: Record<string, React.ReactNode> = {
-    'service:container-sale': <Box className="w-12 h-12 text-slate-800" />,
-    'service:relocatable-offices': <Building2 className="w-12 h-12 text-slate-800" />,
-    'service:modular-projects': <Warehouse className="w-12 h-12 text-slate-800" />
-  };
-
-  const soluciones = services
-    .filter(s => ['service:container-sale', 'service:relocatable-offices', 'service:modular-projects'].includes(s.id))
-    .map(s => ({
-      id: s.id,
-      titulo: s.name,
-      descripcion: s.description,
-      icono: iconMap[s.id] || <Box className="w-12 h-12 text-slate-800" />,
-      imagen: s.id === 'service:container-sale' 
-        ? '/images/home-solution-containers.png'
-        : s.id === 'service:relocatable-offices'
-        ? '/images/home-solution-offices.png'
-        : '/images/home-solution-projects.png',
-      href: getCanonicalPath(s.canonicalPath)
-    }));
-
   return (
     <div className="bg-brand-white">
       <SEO 
@@ -111,7 +88,7 @@ const Home: React.FC = () => {
             src="/images/home-hero-modular-infra.png" 
             alt="Infraestructura Modular" 
             loading="eager"
-            {...({ fetchpriority: "high" } as any)}
+            {...({ fetchpriority: "high" } as Record<string, string>)}
             onError={(event) => {
               event.currentTarget.onerror = null;
               event.currentTarget.src = '/images/home-hero-modular-infra.svg';

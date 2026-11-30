@@ -3,6 +3,7 @@ import path from 'path';
 import { canonicalPath, canonicalUrl } from '../../../src/lib/canonicalUrl.mjs';
 import { contactLines } from './contact.js';
 import { usagePolicySection } from './usage-policy.js';
+import { officeSection } from './offices.js';
 
 export function generateLLMS(knowledge, outDir) {
   const org = knowledge.organization;
@@ -19,6 +20,8 @@ export function generateLLMS(knowledge, outDir) {
   
   content += `## Soluciones principales\n\n${services}\n\n`;
   content += `## Aplicaciones principales\n\n${useCases}\n\n`;
+
+  content += officeSection(knowledge);
 
   if (oneTripPolicy) {
     const supportedProducts = (oneTripPolicy.productIds || [])

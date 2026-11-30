@@ -11,6 +11,13 @@ import { ArticleAside } from '../components/blog/ArticleAside';
 import { ArticleAiStrip } from '../components/blog/ArticleAiStrip';
 import { getPostBySlug, WordPressPost } from '../services/wordpress';
 
+const localOfficeLinks = new Map([
+  ['como-mantener-el-trabajo-administrativo-durante-una-remodelacion', 'Explorar opciones de oficina administrativa temporal en CDMX'],
+  ['oficinas-modulares-para-obra', 'Consultar renta y venta de oficinas móviles para obra en CDMX'],
+  ['que-son-oficinas-reubicables', 'Ver oficinas móviles en contenedores marítimos en CDMX'],
+  ['renta-o-compra-oficina-modular', 'Comparar renta y compra de oficina móvil en CDMX'],
+]);
+
 const BlogPost: React.FC = () => {
   const org = SemanticSelectors.getOrganization();
   const { slug } = useParams<{ slug: string }>();
@@ -68,7 +75,6 @@ const BlogPost: React.FC = () => {
 
   const generateJsonLd = (post: WordPressPost) => {
     const featuredMedia = post._embedded?.['wp:featuredmedia']?.[0];
-    const author = post._embedded?.['author']?.[0];
     const description = getMetaDescription(post);
     const siteUrl = 'https://creativosespacios.mx';
     const postUrl = getCanonicalUrl(`/blog/${post.slug}`);
@@ -183,6 +189,7 @@ const BlogPost: React.FC = () => {
   const articleHtml = formatArticleHtml(post.content.rendered);
   const outline = buildArticleOutline(articleHtml, { title: decodeEntities(post.title.rendered) });
   const postTags = (post._embedded?.['wp:term']?.flat() || []).filter((t) => t.taxonomy === 'post_tag');
+  const localOfficeLink = localOfficeLinks.get(post.slug);
 
   return (
     <div className="bg-white pb-24">
@@ -280,6 +287,14 @@ const BlogPost: React.FC = () => {
             className="article-body"
             dangerouslySetInnerHTML={{ __html: outline.html }}
           />
+
+          {localOfficeLink && (
+            <p className="mt-8 border-l-4 border-brand-orange bg-slate-50 p-4">
+              <Link to="/oficinas-moviles-cdmx/" className="motion-focus inline-block font-bold text-brand-petroleum underline underline-offset-4">
+                {localOfficeLink}
+              </Link>
+            </p>
+          )}
 
           {postTags.length > 0 && (
             <div className="mt-16 flex flex-wrap items-center gap-3">

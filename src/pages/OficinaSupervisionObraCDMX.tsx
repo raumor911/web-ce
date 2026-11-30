@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { SEO } from '../components/SEO';
-import { ArrowRight, HardHat, Building2, Clock, Truck, Maximize, Layout, CheckCircle2, Info, Users, ClipboardCheck, MessageSquare } from 'lucide-react';
+import { ArrowRight, Building2, Clock, Layout, CheckCircle2, Users, ClipboardCheck, MessageSquare } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getHeroMotionConfig } from '../lib/heroMotion';
 import { SemanticSelectors } from '../semantic/selectors';
@@ -19,8 +19,6 @@ const OficinaSupervisionObraCDMX: React.FC = () => {
   const useCase = SemanticSelectors.getUseCaseById('usecase:site-supervision');
   const config = Knowledge.configurations.find(c => c.id === 'configuration:office-supervision');
   const faqs = SemanticSelectors.getFaqByCategory('supervision-obra');
-  const products = SemanticSelectors.getProductsForUseCase('usecase:site-supervision');
-  const serviceOffices = SemanticSelectors.getServiceById('service:relocatable-offices');
   const coverage = SemanticSelectors.getCoverageForService('service:relocatable-offices');
 
   // F4.0 - Public Offers
@@ -253,7 +251,7 @@ const OficinaSupervisionObraCDMX: React.FC = () => {
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {purchaseOffers
-              .filter(offer => useCase?.supportedProductIds.includes(offer.product.id))
+              .filter(offer => useCase?.baseProductIds?.includes(offer.product.id))
               .map((offer) => (
                 <ContainerOfferCard
                   key={offer.product.id}

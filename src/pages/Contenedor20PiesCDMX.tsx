@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { SEO } from '../components/SEO';
 import { FAQ } from '../components/FAQ';
-import { CheckCircle2, MapPin, MessageSquare, ArrowRight, Clock, ShieldCheck, Truck, HardHat, Package, Wrench, Maximize, LayoutGrid, Boxes } from 'lucide-react';
+import { MapPin, ArrowRight, Wrench } from 'lucide-react';
 import { getHeroMotionConfig } from '../lib/heroMotion';
 import { SemanticSelectors } from '../semantic/selectors';
 import { getCanonicalUrl, getWebPageId, WEBSITE_ID } from '../lib/canonical';
@@ -14,7 +14,6 @@ const Contenedor20PiesCDMX: React.FC = () => {
   const org = SemanticSelectors.getOrganization();
   const product20ft = SemanticSelectors.getProductById('product:container-20ft');
   const location = SemanticSelectors.getLocationById('loc:cdmx');
-  const baseLocation = SemanticSelectors.getLocationById(org.locationId);
   const faqs = SemanticSelectors.getFaqByCategory('contenedor-20ft');
 
   // F4.0 - Public Offers for this specific product
@@ -201,6 +200,12 @@ const Contenedor20PiesCDMX: React.FC = () => {
               >
                 <span className="text-xs font-bold uppercase tracking-widest text-white">Ver Soluciones</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1.5" />
+              </a>
+              <a
+                href="/oficinas-moviles-cdmx/"
+                className="motion-focus mt-4 inline-block text-sm font-semibold text-white underline decoration-brand-orange underline-offset-4"
+              >
+                Explorar oficinas móviles de 20 pies en CDMX
               </a>
             </motion.div>
           </div>

@@ -9,7 +9,16 @@
       "Instalación eléctrica",
       "Aislamiento y acabados"
     ],
-    "serviceIds": ["service:relocatable-offices"]
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "useCaseIds": [
+      "usecase:site-supervision"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ]
   },
   {
     "id": "configuration:office-operation",
@@ -17,11 +26,21 @@
     "description": "Para personal administrativo, coordinación de contratistas y operación temporal.",
     "features": [
       "Distribución interior configurable",
-      "Preparación para voz y datos",
-      "Mobiliario según alcance",
-      "Climatización opcional"
+      "Equipamiento y mobiliario según alcance",
+      "Climatización según modelo"
     ],
-    "serviceIds": ["service:relocatable-offices"]
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "useCaseIds": [
+      "usecase:relocatable-administrative-office",
+      "usecase:temporary-administration",
+      "usecase:operations-center-meeting-room"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ]
   },
   {
     "id": "configuration:office-personal",
@@ -33,7 +52,17 @@
       "Preparación de servicios",
       "Acabados según uso"
     ],
-    "serviceIds": ["service:relocatable-offices"]
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "useCaseIds": [
+      "usecase:staff-expansion",
+      "usecase:remodeling-continuity"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ]
   },
   {
     "id": "configuration:data-center",

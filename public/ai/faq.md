@@ -19,13 +19,13 @@ Nuestras unidades están fabricadas en acero Corten de alta resistencia, lo que 
 Se requiere un terreno nivelado y firme, así como espacio suficiente para las maniobras del camión y la grúa. Nosotros coordinamos la logística de acuerdo con las condiciones de su sitio.
 
 ## ¿Las oficinas incluyen instalaciones eléctricas?
-Sí, nuestras oficinas reubicables se entregan con instalaciones eléctricas base, iluminación y preparación para servicios, de acuerdo con el alcance técnico contratado.
+Las fichas indican contactos y luminarias. El voltaje, los circuitos y la acometida requerida se confirman según el modelo y el sitio.
 
-## ¿Se pueden reubicar las oficinas?
-Están diseñadas específicamente para ser reubicables. Su estructura modular permite el traslado a nuevos frentes de obra o ubicaciones operativas cuando el proyecto lo requiera.
+## ¿Se pueden reubicar?
+Sí. Cada traslado requiere validar transporte, maniobra y preparación del nuevo sitio.
 
-## ¿Cuentan con aislamiento térmico?
-Sí, incorporamos soluciones de aislamiento y climatización para garantizar un entorno de trabajo confortable y productivo en distintos climas.
+## ¿Las oficinas tienen aislamiento térmico?
+El catálogo describe aislamiento térmico en el techo. El alcance exacto en el resto del módulo se confirma según el modelo.
 
 ## ¿Qué consideran un proyecto modular especial?
 Es un espacio que requiere una configuración distinta a una solución estándar. Puede involucrar distribución interior, instalaciones, acondicionamiento o adecuaciones definidas a partir del uso que tendrá el espacio y de las condiciones donde será instalado.
@@ -85,10 +85,10 @@ Totalmente. La renta es una de las modalidades más comunes para obras, permitie
 Sí, un contenedor puede ser el punto de partida para configuraciones más complejas como oficinas móviles o áreas de trabajo especializadas.
 
 ## ¿Qué es una oficina móvil en contenedor?
-Es un espacio de trabajo reubicable basado en la estructura de un contenedor marítimo, acondicionado con instalaciones y acabados para cumplir funciones administrativas u operativas.
+Es un espacio de trabajo acondicionado sobre un contenedor marítimo para funciones administrativas u operativas. Su reubicación depende del acceso, el transporte y las maniobras.
 
 ## ¿Puede comprarse o rentarse?
-Sí, disponemos de ambas modalidades. La renta es ideal para proyectos temporales, mientras que la compra se recomienda para operaciones de largo plazo.
+Creativos Espacios atiende solicitudes de venta y renta. La renta puede convenir para necesidades temporales y la compra para uso recurrente. La disponibilidad y el alcance se confirman al cotizar.
 
 ## ¿Qué puede incluir el acondicionamiento?
 El acondicionamiento puede integrar instalaciones eléctricas, iluminación, ventanas, puertas, climatización, acabados interiores y divisiones según los requerimientos del proyecto.
@@ -97,7 +97,7 @@ El acondicionamiento puede integrar instalaciones eléctricas, iluminación, ven
 Es uno de sus usos principales, proporcionando un punto administrativo o de supervisión directamente en el sitio de trabajo con la ventaja de ser móvil.
 
 ## ¿Qué tamaño puede utilizarse?
-Se pueden utilizar unidades de 20 pies para oficinas compactas o 40 pies (estándar o High Cube) cuando se requiere mayor superficie de trabajo.
+El catálogo incluye modelos de 20 y 40 pies. Consulta sus fichas para comparar capacidad, superficie y equipamiento.
 
 ## ¿Cuándo elegir un contenedor de 20 pies?
 Es la unidad estándar más versátil para proyectos que requieren movilidad y optimización de superficie. Ideal para espacios limitados, almacenamiento moderado de herramientas o inventario, proyectos ágiles y como base de acondicionamiento para oficinas compactas o casetas.
@@ -284,4 +284,67 @@ No se asume incluido. One Trip describe la condición de la unidad base. Pintura
 
 ## ¿Existe disponibilidad inmediata de One Trip para proyectos corporativos?
 La disponibilidad se confirma al momento de cotizar. Creativos Espacios no publica inventario One Trip no verificado.
+
+## ¿Qué modelos de oficina ofrece Creativos Espacios?
+Oficina 20 FT tipo 01; Oficina 20 FT tipo 02; Oficina 40 FT tipo 01; Oficina 40 FT tipo 02; Oficina 40 FT tipo 03; Oficina 40 FT tipo 04. Las fichas permiten comparar distribución y equipamiento.
+
+## ¿Qué diferencia hay entre una oficina de 20 y 40 pies?
+Los módulos de 20 FT tienen unos 6 m de largo; los de 40 FT, unos 12 m. Ambos miden 2.44 m de ancho. La superficie útil depende de la distribución de cada modelo.
+
+## ¿Cuántas personas caben en cada modelo?
+Oficina 20 FT tipo 01: 7 personas; Oficina 20 FT tipo 02: 5 personas; Oficina 40 FT tipo 01: 12 personas; Oficina 40 FT tipo 02: 12 personas; Oficina 40 FT tipo 03: 13 personas; Oficina 40 FT tipo 04: 13 personas. Capacidad según la distribución de catálogo.
+
+## ¿Qué modelos incluyen sanitario?
+Oficina 20 FT tipo 02: Sanitario de 2.00 m² con aislante térmico, tablaroca RH en muros y plafón y cancelería de aluminio; Oficina 40 FT tipo 02: Sanitario de 2.00 m²; Oficina 40 FT tipo 04: Instalación de WC y lavabo.
+
+## ¿Incluyen minisplit?
+Oficina 20 FT tipo 01: 1 minisplit (capacidad por confirmar); Oficina 20 FT tipo 02: 1 minisplit (capacidad por confirmar); Oficina 40 FT tipo 01: 1 minisplit de 1.5 TR; Oficina 40 FT tipo 02: 1 minisplit de 1.5 TR; Oficina 40 FT tipo 03: 1 minisplit de 1.5 TR; Oficina 40 FT tipo 04: 1 minisplit de 1.5 TR.
+
+## ¿Qué modelos están pensados para supervisión de obra?
+Los modelos compactos sirven para equipos pequeños de supervisión. Los de 40 FT ofrecen más espacio para equipos de coordinación. La elección depende de la capacidad y el equipamiento requeridos.
+
+## ¿Incluyen mobiliario?
+El catálogo general indica que el mobiliario se cotiza por separado. Las fichas de 40 FT describen elementos integrados como escritorios flotantes y, según el modelo, barras. Confirma su alcance en la cotización.
+
+## ¿El precio incluye transporte y maniobras?
+El precio de referencia incluye IVA. Transporte, maniobras, instalación en sitio, personalización y mobiliario se revisan por separado. La vigencia y el alcance final se confirman al cotizar.
+
+## ¿Cuánto tarda la entrega?
+El plazo depende de la disponibilidad, la configuración y la logística hacia tu ubicación. Se confirma al cotizar.
+
+## ¿Qué preparación requiere el terreno?
+El terreno debe estar nivelado y compactado. Se revisan el acceso para transporte y maniobras, la acometida eléctrica y, para modelos con sanitario o tarja, el agua y drenaje.
+
+## ¿Se pueden unir dos o más contenedores?
+Sí. Para plantas más amplias o distribuciones especiales se evalúa un proyecto multi-contenedor a medida, fuera de los seis modelos estándar.
+
+## ¿Se necesita permiso de construcción?
+Los requisitos dependen del uso, el predio y la normativa aplicable. Consúltalos con la autoridad local o el responsable del inmueble.
+
+## ¿Qué información necesitan para cotizar?
+Indica la ubicación, el uso, el número de personas, la duración prevista, el acceso, las condiciones del terreno y los servicios requeridos.
+
+## ¿Dónde rentar una oficina móvil en CDMX?
+Creativos Espacios atiende solicitudes de renta de oficinas en contenedores marítimos en Ciudad de México para obras, patios logísticos y equipos administrativos temporales. Para revisar tu caso, indica la ubicación, el número de personas y la duración prevista. El modelo, la disponibilidad y la maniobra se confirman al cotizar.
+
+## ¿Qué diferencia hay entre una oficina móvil y un contenedor de almacenamiento?
+Un contenedor de almacenamiento sirve para resguardar materiales, herramientas o inventario. Una oficina móvil parte de una unidad base que se acondiciona para trabajar. La distribución y el alcance pueden incorporar iluminación, contactos, ventanas, puertas, climatización, divisiones y, cuando el modelo lo contempla, servicios hidrosanitarios.
+
+## ¿Qué aislamiento térmico tienen las oficinas móviles?
+El catálogo de Creativos Espacios describe aislamiento térmico en el techo. Para elegir una oficina, revisa con el equipo qué partes del módulo llevarán aislamiento y qué climatización corresponde al uso. El material, espesor, desempeño y alcance en muros, techo y piso se especifican para cada cotización.
+
+## ¿Cuánto tarda la entrega de una oficina móvil en CDMX?
+El plazo depende de la disponibilidad de la unidad, el nivel de acondicionamiento, la ubicación y la maniobra de descarga. Creativos Espacios revisa esos factores con el cliente para confirmar la fecha de entrega y las condiciones de transporte, posicionamiento y preparación del terreno de cada proyecto.
+
+## ¿Qué preparación requiere el terreno?
+Revisa que la superficie de apoyo esté nivelada y compactada, e identifica el acceso de transporte y el espacio de descarga. Antes de confirmar la maniobra, comparte la ubicación y fotografías de los obstáculos. Según la oficina elegida, se revisan también la acometida eléctrica y las conexiones de agua y drenaje.
+
+## ¿Se pueden unir dos o más contenedores?
+Una configuración multi-contenedor puede ampliar la superficie o dar cabida a una distribución corporativa especial. Creativos Espacios evalúa estos proyectos a medida según la planta, las instalaciones y la logística del sitio. Las uniones, las intervenciones en la estructura y la distribución se definen durante la revisión técnica.
+
+## ¿Cuánto cuesta rentar o comprar una oficina móvil en CDMX?
+La inversión depende de la modalidad, el modelo, el tiempo de uso y el alcance de acondicionamiento. También cuentan el transporte, la descarga y las condiciones de instalación. El catálogo detallado muestra precios de referencia con IVA incluido. La cotización confirma el precio y los servicios incluidos para tu proyecto.
+
+## ¿Cuánto cuesta adaptar un contenedor como oficina?
+Para calcular el costo de adaptación se revisan el tamaño y condición de la unidad base, los acabados, el aislamiento, las instalaciones, la climatización y la distribución. El acondicionamiento y la logística forman parte de la evaluación. Indica el uso, la ubicación y el equipamiento para que CE cotice el alcance completo.
 

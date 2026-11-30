@@ -1,0 +1,603 @@
+[
+  {
+    "id": "office-model:20ft-type-01",
+    "name": "Oficina 20 FT tipo 01",
+    "anchor": "oficina-20ft-tipo-01",
+    "serviceId": "service:relocatable-offices",
+    "canonicalPath": "/soluciones/oficinas",
+    "localIntentPath": "/oficinas-moviles-cdmx",
+    "family": "compact-office",
+    "size": "20 FT",
+    "isFinishedOffice": true,
+    "people": 7,
+    "areaM2": 14.62,
+    "dimensions": "6 m de largo × 2.44 m de ancho; altura aproximada 2.60 m",
+    "windows": "2 ventanas",
+    "doors": null,
+    "desks": null,
+    "outlets": "8 contactos de energía",
+    "outletsCount": 8,
+    "lights": "4 luminarias",
+    "lightsCount": 4,
+    "climate": "1 minisplit (capacidad por confirmar)",
+    "climateShort": "1 minisplit",
+    "sanitary": null,
+    "circuits": null,
+    "features": [
+      "Acabados de tablaroca en plafón",
+      "Piso de SPC",
+      "Cancelería de aluminio"
+    ],
+    "use": "Oficina compacta para supervisión, coordinación o equipos pequeños.",
+    "useCaseIds": [
+      "usecase:mobile-office",
+      "usecase:site-supervision",
+      "usecase:relocatable-administrative-office",
+      "usecase:temporary-office",
+      "usecase:logistics-yard-office",
+      "usecase:climatized-office"
+    ],
+    "industryIds": [
+      "industry:construction",
+      "industry:infrastructure",
+      "industry:logistics",
+      "industry:industrial",
+      "industry:temporary-projects"
+    ],
+    "price": {
+      "amount": 261252,
+      "currency": "MXN",
+      "type": "catalog-reference",
+      "status": "review-required",
+      "taxIncluded": true,
+      "lastReviewedAt": "2026-11-30",
+      "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente."
+    },
+    "images": {
+      "sketch": "/images/oficinas-modulares/oficina-20ft-tipo-01-sketch.webp",
+      "sheet": "/images/oficinas-modulares/oficina-20ft-tipo-01-ficha.webp"
+    },
+    "imageAlt": {
+      "sketch": "Sketch axonométrico de oficina modular de 20 pies tipo 01 con siete puestos de trabajo.",
+      "sheet": "Plano y fachadas de oficina modular de 20 pies tipo 01 con medidas y precio de catálogo."
+    },
+    "sourceIds": [
+      "source:oficinas-modulares-pdf",
+      "source:oficinas-page"
+    ],
+    "pdfPages": [
+      12,
+      13
+    ],
+    "publicationStatus": "public",
+    "claimIds": [
+      "claim:office-catalog-models",
+      "claim:office-capacities",
+      "claim:office-areas",
+      "claim:office-catalog-reference-prices",
+      "claim:office-equipment-by-model"
+    ],
+    "baseProductId": "product:container-20ft",
+    "coverageIds": [
+      "coverage:cdmx",
+      "coverage:zmvm"
+    ],
+    "configurationIds": [
+      "configuration:office-operation",
+      "configuration:office-supervision"
+    ],
+    "intentIds": [
+      "intent:need-mobile-office",
+      "intent:office-rental",
+      "intent:office-purchase",
+      "intent:office-rent-vs-buy",
+      "intent:office-price-20ft",
+      "intent:site-supervision-space",
+      "intent:office-logistics-yard"
+    ]
+  },
+  {
+    "id": "office-model:20ft-type-02",
+    "name": "Oficina 20 FT tipo 02",
+    "anchor": "oficina-20ft-tipo-02",
+    "serviceId": "service:relocatable-offices",
+    "canonicalPath": "/soluciones/oficinas",
+    "localIntentPath": "/oficinas-moviles-cdmx",
+    "family": "compact-office",
+    "size": "20 FT",
+    "isFinishedOffice": true,
+    "people": 5,
+    "areaM2": 12.62,
+    "dimensions": "6 m de largo × 2.44 m de ancho; altura aproximada 2.60 m",
+    "windows": "4 ventanas",
+    "doors": null,
+    "desks": null,
+    "outlets": "5 contactos de energía",
+    "outletsCount": 5,
+    "lights": "4 luminarias",
+    "lightsCount": 4,
+    "climate": "1 minisplit (capacidad por confirmar)",
+    "climateShort": "1 minisplit",
+    "sanitary": "Sanitario de 2.00 m² con aislante térmico, tablaroca RH en muros y plafón y cancelería de aluminio",
+    "circuits": null,
+    "features": [
+      "Acabados de tablaroca en plafón",
+      "Piso de SPC",
+      "Cancelería de aluminio"
+    ],
+    "use": "Oficina compacta con sanitario y mayor privacidad.",
+    "useCaseIds": [
+      "usecase:mobile-office",
+      "usecase:site-supervision",
+      "usecase:relocatable-administrative-office",
+      "usecase:temporary-office",
+      "usecase:logistics-yard-office",
+      "usecase:climatized-office",
+      "usecase:office-with-sanitary"
+    ],
+    "industryIds": [
+      "industry:construction",
+      "industry:infrastructure",
+      "industry:logistics",
+      "industry:industrial",
+      "industry:temporary-projects"
+    ],
+    "price": {
+      "amount": 304045,
+      "currency": "MXN",
+      "type": "catalog-reference",
+      "status": "review-required",
+      "taxIncluded": true,
+      "lastReviewedAt": "2026-11-30",
+      "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente."
+    },
+    "images": {
+      "sketch": "/images/oficinas-modulares/oficina-20ft-tipo-02-sketch.webp",
+      "sheet": "/images/oficinas-modulares/oficina-20ft-tipo-02-ficha.webp"
+    },
+    "imageAlt": {
+      "sketch": "Sketch axonométrico de oficina modular de 20 pies tipo 02 con cinco puestos de trabajo y sanitario.",
+      "sheet": "Plano y fachadas de oficina modular de 20 pies tipo 02 con sanitario, medidas y precio de catálogo."
+    },
+    "sourceIds": [
+      "source:oficinas-modulares-pdf",
+      "source:oficinas-page"
+    ],
+    "pdfPages": [
+      14,
+      15
+    ],
+    "publicationStatus": "public",
+    "claimIds": [
+      "claim:office-catalog-models",
+      "claim:office-capacities",
+      "claim:office-areas",
+      "claim:office-catalog-reference-prices",
+      "claim:office-equipment-by-model"
+    ],
+    "baseProductId": "product:container-20ft",
+    "coverageIds": [
+      "coverage:cdmx",
+      "coverage:zmvm"
+    ],
+    "configurationIds": [
+      "configuration:office-operation",
+      "configuration:office-supervision"
+    ],
+    "intentIds": [
+      "intent:need-mobile-office",
+      "intent:office-rental",
+      "intent:office-purchase",
+      "intent:office-rent-vs-buy",
+      "intent:office-price-20ft",
+      "intent:site-supervision-space",
+      "intent:office-logistics-yard"
+    ]
+  },
+  {
+    "id": "office-model:40ft-type-01",
+    "name": "Oficina 40 FT tipo 01",
+    "anchor": "oficina-40ft-tipo-01",
+    "serviceId": "service:relocatable-offices",
+    "canonicalPath": "/soluciones/oficinas",
+    "localIntentPath": "/oficinas-moviles-cdmx",
+    "family": "executive-operational-office",
+    "size": "40 FT",
+    "isFinishedOffice": true,
+    "people": 12,
+    "areaM2": 27.28,
+    "dimensions": "12 m de largo × 2.44 m de ancho; altura aproximada 2.60 m",
+    "windows": "5 ventanas de 1 × 1 m",
+    "doors": null,
+    "desks": "12 escritorios flotantes con cajonera",
+    "outlets": "16 contactos dúplex",
+    "outletsCount": 16,
+    "lights": "10 lámparas LED",
+    "lightsCount": 10,
+    "climate": "1 minisplit de 1.5 TR",
+    "climateShort": "1 minisplit (1.5 TR)",
+    "sanitary": null,
+    "circuits": "4 circuitos monofásicos",
+    "features": [
+      "1 barra para consumo de alimentos",
+      "Protecciones de herrería para ventanas, puerta y condensador de minisplit"
+    ],
+    "use": "Oficina operativa para equipos de trabajo y supervisión ampliada.",
+    "useCaseIds": [
+      "usecase:mobile-office",
+      "usecase:site-supervision",
+      "usecase:temporary-administration",
+      "usecase:relocatable-administrative-office",
+      "usecase:temporary-office",
+      "usecase:staff-expansion",
+      "usecase:remodeling-continuity",
+      "usecase:climatized-office"
+    ],
+    "industryIds": [
+      "industry:construction",
+      "industry:infrastructure",
+      "industry:industrial",
+      "industry:services",
+      "industry:temporary-projects"
+    ],
+    "price": {
+      "amount": 379855,
+      "currency": "MXN",
+      "type": "catalog-reference",
+      "status": "review-required",
+      "taxIncluded": true,
+      "lastReviewedAt": "2026-11-30",
+      "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente."
+    },
+    "images": {
+      "sketch": "/images/oficinas-modulares/oficina-40ft-tipo-01-sketch.webp",
+      "sheet": "/images/oficinas-modulares/oficina-40ft-tipo-01-ficha.webp"
+    },
+    "imageAlt": {
+      "sketch": "Sketch axonométrico de oficina modular de 40 pies tipo 01 con doce escritorios, barra de consumo y área de estar.",
+      "sheet": "Plano y fachadas de oficina modular de 40 pies tipo 01 con medidas y precio de catálogo."
+    },
+    "sourceIds": [
+      "source:oficinas-modulares-pdf",
+      "source:oficinas-page"
+    ],
+    "pdfPages": [
+      16,
+      17
+    ],
+    "publicationStatus": "public",
+    "claimIds": [
+      "claim:office-catalog-models",
+      "claim:office-capacities",
+      "claim:office-areas",
+      "claim:office-catalog-reference-prices",
+      "claim:office-equipment-by-model"
+    ],
+    "baseProductId": "product:container-40ft",
+    "coverageIds": [
+      "coverage:cdmx",
+      "coverage:zmvm"
+    ],
+    "configurationIds": [
+      "configuration:office-operation",
+      "configuration:office-supervision",
+      "configuration:office-personal"
+    ],
+    "intentIds": [
+      "intent:need-mobile-office",
+      "intent:office-rental",
+      "intent:office-purchase",
+      "intent:office-rent-vs-buy",
+      "intent:office-price-40ft",
+      "intent:site-supervision-space",
+      "intent:office-staff-expansion"
+    ]
+  },
+  {
+    "id": "office-model:40ft-type-02",
+    "name": "Oficina 40 FT tipo 02",
+    "anchor": "oficina-40ft-tipo-02",
+    "serviceId": "service:relocatable-offices",
+    "canonicalPath": "/soluciones/oficinas",
+    "localIntentPath": "/oficinas-moviles-cdmx",
+    "family": "executive-operational-office",
+    "size": "40 FT",
+    "isFinishedOffice": true,
+    "people": 12,
+    "areaM2": 27.28,
+    "dimensions": "12 m de largo × 2.44 m de ancho; altura aproximada 2.60 m",
+    "windows": "5 ventanas más ventana de sanitario",
+    "doors": "Puerta interior",
+    "desks": "12 escritorios flotantes con cajonera",
+    "outlets": "15 contactos dúplex",
+    "outletsCount": 15,
+    "lights": "11 lámparas LED",
+    "lightsCount": 11,
+    "climate": "1 minisplit de 1.5 TR",
+    "climateShort": "1 minisplit (1.5 TR)",
+    "sanitary": "Sanitario de 2.00 m²",
+    "circuits": "4 circuitos monofásicos y 1 circuito bifásico",
+    "features": [
+      "Barra para consumo de alimentos",
+      "Acabados de tablaroca en plafón",
+      "Piso vinílico de SPC",
+      "Cancelería de aluminio",
+      "Protección para ventanas, puerta y condensadora"
+    ],
+    "use": "Oficina operativa con sanitario, barra de consumo y capacidad para equipos grandes.",
+    "useCaseIds": [
+      "usecase:mobile-office",
+      "usecase:site-supervision",
+      "usecase:temporary-administration",
+      "usecase:relocatable-administrative-office",
+      "usecase:temporary-office",
+      "usecase:staff-expansion",
+      "usecase:remodeling-continuity",
+      "usecase:climatized-office",
+      "usecase:office-with-sanitary"
+    ],
+    "industryIds": [
+      "industry:construction",
+      "industry:infrastructure",
+      "industry:industrial",
+      "industry:services",
+      "industry:temporary-projects"
+    ],
+    "price": {
+      "amount": 442368,
+      "currency": "MXN",
+      "type": "catalog-reference",
+      "status": "review-required",
+      "taxIncluded": true,
+      "lastReviewedAt": "2026-11-30",
+      "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente."
+    },
+    "images": {
+      "sketch": "/images/oficinas-modulares/oficina-40ft-tipo-02-sketch.webp",
+      "sheet": "/images/oficinas-modulares/oficina-40ft-tipo-02-ficha.webp"
+    },
+    "imageAlt": {
+      "sketch": "Sketch axonométrico de oficina modular de 40 pies tipo 02 con escritorios, barra y sanitario.",
+      "sheet": "Plano y fachadas de oficina modular de 40 pies tipo 02 con sanitario, medidas y precio de catálogo."
+    },
+    "sourceIds": [
+      "source:oficinas-modulares-pdf",
+      "source:oficinas-page"
+    ],
+    "pdfPages": [
+      18,
+      19
+    ],
+    "publicationStatus": "public",
+    "claimIds": [
+      "claim:office-catalog-models",
+      "claim:office-capacities",
+      "claim:office-areas",
+      "claim:office-catalog-reference-prices",
+      "claim:office-equipment-by-model"
+    ],
+    "baseProductId": "product:container-40ft",
+    "coverageIds": [
+      "coverage:cdmx",
+      "coverage:zmvm"
+    ],
+    "configurationIds": [
+      "configuration:office-operation",
+      "configuration:office-supervision",
+      "configuration:office-personal"
+    ],
+    "intentIds": [
+      "intent:need-mobile-office",
+      "intent:office-rental",
+      "intent:office-purchase",
+      "intent:office-rent-vs-buy",
+      "intent:office-price-40ft",
+      "intent:site-supervision-space",
+      "intent:office-staff-expansion"
+    ]
+  },
+  {
+    "id": "office-model:40ft-type-03",
+    "name": "Oficina 40 FT tipo 03",
+    "anchor": "oficina-40ft-tipo-03",
+    "serviceId": "service:relocatable-offices",
+    "canonicalPath": "/soluciones/oficinas",
+    "localIntentPath": "/oficinas-moviles-cdmx",
+    "family": "executive-operational-office",
+    "size": "40 FT",
+    "isFinishedOffice": true,
+    "people": 13,
+    "areaM2": 27.28,
+    "dimensions": "12 m de largo × 2.44 m de ancho; altura aproximada 2.60 m",
+    "windows": "6 ventanas más 1 ventana de 0.4 × 0.4 m (privado)",
+    "doors": "2 puertas de aluminio",
+    "desks": "12 escritorios flotantes con cajonera",
+    "outlets": "16 contactos dúplex",
+    "outletsCount": 16,
+    "lights": "10 lámparas LED",
+    "lightsCount": 10,
+    "climate": "1 minisplit de 1.5 TR",
+    "climateShort": "1 minisplit (1.5 TR)",
+    "sanitary": null,
+    "circuits": "Instalación eléctrica de 220 V con 4 circuitos monofásicos y 1 circuito bifásico",
+    "features": [
+      "Falso plafón y muros divisorios de tablaroca aislados",
+      "Piso vinílico de SPC",
+      "1 barra para consumo de alimentos",
+      "Protecciones de herrería para ventanas, puerta y condensador de minisplit"
+    ],
+    "use": "Oficina para equipos de operación con área privada.",
+    "useCaseIds": [
+      "usecase:mobile-office",
+      "usecase:site-supervision",
+      "usecase:temporary-administration",
+      "usecase:relocatable-administrative-office",
+      "usecase:temporary-office",
+      "usecase:staff-expansion",
+      "usecase:remodeling-continuity",
+      "usecase:climatized-office",
+      "usecase:operations-center-meeting-room"
+    ],
+    "industryIds": [
+      "industry:construction",
+      "industry:infrastructure",
+      "industry:industrial",
+      "industry:services",
+      "industry:temporary-projects"
+    ],
+    "price": {
+      "amount": 431745,
+      "currency": "MXN",
+      "type": "catalog-reference",
+      "status": "review-required",
+      "taxIncluded": true,
+      "lastReviewedAt": "2026-11-30",
+      "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente."
+    },
+    "images": {
+      "sketch": "/images/oficinas-modulares/oficina-40ft-tipo-03-sketch.webp",
+      "sheet": "/images/oficinas-modulares/oficina-40ft-tipo-03-ficha.webp"
+    },
+    "imageAlt": {
+      "sketch": "Sketch axonométrico de oficina modular de 40 pies tipo 03 con privado, doce escritorios y barra de consumo.",
+      "sheet": "Plano y fachadas de oficina modular de 40 pies tipo 03 con privado, medidas y precio de catálogo."
+    },
+    "sourceIds": [
+      "source:oficinas-modulares-pdf",
+      "source:oficinas-page"
+    ],
+    "pdfPages": [
+      20,
+      21
+    ],
+    "publicationStatus": "public",
+    "claimIds": [
+      "claim:office-catalog-models",
+      "claim:office-capacities",
+      "claim:office-areas",
+      "claim:office-catalog-reference-prices",
+      "claim:office-equipment-by-model"
+    ],
+    "baseProductId": "product:container-40ft",
+    "coverageIds": [
+      "coverage:cdmx",
+      "coverage:zmvm"
+    ],
+    "configurationIds": [
+      "configuration:office-operation",
+      "configuration:office-supervision",
+      "configuration:office-personal"
+    ],
+    "intentIds": [
+      "intent:need-mobile-office",
+      "intent:office-rental",
+      "intent:office-purchase",
+      "intent:office-rent-vs-buy",
+      "intent:office-price-40ft",
+      "intent:site-supervision-space",
+      "intent:office-staff-expansion"
+    ]
+  },
+  {
+    "id": "office-model:40ft-type-04",
+    "name": "Oficina 40 FT tipo 04",
+    "anchor": "oficina-40ft-tipo-04",
+    "serviceId": "service:relocatable-offices",
+    "canonicalPath": "/soluciones/oficinas",
+    "localIntentPath": "/oficinas-moviles-cdmx",
+    "family": "executive-operational-office",
+    "size": "40 FT",
+    "isFinishedOffice": true,
+    "people": 13,
+    "areaM2": 27.28,
+    "dimensions": "12 m de largo × 2.44 m de ancho; altura aproximada 2.60 m",
+    "windows": "5 ventanas más 1 ventana de 0.4 × 0.4 m",
+    "doors": "3 puertas de aluminio",
+    "desks": "13 escritorios flotantes con cajonera",
+    "outlets": "15 contactos dúplex",
+    "outletsCount": 15,
+    "lights": "11 lámparas LED",
+    "lightsCount": 11,
+    "climate": "1 minisplit de 1.5 TR",
+    "climateShort": "1 minisplit (1.5 TR)",
+    "sanitary": "Instalación de WC y lavabo",
+    "circuits": "Instalación eléctrica de 220 V con 3 circuitos monofásicos y 1 circuito bifásico",
+    "features": [
+      "Falso plafón y muros divisorios de tablaroca aislados",
+      "Piso vinílico de SPC",
+      "Protecciones de herrería para ventanas, puerta y condensador de minisplit"
+    ],
+    "use": "Oficina de mayor capacidad con sanitario y operación de equipo completo.",
+    "useCaseIds": [
+      "usecase:mobile-office",
+      "usecase:site-supervision",
+      "usecase:temporary-administration",
+      "usecase:relocatable-administrative-office",
+      "usecase:temporary-office",
+      "usecase:staff-expansion",
+      "usecase:remodeling-continuity",
+      "usecase:climatized-office",
+      "usecase:office-with-sanitary",
+      "usecase:operations-center-meeting-room"
+    ],
+    "industryIds": [
+      "industry:construction",
+      "industry:infrastructure",
+      "industry:industrial",
+      "industry:services",
+      "industry:temporary-projects"
+    ],
+    "price": {
+      "amount": 464786.69,
+      "currency": "MXN",
+      "type": "catalog-reference",
+      "status": "review-required",
+      "taxIncluded": true,
+      "lastReviewedAt": "2026-11-30",
+      "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente."
+    },
+    "images": {
+      "sketch": "/images/oficinas-modulares/oficina-40ft-tipo-04-sketch.webp",
+      "sheet": "/images/oficinas-modulares/oficina-40ft-tipo-04-ficha.webp"
+    },
+    "imageAlt": {
+      "sketch": "Sketch axonométrico de oficina modular de 40 pies tipo 04 con privado, trece escritorios y sanitario.",
+      "sheet": "Plano y fachadas de oficina modular de 40 pies tipo 04 con 13 puestos, WC, lavabo y precio de catálogo."
+    },
+    "sourceIds": [
+      "source:oficinas-modulares-pdf",
+      "source:oficinas-page"
+    ],
+    "pdfPages": [
+      22,
+      23
+    ],
+    "publicationStatus": "public",
+    "claimIds": [
+      "claim:office-catalog-models",
+      "claim:office-capacities",
+      "claim:office-areas",
+      "claim:office-catalog-reference-prices",
+      "claim:office-equipment-by-model"
+    ],
+    "baseProductId": "product:container-40ft",
+    "coverageIds": [
+      "coverage:cdmx",
+      "coverage:zmvm"
+    ],
+    "configurationIds": [
+      "configuration:office-operation",
+      "configuration:office-supervision",
+      "configuration:office-personal"
+    ],
+    "intentIds": [
+      "intent:need-mobile-office",
+      "intent:office-rental",
+      "intent:office-purchase",
+      "intent:office-rent-vs-buy",
+      "intent:office-price-40ft",
+      "intent:site-supervision-space",
+      "intent:office-staff-expansion"
+    ]
+  }
+]

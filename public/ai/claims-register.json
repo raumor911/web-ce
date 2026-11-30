@@ -31,5 +31,110 @@
     "sourceIds": [
       "source:proyectos-realizados"
     ]
+  },
+  {
+    "id": "claim:office-catalog-models",
+    "subjectId": "service:relocatable-offices",
+    "statement": "El catálogo documenta seis oficinas terminadas en dos tamaños nominales, 20 FT y 40 FT.",
+    "status": "verified",
+    "visibility": "public",
+    "volatility": "stable",
+    "sourceIds": [
+      "source:oficinas-modulares-pdf",
+      "source:oficinas-page"
+    ],
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "claim:office-capacities",
+    "subjectId": "service:relocatable-offices",
+    "statement": "La capacidad de cada oficina corresponde a la distribución que muestra su ficha.",
+    "status": "verified",
+    "visibility": "public",
+    "volatility": "stable",
+    "sourceIds": [
+      "source:oficinas-modulares-pdf"
+    ],
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "claim:office-areas",
+    "subjectId": "service:relocatable-offices",
+    "statement": "Las superficies publicadas son las que indica cada ficha del catálogo.",
+    "status": "verified",
+    "visibility": "public",
+    "volatility": "stable",
+    "sourceIds": [
+      "source:oficinas-modulares-pdf"
+    ],
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "claim:office-catalog-reference-prices",
+    "subjectId": "service:relocatable-offices",
+    "statement": "Los importes del catálogo son referencias en MXN con IVA incluido. La vigencia comercial y el alcance final se confirman en la cotización.",
+    "status": "verified",
+    "visibility": "public",
+    "volatility": "dynamic",
+    "sourceIds": [
+      "source:oficinas-modulares-pdf",
+      "source:oficinas-page"
+    ],
+    "verifiedAt": "2026-11-30",
+    "reviewAfter": "2027-02-28"
+  },
+  {
+    "id": "claim:office-equipment-by-model",
+    "subjectId": "service:relocatable-offices",
+    "statement": "Las fichas indican contactos, iluminación y un minisplit por modelo. El sanitario y otros elementos dependen de la ficha.",
+    "status": "verified",
+    "visibility": "public",
+    "volatility": "stable",
+    "sourceIds": [
+      "source:oficinas-modulares-pdf"
+    ],
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "claim:office-sale-rental",
+    "subjectId": "service:relocatable-offices",
+    "statement": "Creativos Espacios atiende consultas de compra y renta. Modalidad, configuración y disponibilidad se confirman al cotizar.",
+    "status": "verified",
+    "visibility": "public",
+    "volatility": "dynamic",
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-moviles-cdmx"
+    ],
+    "verifiedAt": "2026-11-30",
+    "reviewAfter": "2027-02-28"
+  },
+  {
+    "id": "claim:office-relocation",
+    "subjectId": "service:relocatable-offices",
+    "statement": "La oficina se puede reubicar si el acceso, el transporte, las maniobras y el nuevo sitio son aptos.",
+    "status": "verified",
+    "visibility": "public",
+    "volatility": "project-specific",
+    "sourceIds": [
+      "source:oficinas-modulares-pdf",
+      "source:oficinas-page"
+    ],
+    "verifiedAt": "2026-11-30"
+  },
+  {
+    "id": "claim:office-coverage",
+    "subjectId": "service:relocatable-offices",
+    "statement": "Creativos Espacios atiende solicitudes en Ciudad de México y evalúa destinos en la Zona Metropolitana del Valle de México según ubicación, acceso y maniobras.",
+    "status": "verified",
+    "visibility": "public",
+    "volatility": "periodic",
+    "sourceIds": [
+      "source:oficinas-moviles-cdmx",
+      "source:oficinas-page",
+      "source:contact"
+    ],
+    "verifiedAt": "2026-11-30",
+    "reviewAfter": "2027-02-28"
   }
 ]

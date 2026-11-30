@@ -136,5 +136,95 @@
     "term": "empresa certificada",
     "definition": "Término a evitar salvo que se especifique la certificación validada.",
     "context": "avoid"
+  },
+  {
+    "id": "term:mobile-office",
+    "term": "oficina móvil",
+    "definition": "Espacio de trabajo acondicionado para funciones administrativas u operativas que puede trasladarse previa evaluación logística.",
+    "context": "preferred"
+  },
+  {
+    "id": "term:modular-office",
+    "term": "oficina modular",
+    "definition": "Oficina acondicionada sobre uno o más módulos. El catálogo estándar describe oficinas de un solo módulo.",
+    "context": "preferred"
+  },
+  {
+    "id": "term:container-office",
+    "term": "oficina en contenedor marítimo",
+    "definition": "Contenedor marítimo acondicionado con distribución y equipamiento de oficina.",
+    "context": "preferred"
+  },
+  {
+    "id": "term:office-supervision",
+    "term": "oficina para supervisión de obra",
+    "definition": "Oficina de campo para coordinación de equipos y seguimiento de obra.",
+    "context": "preferred"
+  },
+  {
+    "id": "term:temporary-office",
+    "term": "oficina administrativa temporal",
+    "definition": "Espacio de trabajo para administración durante un proyecto, mudanza o ampliación.",
+    "context": "preferred"
+  },
+  {
+    "id": "term:office-cabin",
+    "term": "caseta de oficina",
+    "definition": "Expresión de búsqueda para una oficina compacta. Confirmar si el usuario requiere contenedor marítimo, sanitario o climatización.",
+    "context": "preferred"
+  },
+  {
+    "id": "term:sanitary-office",
+    "term": "oficina con sanitario",
+    "definition": "Oficina cuya ficha indica sanitario o instalación de WC y lavabo. Confirmar toma de agua y drenaje.",
+    "context": "preferred"
+  },
+  {
+    "id": "term:climatized-office",
+    "term": "oficina climatizada",
+    "definition": "Oficina con equipo de climatización según la ficha y el alcance de la cotización.",
+    "context": "preferred"
+  },
+  {
+    "id": "term:base-unit",
+    "term": "unidad base o contenedor base",
+    "definition": "Contenedor de partida para acondicionamiento. La cotización de la unidad base corresponde al contenedor.",
+    "context": "preferred"
+  },
+  {
+    "id": "term:office-fit-out",
+    "term": "acondicionamiento de oficina",
+    "definition": "Trabajo de adecuación del módulo, con distribución, acabados e instalaciones según el alcance.",
+    "context": "preferred"
+  },
+  {
+    "id": "term:finished-office",
+    "term": "oficina terminada",
+    "definition": "Módulo equipado para el uso descrito en su ficha o cotización. El sitio debe cumplir las condiciones de instalación.",
+    "context": "preferred"
+  },
+  {
+    "id": "term:standard-office",
+    "term": "oficina móvil estándar",
+    "definition": "Modelo de un módulo con distribución y equipamiento de catálogo. Disponibilidad y condiciones se confirman.",
+    "context": "preferred"
+  },
+  {
+    "id": "term:multi-container",
+    "term": "configuración multi-contenedor",
+    "definition": "Integración a medida de varios módulos para ampliar superficie o habilitar funciones especiales.",
+    "context": "preferred"
+  },
+  {
+    "id": "term:custom-corporate-office",
+    "term": "proyecto modular a medida",
+    "definition": "Diseño y evaluación técnica para una distribución, alcance o integración específicos, como una oficina corporativa.",
+    "context": "preferred"
+  },
+  {
+    "id": "term:critical-infrastructure",
+    "term": "infraestructura crítica",
+    "definition": "Proyecto técnico especializado, como un Data Center, con requisitos propios de instalaciones y continuidad.",
+    "context": "preferred"
   }
 ]

@@ -8,14 +8,19 @@ import { SemanticSelectors } from '../semantic/selectors';
 import { ScrollProgress } from './ScrollProgress';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { AutoProjectsBridge } from './proyectos/AutoProjectsBridge';
+import { getCanonicalPath } from '../lib/canonical';
 
 export const Layout: React.FC = () => {
   const org = SemanticSelectors.getOrganization();
   const { pathname } = useLocation();
+  const isLocalOfficeLanding = getCanonicalPath(pathname) === '/oficinas-moviles-cdmx/';
+  const logoSrc = isLocalOfficeLanding ? '/images/oficinas-modulares/logo-ce-440.webp' : logoCreativosEspacios;
+  const footerHeadingColor = isLocalOfficeLanding ? 'text-orange-800' : 'text-brand-orange';
+  const footerMutedColor = isLocalOfficeLanding ? 'text-brand-graphite' : 'text-brand-graphite/40';
   useScrollReveal(pathname);
 
   return (
-    <div className="min-h-screen flex flex-col bg-brand-white">
+    <div className="min-h-screen flex flex-col bg-brand-white" data-office-landing={isLocalOfficeLanding ? '' : undefined}>
       <Helmet>
         <script type="application/ld+json">
           {`
@@ -45,14 +50,14 @@ export const Layout: React.FC = () => {
                     "contactType": "sales",
                     "areaServed": "MX",
                     "availableLanguage": "Spanish"
-                  },
+                  }${isLocalOfficeLanding ? '' : `,
                   "sameAs": [
                     "${org.contact.whatsapp}",
                     "https://www.facebook.com/creativosespaciosmx",
                     "https://www.instagram.com/creativosespaciosmx/",
                     "https://www.linkedin.com/company/creativos-espacios/",
                     "https://www.google.com/search?q=Creativos%20Espacios%20%7C%20Venta%2C%20renta%20y%20adaptación%20de%20contenedores%20marítimos"
-                  ]
+                  ]`}
                 },
                 {
                   "@type": "LocalBusiness",
@@ -70,23 +75,23 @@ export const Layout: React.FC = () => {
                     "postalCode": "${org.contact.address.postalCode}",
                     "addressCountry": "${org.contact.address.addressCountry}"
                   },
-                  "geo": {
+                  ${isLocalOfficeLanding ? '' : `"geo": {
                     "@type": "GeoCoordinates",
                     "latitude": 19.3248,
                     "longitude": -99.0494
-                  },
+                  },`}
                   "openingHoursSpecification": {
                     "@type": "OpeningHoursSpecification",
                     "dayOfWeek": ${JSON.stringify(org.contact.openingHours?.dayOfWeek ?? [])},
                     "opens": "${org.contact.openingHours?.opens ?? ''}",
                     "closes": "${org.contact.openingHours?.closes ?? ''}"
-                  },
+                  }${isLocalOfficeLanding ? '' : `,
                   "sameAs": [
                     "${org.contact.whatsapp}",
                     "https://www.facebook.com/creativosespaciosmx",
                     "https://www.instagram.com/creativosespaciosmx/",
                     "https://www.linkedin.com/company/creativos-espacios/"
-                  ]
+                  ]`}
                 },
                 {
                   "@type": "WebSite",
@@ -104,9 +109,9 @@ export const Layout: React.FC = () => {
         </script>
       </Helmet>
       <ScrollProgress />
-      <Navbar />
+      <Navbar showFloatingWhatsApp={!isLocalOfficeLanding} logoSrc={logoSrc} />
       <main className="flex-grow overflow-x-clip">
-        <div key={pathname} className="page-enter">
+        <div key={pathname} className={isLocalOfficeLanding ? undefined : 'page-enter'}>
           <Outlet />
           <AutoProjectsBridge pathname={pathname} />
         </div>
@@ -115,7 +120,7 @@ export const Layout: React.FC = () => {
         <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-20">
           <div>
             <img 
-              src={logoCreativosEspacios} 
+              src={logoSrc}
               alt="Creativos Espacios" 
               width={220}
               height={60}
@@ -148,7 +153,7 @@ export const Layout: React.FC = () => {
             </div>
           </div>
           <div>
-            <h3 className="font-sans text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] mb-6 md:mb-10 text-brand-orange">Servicios</h3>
+            <h3 className={`font-sans text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] mb-6 md:mb-10 ${footerHeadingColor}`}>Servicios</h3>
             <ul className="text-brand-graphite text-sm md:text-base space-y-4 md:space-y-5 font-sans">
               <li>
                 <Link to="/soluciones/venta-renta/" className="hover:text-brand-orange transition-colors">
@@ -173,7 +178,7 @@ export const Layout: React.FC = () => {
             </ul>
           </div>
           <div>
-            <h3 className="font-sans text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] mb-6 md:mb-10 text-brand-orange">Contacto</h3>
+            <h3 className={`font-sans text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] mb-6 md:mb-10 ${footerHeadingColor}`}>Contacto</h3>
             <p className="text-brand-graphite text-sm md:text-base leading-relaxed font-sans">
               {org.contact.email}
             </p>
@@ -184,21 +189,21 @@ export const Layout: React.FC = () => {
               href="https://google.com/maps/place/Creativos+Espacios+%7C+Venta,+renta+y+adaptaci%C3%B3n+de+contenedores+mar%C3%ADtimos/data=!4m2!3m1!1s0x0:0xcf94e14da72b42e9?sa=X&ved=1t:2428&ictx=111"
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 block text-sm leading-relaxed text-brand-graphite/60 font-sans transition-colors duration-200 hover:text-brand-orange focus-visible:outline-none focus-visible:text-brand-orange"
+              className={`mt-2 block text-sm leading-relaxed font-sans transition-colors duration-200 ${isLocalOfficeLanding ? 'motion-focus text-brand-graphite underline underline-offset-4' : 'text-brand-graphite/60 hover:text-brand-orange focus-visible:outline-none focus-visible:text-brand-orange'}`}
             >
               {org.contact.address.formattedAddress}
             </a>
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-6 lg:px-12 mt-16 md:mt-24 pt-8 md:pt-10 border-t border-brand-gray flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-brand-graphite/40 text-xs uppercase tracking-widest font-sans">
+          <p className={`${footerMutedColor} text-xs uppercase tracking-widest font-sans`}>
             © 2026 Creativos Espacios. Todos los derechos reservados.
           </p>
           <div className="flex gap-8">
-            <Link to="/privacidad/" className="text-brand-graphite/40 text-[10px] uppercase tracking-widest hover:text-brand-orange transition-colors">
+            <Link to="/privacidad/" className={`${footerMutedColor} text-[10px] uppercase tracking-widest hover:text-brand-orange transition-colors`}>
               Privacidad
             </Link>
-            <Link to="/terminos/" className="text-brand-graphite/40 text-[10px] uppercase tracking-widest hover:text-brand-orange transition-colors">
+            <Link to="/terminos/" className={`${footerMutedColor} text-[10px] uppercase tracking-widest hover:text-brand-orange transition-colors`}>
               Términos
             </Link>
           </div>

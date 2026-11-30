@@ -118,7 +118,7 @@ const VentaRenta: React.FC = () => {
             src="/images/venta-renta-hero.png"
             alt="Contenedores industriales para almacenamiento y operación"
             loading="eager"
-            {...({ fetchpriority: "high" } as any)}
+            {...({ fetchpriority: "high" } as Record<string, string>)}
             className="h-full w-full object-cover grayscale will-change-transform transition-transform duration-[1400ms] ease-out motion-reduce:transition-none md:group-hover:scale-[1.02]"
             variants={heroMotion.background}
             initial="hidden"

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { SEO } from '../components/SEO';
 import { SemanticSelectors } from '../semantic/selectors';
 import { Shield, Mail, Phone, MapPin } from 'lucide-react';
-import { getCanonicalUrl, getWebPageId, ORG_ID, WEBSITE_ID } from '../lib/canonical';
+import { getCanonicalUrl, getWebPageId, WEBSITE_ID } from '../lib/canonical';
 
 const Privacidad: React.FC = () => {
   const org = SemanticSelectors.getOrganization();

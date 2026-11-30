@@ -10,9 +10,14 @@ interface SEOProps {
   canonical?: string;
   type?: string;
   ogImage?: string;
-  jsonLd?: Record<string, any>;
+  jsonLd?: Record<string, unknown>;
   /** Representación alterna de la misma página (p. ej. Markdown en /ai/). Solo si existe y es 1:1. */
   markdownAlternate?: { path: string; title: string };
+  /** Título completo tal cual (sin el sufijo de marca), cuando la página ya define su marca. */
+  fullTitle?: string;
+  /** Título y descripción para redes, si difieren de los de buscadores. */
+  ogTitle?: string;
+  ogDescription?: string;
 }
 
 export const SEO: React.FC<SEOProps> = ({ 
@@ -22,10 +27,15 @@ export const SEO: React.FC<SEOProps> = ({
   type = 'website',
   ogImage,
   jsonLd,
-  markdownAlternate
+  markdownAlternate,
+  fullTitle: fullTitleOverride,
+  ogTitle,
+  ogDescription,
 }) => {
   const { pathname } = useLocation();
-  const fullTitle = `${title} | Creativos Espacios - Infraestructura Modular`;
+  const fullTitle = fullTitleOverride || `${title} | Creativos Espacios - Infraestructura Modular`;
+  const socialTitle = ogTitle || fullTitle;
+  const socialDescription = ogDescription || description;
   const siteUrl = 'https://creativosespacios.mx';
   // social-preview.png ya no está en el repo (404 en producción, verificado 2026-11-23). Sin una imagen
   // social dedicada 1200x630 se usa el logo PNG existente (1536x1024, fondo transparente).
@@ -54,8 +64,8 @@ export const SEO: React.FC<SEOProps> = ({
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={type} />
       <meta property="og:url" content={canonicalUrl} />
-      <meta property="og:title" content={fullTitle} />
-      <meta property="og:description" content={description} />
+      <meta property="og:title" content={socialTitle} />
+      <meta property="og:description" content={socialDescription} />
       <meta property="og:image" content={finalOgImage} />
       <meta property="og:site_name" content="Creativos Espacios" />
       <meta property="og:locale" content="es_MX" />
@@ -63,8 +73,8 @@ export const SEO: React.FC<SEOProps> = ({
       {/* Twitter */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:url" content={canonicalUrl} />
-      <meta name="twitter:title" content={fullTitle} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:title" content={socialTitle} />
+      <meta name="twitter:description" content={socialDescription} />
       <meta name="twitter:image" content={finalOgImage} />
 
       {/* JSON-LD para Google y LLMs */}

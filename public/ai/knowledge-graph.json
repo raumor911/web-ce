@@ -1,8 +1,8 @@
 {
   "name": "Creativos Espacios Knowledge Graph",
   "version": "2.1.0",
-  "knowledgeFingerprint": "0138a1e95ad3450ed34c955be8b74ea36e003d3f58f6a410f86123c137766cad",
-  "generatedAt": "2026-11-23T20:29:55.098Z",
+  "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5",
+  "generatedAt": "2026-11-30T23:48:51.962Z",
   "nodes": [
     {
       "id": "org:creativos-espacios",
@@ -217,9 +217,9 @@
     {
       "id": "service:relocatable-offices",
       "type": "Service",
-      "name": "Oficinas reubicables",
+      "name": "Oficinas móviles y oficinas modulares",
       "category": "Infraestructura modular",
-      "description": "Espacios de trabajo configurables diseñados para instalarse rápidamente en campo o en planta.",
+      "description": "Oficinas acondicionadas sobre contenedores marítimos de 20 y 40 pies para obra, logística, industria y proyectos temporales. Creativos Espacios atiende solicitudes de venta y renta; condiciones, disponibilidad, acondicionamiento final y logística se confirman al cotizar.",
       "transactionType": "sale-or-rental",
       "canonicalPath": "/soluciones/oficinas/",
       "availability": "subject-to-confirmation",
@@ -230,22 +230,58 @@
         "configuration:office-personal"
       ],
       "useCaseIds": [
+        "usecase:mobile-office",
         "usecase:site-supervision",
-        "usecase:temporary-administration"
+        "usecase:temporary-administration",
+        "usecase:relocatable-administrative-office",
+        "usecase:logistics-yard-office",
+        "usecase:temporary-office",
+        "usecase:staff-expansion",
+        "usecase:remodeling-continuity",
+        "usecase:office-with-sanitary",
+        "usecase:climatized-office",
+        "usecase:operations-center-meeting-room"
       ],
       "industryIds": [
         "industry:construction",
         "industry:infrastructure",
-        "industry:energy",
-        "industry:telecommunications",
-        "industry:maintenance",
+        "industry:industrial",
+        "industry:temporary-projects",
         "industry:services",
-        "industry:temporary-projects"
+        "industry:manufacturing",
+        "industry:logistics"
       ],
       "coverageIds": [
-        "coverage:national-mx",
-        "coverage:zmvm",
-        "coverage:edomex"
+        "coverage:cdmx",
+        "coverage:zmvm"
+      ],
+      "localIntentPath": "/oficinas-moviles-cdmx/",
+      "sourceIds": [
+        "source:oficinas-modulares-pdf",
+        "source:oficinas-page",
+        "source:oficinas-moviles-cdmx",
+        "source:contact"
+      ],
+      "claimIds": [
+        "claim:office-catalog-models",
+        "claim:office-capacities",
+        "claim:office-areas",
+        "claim:office-catalog-reference-prices",
+        "claim:office-equipment-by-model",
+        "claim:office-sale-rental",
+        "claim:office-relocation",
+        "claim:office-coverage"
+      ],
+      "relatedServiceIds": [
+        "service:modular-projects"
+      ],
+      "officeModelIds": [
+        "office-model:20ft-type-01",
+        "office-model:20ft-type-02",
+        "office-model:40ft-type-01",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
       ]
     },
     {
@@ -260,7 +296,9 @@
       "requiresAssessment": true,
       "useCaseIds": [
         "usecase:custom-infrastructure",
-        "usecase:specialized-operations"
+        "usecase:specialized-operations",
+        "usecase:multi-container-office",
+        "usecase:data-center"
       ],
       "industryIds": [
         "industry:construction",
@@ -279,6 +317,9 @@
         "coverage:national-mx",
         "coverage:zmvm",
         "coverage:edomex"
+      ],
+      "configurationIds": [
+        "configuration:data-center"
       ]
     },
     {
@@ -406,6 +447,613 @@
       ]
     },
     {
+      "id": "office-model:20ft-type-01",
+      "type": "OfficeModel",
+      "name": "Oficina 20 FT tipo 01",
+      "anchor": "oficina-20ft-tipo-01",
+      "serviceId": "service:relocatable-offices",
+      "canonicalPath": "/soluciones/oficinas/#oficina-20ft-tipo-01",
+      "localIntentPath": "/oficinas-moviles-cdmx/",
+      "family": "compact-office",
+      "size": "20 FT",
+      "isFinishedOffice": true,
+      "people": 7,
+      "areaM2": 14.62,
+      "dimensions": "6 m de largo × 2.44 m de ancho; altura aproximada 2.60 m",
+      "windows": "2 ventanas",
+      "doors": null,
+      "desks": null,
+      "outlets": "8 contactos de energía",
+      "outletsCount": 8,
+      "lights": "4 luminarias",
+      "lightsCount": 4,
+      "climate": "1 minisplit (capacidad por confirmar)",
+      "climateShort": "1 minisplit",
+      "sanitary": null,
+      "circuits": null,
+      "features": [
+        "Acabados de tablaroca en plafón",
+        "Piso de SPC",
+        "Cancelería de aluminio"
+      ],
+      "use": "Oficina compacta para supervisión, coordinación o equipos pequeños.",
+      "useCaseIds": [
+        "usecase:mobile-office",
+        "usecase:site-supervision",
+        "usecase:relocatable-administrative-office",
+        "usecase:temporary-office",
+        "usecase:logistics-yard-office",
+        "usecase:climatized-office"
+      ],
+      "industryIds": [
+        "industry:construction",
+        "industry:infrastructure",
+        "industry:logistics",
+        "industry:industrial",
+        "industry:temporary-projects"
+      ],
+      "price": {
+        "amount": 261252,
+        "currency": "MXN",
+        "type": "catalog-reference",
+        "status": "review-required",
+        "taxIncluded": true,
+        "lastReviewedAt": "2026-11-30",
+        "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente."
+      },
+      "images": {
+        "sketch": "/images/oficinas-modulares/oficina-20ft-tipo-01-sketch.webp",
+        "sheet": "/images/oficinas-modulares/oficina-20ft-tipo-01-ficha.webp"
+      },
+      "imageAlt": {
+        "sketch": "Sketch axonométrico de oficina modular de 20 pies tipo 01 con siete puestos de trabajo.",
+        "sheet": "Plano y fachadas de oficina modular de 20 pies tipo 01 con medidas y precio de catálogo."
+      },
+      "sourceIds": [
+        "source:oficinas-modulares-pdf",
+        "source:oficinas-page"
+      ],
+      "pdfPages": [
+        12,
+        13
+      ],
+      "publicationStatus": "public",
+      "claimIds": [
+        "claim:office-catalog-models",
+        "claim:office-capacities",
+        "claim:office-areas",
+        "claim:office-catalog-reference-prices",
+        "claim:office-equipment-by-model"
+      ],
+      "baseProductId": "product:container-20ft",
+      "coverageIds": [
+        "coverage:cdmx",
+        "coverage:zmvm"
+      ],
+      "configurationIds": [
+        "configuration:office-operation",
+        "configuration:office-supervision"
+      ],
+      "intentIds": [
+        "intent:need-mobile-office",
+        "intent:office-rental",
+        "intent:office-purchase",
+        "intent:office-rent-vs-buy",
+        "intent:office-price-20ft",
+        "intent:site-supervision-space",
+        "intent:office-logistics-yard"
+      ]
+    },
+    {
+      "id": "office-model:20ft-type-02",
+      "type": "OfficeModel",
+      "name": "Oficina 20 FT tipo 02",
+      "anchor": "oficina-20ft-tipo-02",
+      "serviceId": "service:relocatable-offices",
+      "canonicalPath": "/soluciones/oficinas/#oficina-20ft-tipo-02",
+      "localIntentPath": "/oficinas-moviles-cdmx/",
+      "family": "compact-office",
+      "size": "20 FT",
+      "isFinishedOffice": true,
+      "people": 5,
+      "areaM2": 12.62,
+      "dimensions": "6 m de largo × 2.44 m de ancho; altura aproximada 2.60 m",
+      "windows": "4 ventanas",
+      "doors": null,
+      "desks": null,
+      "outlets": "5 contactos de energía",
+      "outletsCount": 5,
+      "lights": "4 luminarias",
+      "lightsCount": 4,
+      "climate": "1 minisplit (capacidad por confirmar)",
+      "climateShort": "1 minisplit",
+      "sanitary": "Sanitario de 2.00 m² con aislante térmico, tablaroca RH en muros y plafón y cancelería de aluminio",
+      "circuits": null,
+      "features": [
+        "Acabados de tablaroca en plafón",
+        "Piso de SPC",
+        "Cancelería de aluminio"
+      ],
+      "use": "Oficina compacta con sanitario y mayor privacidad.",
+      "useCaseIds": [
+        "usecase:mobile-office",
+        "usecase:site-supervision",
+        "usecase:relocatable-administrative-office",
+        "usecase:temporary-office",
+        "usecase:logistics-yard-office",
+        "usecase:climatized-office",
+        "usecase:office-with-sanitary"
+      ],
+      "industryIds": [
+        "industry:construction",
+        "industry:infrastructure",
+        "industry:logistics",
+        "industry:industrial",
+        "industry:temporary-projects"
+      ],
+      "price": {
+        "amount": 304045,
+        "currency": "MXN",
+        "type": "catalog-reference",
+        "status": "review-required",
+        "taxIncluded": true,
+        "lastReviewedAt": "2026-11-30",
+        "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente."
+      },
+      "images": {
+        "sketch": "/images/oficinas-modulares/oficina-20ft-tipo-02-sketch.webp",
+        "sheet": "/images/oficinas-modulares/oficina-20ft-tipo-02-ficha.webp"
+      },
+      "imageAlt": {
+        "sketch": "Sketch axonométrico de oficina modular de 20 pies tipo 02 con cinco puestos de trabajo y sanitario.",
+        "sheet": "Plano y fachadas de oficina modular de 20 pies tipo 02 con sanitario, medidas y precio de catálogo."
+      },
+      "sourceIds": [
+        "source:oficinas-modulares-pdf",
+        "source:oficinas-page"
+      ],
+      "pdfPages": [
+        14,
+        15
+      ],
+      "publicationStatus": "public",
+      "claimIds": [
+        "claim:office-catalog-models",
+        "claim:office-capacities",
+        "claim:office-areas",
+        "claim:office-catalog-reference-prices",
+        "claim:office-equipment-by-model"
+      ],
+      "baseProductId": "product:container-20ft",
+      "coverageIds": [
+        "coverage:cdmx",
+        "coverage:zmvm"
+      ],
+      "configurationIds": [
+        "configuration:office-operation",
+        "configuration:office-supervision"
+      ],
+      "intentIds": [
+        "intent:need-mobile-office",
+        "intent:office-rental",
+        "intent:office-purchase",
+        "intent:office-rent-vs-buy",
+        "intent:office-price-20ft",
+        "intent:site-supervision-space",
+        "intent:office-logistics-yard"
+      ]
+    },
+    {
+      "id": "office-model:40ft-type-01",
+      "type": "OfficeModel",
+      "name": "Oficina 40 FT tipo 01",
+      "anchor": "oficina-40ft-tipo-01",
+      "serviceId": "service:relocatable-offices",
+      "canonicalPath": "/soluciones/oficinas/#oficina-40ft-tipo-01",
+      "localIntentPath": "/oficinas-moviles-cdmx/",
+      "family": "executive-operational-office",
+      "size": "40 FT",
+      "isFinishedOffice": true,
+      "people": 12,
+      "areaM2": 27.28,
+      "dimensions": "12 m de largo × 2.44 m de ancho; altura aproximada 2.60 m",
+      "windows": "5 ventanas de 1 × 1 m",
+      "doors": null,
+      "desks": "12 escritorios flotantes con cajonera",
+      "outlets": "16 contactos dúplex",
+      "outletsCount": 16,
+      "lights": "10 lámparas LED",
+      "lightsCount": 10,
+      "climate": "1 minisplit de 1.5 TR",
+      "climateShort": "1 minisplit (1.5 TR)",
+      "sanitary": null,
+      "circuits": "4 circuitos monofásicos",
+      "features": [
+        "1 barra para consumo de alimentos",
+        "Protecciones de herrería para ventanas, puerta y condensador de minisplit"
+      ],
+      "use": "Oficina operativa para equipos de trabajo y supervisión ampliada.",
+      "useCaseIds": [
+        "usecase:mobile-office",
+        "usecase:site-supervision",
+        "usecase:temporary-administration",
+        "usecase:relocatable-administrative-office",
+        "usecase:temporary-office",
+        "usecase:staff-expansion",
+        "usecase:remodeling-continuity",
+        "usecase:climatized-office"
+      ],
+      "industryIds": [
+        "industry:construction",
+        "industry:infrastructure",
+        "industry:industrial",
+        "industry:services",
+        "industry:temporary-projects"
+      ],
+      "price": {
+        "amount": 379855,
+        "currency": "MXN",
+        "type": "catalog-reference",
+        "status": "review-required",
+        "taxIncluded": true,
+        "lastReviewedAt": "2026-11-30",
+        "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente."
+      },
+      "images": {
+        "sketch": "/images/oficinas-modulares/oficina-40ft-tipo-01-sketch.webp",
+        "sheet": "/images/oficinas-modulares/oficina-40ft-tipo-01-ficha.webp"
+      },
+      "imageAlt": {
+        "sketch": "Sketch axonométrico de oficina modular de 40 pies tipo 01 con doce escritorios, barra de consumo y área de estar.",
+        "sheet": "Plano y fachadas de oficina modular de 40 pies tipo 01 con medidas y precio de catálogo."
+      },
+      "sourceIds": [
+        "source:oficinas-modulares-pdf",
+        "source:oficinas-page"
+      ],
+      "pdfPages": [
+        16,
+        17
+      ],
+      "publicationStatus": "public",
+      "claimIds": [
+        "claim:office-catalog-models",
+        "claim:office-capacities",
+        "claim:office-areas",
+        "claim:office-catalog-reference-prices",
+        "claim:office-equipment-by-model"
+      ],
+      "baseProductId": "product:container-40ft",
+      "coverageIds": [
+        "coverage:cdmx",
+        "coverage:zmvm"
+      ],
+      "configurationIds": [
+        "configuration:office-operation",
+        "configuration:office-supervision",
+        "configuration:office-personal"
+      ],
+      "intentIds": [
+        "intent:need-mobile-office",
+        "intent:office-rental",
+        "intent:office-purchase",
+        "intent:office-rent-vs-buy",
+        "intent:office-price-40ft",
+        "intent:site-supervision-space",
+        "intent:office-staff-expansion"
+      ]
+    },
+    {
+      "id": "office-model:40ft-type-02",
+      "type": "OfficeModel",
+      "name": "Oficina 40 FT tipo 02",
+      "anchor": "oficina-40ft-tipo-02",
+      "serviceId": "service:relocatable-offices",
+      "canonicalPath": "/soluciones/oficinas/#oficina-40ft-tipo-02",
+      "localIntentPath": "/oficinas-moviles-cdmx/",
+      "family": "executive-operational-office",
+      "size": "40 FT",
+      "isFinishedOffice": true,
+      "people": 12,
+      "areaM2": 27.28,
+      "dimensions": "12 m de largo × 2.44 m de ancho; altura aproximada 2.60 m",
+      "windows": "5 ventanas más ventana de sanitario",
+      "doors": "Puerta interior",
+      "desks": "12 escritorios flotantes con cajonera",
+      "outlets": "15 contactos dúplex",
+      "outletsCount": 15,
+      "lights": "11 lámparas LED",
+      "lightsCount": 11,
+      "climate": "1 minisplit de 1.5 TR",
+      "climateShort": "1 minisplit (1.5 TR)",
+      "sanitary": "Sanitario de 2.00 m²",
+      "circuits": "4 circuitos monofásicos y 1 circuito bifásico",
+      "features": [
+        "Barra para consumo de alimentos",
+        "Acabados de tablaroca en plafón",
+        "Piso vinílico de SPC",
+        "Cancelería de aluminio",
+        "Protección para ventanas, puerta y condensadora"
+      ],
+      "use": "Oficina operativa con sanitario, barra de consumo y capacidad para equipos grandes.",
+      "useCaseIds": [
+        "usecase:mobile-office",
+        "usecase:site-supervision",
+        "usecase:temporary-administration",
+        "usecase:relocatable-administrative-office",
+        "usecase:temporary-office",
+        "usecase:staff-expansion",
+        "usecase:remodeling-continuity",
+        "usecase:climatized-office",
+        "usecase:office-with-sanitary"
+      ],
+      "industryIds": [
+        "industry:construction",
+        "industry:infrastructure",
+        "industry:industrial",
+        "industry:services",
+        "industry:temporary-projects"
+      ],
+      "price": {
+        "amount": 442368,
+        "currency": "MXN",
+        "type": "catalog-reference",
+        "status": "review-required",
+        "taxIncluded": true,
+        "lastReviewedAt": "2026-11-30",
+        "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente."
+      },
+      "images": {
+        "sketch": "/images/oficinas-modulares/oficina-40ft-tipo-02-sketch.webp",
+        "sheet": "/images/oficinas-modulares/oficina-40ft-tipo-02-ficha.webp"
+      },
+      "imageAlt": {
+        "sketch": "Sketch axonométrico de oficina modular de 40 pies tipo 02 con escritorios, barra y sanitario.",
+        "sheet": "Plano y fachadas de oficina modular de 40 pies tipo 02 con sanitario, medidas y precio de catálogo."
+      },
+      "sourceIds": [
+        "source:oficinas-modulares-pdf",
+        "source:oficinas-page"
+      ],
+      "pdfPages": [
+        18,
+        19
+      ],
+      "publicationStatus": "public",
+      "claimIds": [
+        "claim:office-catalog-models",
+        "claim:office-capacities",
+        "claim:office-areas",
+        "claim:office-catalog-reference-prices",
+        "claim:office-equipment-by-model"
+      ],
+      "baseProductId": "product:container-40ft",
+      "coverageIds": [
+        "coverage:cdmx",
+        "coverage:zmvm"
+      ],
+      "configurationIds": [
+        "configuration:office-operation",
+        "configuration:office-supervision",
+        "configuration:office-personal"
+      ],
+      "intentIds": [
+        "intent:need-mobile-office",
+        "intent:office-rental",
+        "intent:office-purchase",
+        "intent:office-rent-vs-buy",
+        "intent:office-price-40ft",
+        "intent:site-supervision-space",
+        "intent:office-staff-expansion"
+      ]
+    },
+    {
+      "id": "office-model:40ft-type-03",
+      "type": "OfficeModel",
+      "name": "Oficina 40 FT tipo 03",
+      "anchor": "oficina-40ft-tipo-03",
+      "serviceId": "service:relocatable-offices",
+      "canonicalPath": "/soluciones/oficinas/#oficina-40ft-tipo-03",
+      "localIntentPath": "/oficinas-moviles-cdmx/",
+      "family": "executive-operational-office",
+      "size": "40 FT",
+      "isFinishedOffice": true,
+      "people": 13,
+      "areaM2": 27.28,
+      "dimensions": "12 m de largo × 2.44 m de ancho; altura aproximada 2.60 m",
+      "windows": "6 ventanas más 1 ventana de 0.4 × 0.4 m (privado)",
+      "doors": "2 puertas de aluminio",
+      "desks": "12 escritorios flotantes con cajonera",
+      "outlets": "16 contactos dúplex",
+      "outletsCount": 16,
+      "lights": "10 lámparas LED",
+      "lightsCount": 10,
+      "climate": "1 minisplit de 1.5 TR",
+      "climateShort": "1 minisplit (1.5 TR)",
+      "sanitary": null,
+      "circuits": "Instalación eléctrica de 220 V con 4 circuitos monofásicos y 1 circuito bifásico",
+      "features": [
+        "Falso plafón y muros divisorios de tablaroca aislados",
+        "Piso vinílico de SPC",
+        "1 barra para consumo de alimentos",
+        "Protecciones de herrería para ventanas, puerta y condensador de minisplit"
+      ],
+      "use": "Oficina para equipos de operación con área privada.",
+      "useCaseIds": [
+        "usecase:mobile-office",
+        "usecase:site-supervision",
+        "usecase:temporary-administration",
+        "usecase:relocatable-administrative-office",
+        "usecase:temporary-office",
+        "usecase:staff-expansion",
+        "usecase:remodeling-continuity",
+        "usecase:climatized-office",
+        "usecase:operations-center-meeting-room"
+      ],
+      "industryIds": [
+        "industry:construction",
+        "industry:infrastructure",
+        "industry:industrial",
+        "industry:services",
+        "industry:temporary-projects"
+      ],
+      "price": {
+        "amount": 431745,
+        "currency": "MXN",
+        "type": "catalog-reference",
+        "status": "review-required",
+        "taxIncluded": true,
+        "lastReviewedAt": "2026-11-30",
+        "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente."
+      },
+      "images": {
+        "sketch": "/images/oficinas-modulares/oficina-40ft-tipo-03-sketch.webp",
+        "sheet": "/images/oficinas-modulares/oficina-40ft-tipo-03-ficha.webp"
+      },
+      "imageAlt": {
+        "sketch": "Sketch axonométrico de oficina modular de 40 pies tipo 03 con privado, doce escritorios y barra de consumo.",
+        "sheet": "Plano y fachadas de oficina modular de 40 pies tipo 03 con privado, medidas y precio de catálogo."
+      },
+      "sourceIds": [
+        "source:oficinas-modulares-pdf",
+        "source:oficinas-page"
+      ],
+      "pdfPages": [
+        20,
+        21
+      ],
+      "publicationStatus": "public",
+      "claimIds": [
+        "claim:office-catalog-models",
+        "claim:office-capacities",
+        "claim:office-areas",
+        "claim:office-catalog-reference-prices",
+        "claim:office-equipment-by-model"
+      ],
+      "baseProductId": "product:container-40ft",
+      "coverageIds": [
+        "coverage:cdmx",
+        "coverage:zmvm"
+      ],
+      "configurationIds": [
+        "configuration:office-operation",
+        "configuration:office-supervision",
+        "configuration:office-personal"
+      ],
+      "intentIds": [
+        "intent:need-mobile-office",
+        "intent:office-rental",
+        "intent:office-purchase",
+        "intent:office-rent-vs-buy",
+        "intent:office-price-40ft",
+        "intent:site-supervision-space",
+        "intent:office-staff-expansion"
+      ]
+    },
+    {
+      "id": "office-model:40ft-type-04",
+      "type": "OfficeModel",
+      "name": "Oficina 40 FT tipo 04",
+      "anchor": "oficina-40ft-tipo-04",
+      "serviceId": "service:relocatable-offices",
+      "canonicalPath": "/soluciones/oficinas/#oficina-40ft-tipo-04",
+      "localIntentPath": "/oficinas-moviles-cdmx/",
+      "family": "executive-operational-office",
+      "size": "40 FT",
+      "isFinishedOffice": true,
+      "people": 13,
+      "areaM2": 27.28,
+      "dimensions": "12 m de largo × 2.44 m de ancho; altura aproximada 2.60 m",
+      "windows": "5 ventanas más 1 ventana de 0.4 × 0.4 m",
+      "doors": "3 puertas de aluminio",
+      "desks": "13 escritorios flotantes con cajonera",
+      "outlets": "15 contactos dúplex",
+      "outletsCount": 15,
+      "lights": "11 lámparas LED",
+      "lightsCount": 11,
+      "climate": "1 minisplit de 1.5 TR",
+      "climateShort": "1 minisplit (1.5 TR)",
+      "sanitary": "Instalación de WC y lavabo",
+      "circuits": "Instalación eléctrica de 220 V con 3 circuitos monofásicos y 1 circuito bifásico",
+      "features": [
+        "Falso plafón y muros divisorios de tablaroca aislados",
+        "Piso vinílico de SPC",
+        "Protecciones de herrería para ventanas, puerta y condensador de minisplit"
+      ],
+      "use": "Oficina de mayor capacidad con sanitario y operación de equipo completo.",
+      "useCaseIds": [
+        "usecase:mobile-office",
+        "usecase:site-supervision",
+        "usecase:temporary-administration",
+        "usecase:relocatable-administrative-office",
+        "usecase:temporary-office",
+        "usecase:staff-expansion",
+        "usecase:remodeling-continuity",
+        "usecase:climatized-office",
+        "usecase:office-with-sanitary",
+        "usecase:operations-center-meeting-room"
+      ],
+      "industryIds": [
+        "industry:construction",
+        "industry:infrastructure",
+        "industry:industrial",
+        "industry:services",
+        "industry:temporary-projects"
+      ],
+      "price": {
+        "amount": 464786.69,
+        "currency": "MXN",
+        "type": "catalog-reference",
+        "status": "review-required",
+        "taxIncluded": true,
+        "lastReviewedAt": "2026-11-30",
+        "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente."
+      },
+      "images": {
+        "sketch": "/images/oficinas-modulares/oficina-40ft-tipo-04-sketch.webp",
+        "sheet": "/images/oficinas-modulares/oficina-40ft-tipo-04-ficha.webp"
+      },
+      "imageAlt": {
+        "sketch": "Sketch axonométrico de oficina modular de 40 pies tipo 04 con privado, trece escritorios y sanitario.",
+        "sheet": "Plano y fachadas de oficina modular de 40 pies tipo 04 con 13 puestos, WC, lavabo y precio de catálogo."
+      },
+      "sourceIds": [
+        "source:oficinas-modulares-pdf",
+        "source:oficinas-page"
+      ],
+      "pdfPages": [
+        22,
+        23
+      ],
+      "publicationStatus": "public",
+      "claimIds": [
+        "claim:office-catalog-models",
+        "claim:office-capacities",
+        "claim:office-areas",
+        "claim:office-catalog-reference-prices",
+        "claim:office-equipment-by-model"
+      ],
+      "baseProductId": "product:container-40ft",
+      "coverageIds": [
+        "coverage:cdmx",
+        "coverage:zmvm"
+      ],
+      "configurationIds": [
+        "configuration:office-operation",
+        "configuration:office-supervision",
+        "configuration:office-personal"
+      ],
+      "intentIds": [
+        "intent:need-mobile-office",
+        "intent:office-rental",
+        "intent:office-purchase",
+        "intent:office-rent-vs-buy",
+        "intent:office-price-40ft",
+        "intent:site-supervision-space",
+        "intent:office-staff-expansion"
+      ]
+    },
+    {
       "id": "configuration:office-supervision",
       "type": "Configuration",
       "name": "Oficina de supervisión",
@@ -418,6 +1066,21 @@
       ],
       "serviceIds": [
         "service:relocatable-offices"
+      ],
+      "useCaseIds": [
+        "usecase:site-supervision"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "officeModelIds": [
+        "office-model:20ft-type-01",
+        "office-model:20ft-type-02",
+        "office-model:40ft-type-01",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
       ]
     },
     {
@@ -427,12 +1090,28 @@
       "description": "Para personal administrativo, coordinación de contratistas y operación temporal.",
       "features": [
         "Distribución interior configurable",
-        "Preparación para voz y datos",
-        "Mobiliario según alcance",
-        "Climatización opcional"
+        "Equipamiento y mobiliario según alcance",
+        "Climatización según modelo"
       ],
       "serviceIds": [
         "service:relocatable-offices"
+      ],
+      "useCaseIds": [
+        "usecase:relocatable-administrative-office",
+        "usecase:temporary-administration",
+        "usecase:operations-center-meeting-room"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "officeModelIds": [
+        "office-model:20ft-type-01",
+        "office-model:20ft-type-02",
+        "office-model:40ft-type-01",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
       ]
     },
     {
@@ -448,6 +1127,20 @@
       ],
       "serviceIds": [
         "service:relocatable-offices"
+      ],
+      "useCaseIds": [
+        "usecase:staff-expansion",
+        "usecase:remodeling-continuity"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "officeModelIds": [
+        "office-model:40ft-type-01",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
       ]
     },
     {
@@ -526,27 +1219,70 @@
       "id": "usecase:site-supervision",
       "type": "UseCase",
       "name": "Supervisión de obra",
-      "description": "Módulos habilitados como oficinas de campo para la dirección, supervisión y control operativo de proyectos de construcción.",
+      "description": "Oficina de campo para seguimiento de obra, coordinación de contratistas y control operativo.",
       "serviceIds": [
         "service:relocatable-offices"
       ],
-      "supportedProductIds": [
+      "industryIds": [
+        "industry:construction",
+        "industry:infrastructure"
+      ],
+      "canonicalPath": "/oficina-para-supervision-de-obra-cdmx/",
+      "transactionStage": "selection",
+      "exampleExpressions": [
+        "oficina administrativa para obra",
+        "oficina para supervisión de obra en CDMX"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "baseProductIds": [
         "product:container-20ft",
         "product:container-40ft"
+      ],
+      "officeModelIds": [
+        "office-model:20ft-type-01",
+        "office-model:20ft-type-02",
+        "office-model:40ft-type-01",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
       ]
     },
     {
       "id": "usecase:temporary-administration",
       "type": "UseCase",
       "name": "Administración temporal",
-      "description": "Oficinas de transición o ampliaciones rápidas para personal administrativo durante remodelaciones o crecimiento acelerado.",
+      "description": "Espacio de trabajo para mantener funciones administrativas durante transiciones y ampliaciones.",
       "serviceIds": [
         "service:relocatable-offices"
       ],
-      "supportedProductIds": [
+      "industryIds": [
+        "industry:industrial",
+        "industry:services",
+        "industry:temporary-projects"
+      ],
+      "canonicalPath": "/soluciones/oficinas/",
+      "transactionStage": "selection",
+      "exampleExpressions": [
+        "oficina administrativa temporal",
+        "oficina de transición para personal administrativo"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "baseProductIds": [
         "product:container-20ft",
         "product:container-40ft",
         "product:container-40hc"
+      ],
+      "officeModelIds": [
+        "office-model:40ft-type-01",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
       ]
     },
     {
@@ -625,14 +1361,38 @@
       "id": "usecase:mobile-office",
       "type": "UseCase",
       "name": "Oficina móvil",
-      "description": "Espacio acondicionable y reubicable para funciones administrativas u operativas.",
+      "description": "Espacio de trabajo acondicionado sobre un contenedor marítimo para funciones administrativas u operativas. Se puede trasladar si el sitio y la maniobra lo permiten.",
       "serviceIds": [
         "service:relocatable-offices"
       ],
-      "supportedProductIds": [
+      "industryIds": [
+        "industry:construction",
+        "industry:infrastructure",
+        "industry:industrial",
+        "industry:temporary-projects"
+      ],
+      "canonicalPath": "/oficinas-moviles-cdmx/",
+      "transactionStage": "exploration",
+      "exampleExpressions": [
+        "necesito una oficina móvil en CDMX",
+        "oficina móvil en contenedor marítimo"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-moviles-cdmx"
+      ],
+      "baseProductIds": [
         "product:container-20ft",
         "product:container-40ft",
         "product:container-40hc"
+      ],
+      "officeModelIds": [
+        "office-model:20ft-type-01",
+        "office-model:20ft-type-02",
+        "office-model:40ft-type-01",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
       ]
     },
     {
@@ -647,6 +1407,272 @@
         "product:container-20ft",
         "product:container-40ft",
         "product:container-40hc"
+      ]
+    },
+    {
+      "id": "usecase:relocatable-administrative-office",
+      "type": "UseCase",
+      "name": "Oficina administrativa reubicable",
+      "description": "Oficina equipada para funciones administrativas en planta o en instalaciones operativas, sujeta a validación de sitio.",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "industryIds": [
+        "industry:industrial",
+        "industry:manufacturing",
+        "industry:services"
+      ],
+      "canonicalPath": "/oficinas-moviles-cdmx/",
+      "transactionStage": "selection",
+      "exampleExpressions": [
+        "oficina reubicable para planta",
+        "oficina administrativa en contenedor"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-moviles-cdmx"
+      ],
+      "officeModelIds": [
+        "office-model:20ft-type-01",
+        "office-model:20ft-type-02",
+        "office-model:40ft-type-01",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
+      ]
+    },
+    {
+      "id": "usecase:logistics-yard-office",
+      "type": "UseCase",
+      "name": "Oficina para patio logístico",
+      "description": "Punto de control o coordinación para patios logísticos. La ubicación y el acceso se revisan al cotizar.",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "industryIds": [
+        "industry:logistics",
+        "industry:industrial"
+      ],
+      "canonicalPath": "/oficinas-moviles-cdmx/",
+      "transactionStage": "selection",
+      "exampleExpressions": [
+        "oficina móvil para patio logístico",
+        "caseta administrativa para patio de maniobras"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-moviles-cdmx"
+      ],
+      "officeModelIds": [
+        "office-model:20ft-type-01",
+        "office-model:20ft-type-02"
+      ]
+    },
+    {
+      "id": "usecase:temporary-office",
+      "type": "UseCase",
+      "name": "Oficina temporal",
+      "description": "Espacio de trabajo para proyectos con duración definida, con modalidad y logística por confirmar.",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "industryIds": [
+        "industry:construction",
+        "industry:industrial",
+        "industry:temporary-projects"
+      ],
+      "canonicalPath": "/oficinas-moviles-cdmx/",
+      "transactionStage": "exploration",
+      "exampleExpressions": [
+        "renta de oficina temporal",
+        "oficina móvil para un proyecto temporal"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-moviles-cdmx"
+      ],
+      "officeModelIds": [
+        "office-model:20ft-type-01",
+        "office-model:20ft-type-02",
+        "office-model:40ft-type-01",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
+      ]
+    },
+    {
+      "id": "usecase:staff-expansion",
+      "type": "UseCase",
+      "name": "Ampliación temporal de personal",
+      "description": "Área de trabajo adicional para equipos en crecimiento, dimensionada según el número de personas y el uso.",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "industryIds": [
+        "industry:industrial",
+        "industry:services",
+        "industry:temporary-projects"
+      ],
+      "canonicalPath": "/soluciones/oficinas/",
+      "transactionStage": "selection",
+      "exampleExpressions": [
+        "oficina para ampliación temporal de personal",
+        "oficina modular para equipo adicional"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "officeModelIds": [
+        "office-model:40ft-type-01",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
+      ]
+    },
+    {
+      "id": "usecase:remodeling-continuity",
+      "type": "UseCase",
+      "name": "Continuidad durante remodelaciones",
+      "description": "Espacio de transición para mantener la operación administrativa durante una remodelación o mudanza.",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "industryIds": [
+        "industry:services",
+        "industry:industrial",
+        "industry:temporary-projects"
+      ],
+      "canonicalPath": "/soluciones/oficinas/",
+      "transactionStage": "selection",
+      "exampleExpressions": [
+        "oficina temporal durante remodelación",
+        "continuidad administrativa durante una mudanza"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "officeModelIds": [
+        "office-model:40ft-type-01",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
+      ]
+    },
+    {
+      "id": "usecase:office-with-sanitary",
+      "type": "UseCase",
+      "name": "Oficina con sanitario",
+      "description": "Modelo de catálogo con sanitario o instalación de WC y lavabo. Se revisan las tomas de agua y drenaje.",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "industryIds": [
+        "industry:construction",
+        "industry:industrial",
+        "industry:logistics"
+      ],
+      "canonicalPath": "/soluciones/oficinas/",
+      "transactionStage": "selection",
+      "exampleExpressions": [
+        "caseta de oficina con baño",
+        "oficina modular con WC"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "officeModelIds": [
+        "office-model:20ft-type-02",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-04"
+      ]
+    },
+    {
+      "id": "usecase:climatized-office",
+      "type": "UseCase",
+      "name": "Oficina climatizada",
+      "description": "Modelo de catálogo con minisplit según ficha. La especificación y alimentación eléctrica se confirman al cotizar.",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "industryIds": [
+        "industry:construction",
+        "industry:industrial",
+        "industry:logistics",
+        "industry:temporary-projects"
+      ],
+      "canonicalPath": "/soluciones/oficinas/",
+      "transactionStage": "selection",
+      "exampleExpressions": [
+        "oficina móvil con aire acondicionado",
+        "oficina en contenedor con minisplit"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "officeModelIds": [
+        "office-model:20ft-type-01",
+        "office-model:20ft-type-02",
+        "office-model:40ft-type-01",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
+      ]
+    },
+    {
+      "id": "usecase:operations-center-meeting-room",
+      "type": "UseCase",
+      "name": "Sala de juntas o centro de operaciones",
+      "description": "Oficina de 40 FT con distribución para coordinación o con espacio privado. Se revisa si la función requiere otra distribución.",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "industryIds": [
+        "industry:services",
+        "industry:logistics",
+        "industry:industrial"
+      ],
+      "canonicalPath": "/soluciones/oficinas/",
+      "transactionStage": "selection",
+      "exampleExpressions": [
+        "sala de juntas en contenedor",
+        "centro de operaciones modular"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "officeModelIds": [
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
+      ]
+    },
+    {
+      "id": "usecase:multi-container-office",
+      "type": "UseCase",
+      "name": "Configuración multi-contenedor",
+      "description": "Proyecto especial con varios módulos para ganar superficie o incorporar una distribución específica. Requiere evaluación y diseño a medida.",
+      "serviceIds": [
+        "service:modular-projects"
+      ],
+      "industryIds": [
+        "industry:construction",
+        "industry:infrastructure",
+        "industry:industrial",
+        "industry:services"
+      ],
+      "canonicalPath": "/contenedores-one-trip-para-proyectos-corporativos-cdmx/",
+      "transactionStage": "validation",
+      "exampleExpressions": [
+        "oficina corporativa multi-contenedor",
+        "unir contenedores para construir oficinas"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
       ]
     },
     {
@@ -732,6 +1758,13 @@
       "type": "regional",
       "name": "Estado de México",
       "countryCode": "MX"
+    },
+    {
+      "id": "coverage:cdmx",
+      "type": "local",
+      "name": "Ciudad de México",
+      "countryCode": "MX",
+      "locationId": "loc:cdmx"
     },
     {
       "id": "case:makerspace-santa-cruz-meyehualco",
@@ -1197,36 +2230,48 @@
       "type": "FAQ",
       "name": "¿Las oficinas incluyen instalaciones eléctricas?",
       "question": "¿Las oficinas incluyen instalaciones eléctricas?",
-      "answer": "Sí, nuestras oficinas reubicables se entregan con instalaciones eléctricas base, iluminación y preparación para servicios, de acuerdo con el alcance técnico contratado.",
+      "answer": "Las fichas indican contactos y luminarias. El voltaje, los circuitos y la acometida requerida se confirman según el modelo y el sitio.",
       "category": "oficinas",
       "serviceIds": [
         "service:relocatable-offices"
       ],
-      "status": "published"
+      "status": "published",
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ]
     },
     {
       "id": "faq:office-relocation",
       "type": "FAQ",
-      "name": "¿Se pueden reubicar las oficinas?",
-      "question": "¿Se pueden reubicar las oficinas?",
-      "answer": "Están diseñadas específicamente para ser reubicables. Su estructura modular permite el traslado a nuevos frentes de obra o ubicaciones operativas cuando el proyecto lo requiera.",
+      "name": "¿Se pueden reubicar?",
+      "question": "¿Se pueden reubicar?",
+      "answer": "Sí. Cada traslado requiere validar transporte, maniobra y preparación del nuevo sitio.",
       "category": "oficinas",
       "serviceIds": [
         "service:relocatable-offices"
       ],
-      "status": "published"
+      "status": "published",
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ]
     },
     {
       "id": "faq:office-insulation",
       "type": "FAQ",
-      "name": "¿Cuentan con aislamiento térmico?",
-      "question": "¿Cuentan con aislamiento térmico?",
-      "answer": "Sí, incorporamos soluciones de aislamiento y climatización para garantizar un entorno de trabajo confortable y productivo en distintos climas.",
+      "name": "¿Las oficinas tienen aislamiento térmico?",
+      "question": "¿Las oficinas tienen aislamiento térmico?",
+      "answer": "El catálogo describe aislamiento térmico en el techo. El alcance exacto en el resto del módulo se confirma según el modelo.",
       "category": "oficinas",
       "serviceIds": [
         "service:relocatable-offices"
       ],
-      "status": "published"
+      "status": "published",
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ]
     },
     {
       "id": "faq:proyectos-what-is-special",
@@ -1473,24 +2518,32 @@
       "type": "FAQ",
       "name": "¿Qué es una oficina móvil en contenedor?",
       "question": "¿Qué es una oficina móvil en contenedor?",
-      "answer": "Es un espacio de trabajo reubicable basado en la estructura de un contenedor marítimo, acondicionado con instalaciones y acabados para cumplir funciones administrativas u operativas.",
+      "answer": "Es un espacio de trabajo acondicionado sobre un contenedor marítimo para funciones administrativas u operativas. Su reubicación depende del acceso, el transporte y las maniobras.",
       "category": "oficina-movil",
       "serviceIds": [
         "service:relocatable-offices"
       ],
-      "status": "published"
+      "status": "published",
+      "sourceIds": [
+        "source:oficinas-moviles-cdmx",
+        "source:oficinas-page"
+      ]
     },
     {
       "id": "faq:oficina-movil-buy-or-rent",
       "type": "FAQ",
       "name": "¿Puede comprarse o rentarse?",
       "question": "¿Puede comprarse o rentarse?",
-      "answer": "Sí, disponemos de ambas modalidades. La renta es ideal para proyectos temporales, mientras que la compra se recomienda para operaciones de largo plazo.",
+      "answer": "Creativos Espacios atiende solicitudes de venta y renta. La renta puede convenir para necesidades temporales y la compra para uso recurrente. La disponibilidad y el alcance se confirman al cotizar.",
       "category": "oficina-movil",
       "serviceIds": [
         "service:relocatable-offices"
       ],
-      "status": "published"
+      "status": "published",
+      "sourceIds": [
+        "source:oficinas-moviles-cdmx",
+        "source:oficinas-page"
+      ]
     },
     {
       "id": "faq:oficina-movil-acondicionamiento",
@@ -1502,7 +2555,11 @@
       "serviceIds": [
         "service:relocatable-offices"
       ],
-      "status": "published"
+      "status": "published",
+      "sourceIds": [
+        "source:oficinas-moviles-cdmx",
+        "source:oficinas-page"
+      ]
     },
     {
       "id": "faq:oficina-movil-obra-use",
@@ -1514,19 +2571,27 @@
       "serviceIds": [
         "service:relocatable-offices"
       ],
-      "status": "published"
+      "status": "published",
+      "sourceIds": [
+        "source:oficinas-moviles-cdmx",
+        "source:oficinas-page"
+      ]
     },
     {
       "id": "faq:oficina-movil-sizes",
       "type": "FAQ",
       "name": "¿Qué tamaño puede utilizarse?",
       "question": "¿Qué tamaño puede utilizarse?",
-      "answer": "Se pueden utilizar unidades de 20 pies para oficinas compactas o 40 pies (estándar o High Cube) cuando se requiere mayor superficie de trabajo.",
+      "answer": "El catálogo incluye modelos de 20 y 40 pies. Consulta sus fichas para comparar capacidad, superficie y equipamiento.",
       "category": "oficina-movil",
       "serviceIds": [
         "service:relocatable-offices"
       ],
-      "status": "published"
+      "status": "published",
+      "sourceIds": [
+        "source:oficinas-moviles-cdmx",
+        "source:oficinas-page"
+      ]
     },
     {
       "id": "faq:20ft-when-to-choose",
@@ -2271,6 +3336,354 @@
       "status": "published"
     },
     {
+      "id": "faq:office-models",
+      "type": "FAQ",
+      "name": "¿Qué modelos de oficina ofrece Creativos Espacios?",
+      "question": "¿Qué modelos de oficina ofrece Creativos Espacios?",
+      "answer": "Oficina 20 FT tipo 01; Oficina 20 FT tipo 02; Oficina 40 FT tipo 01; Oficina 40 FT tipo 02; Oficina 40 FT tipo 03; Oficina 40 FT tipo 04. Las fichas permiten comparar distribución y equipamiento.",
+      "category": "oficinas",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published",
+      "officeFacts": "models"
+    },
+    {
+      "id": "faq:office-sizes",
+      "type": "FAQ",
+      "name": "¿Qué diferencia hay entre una oficina de 20 y 40 pies?",
+      "question": "¿Qué diferencia hay entre una oficina de 20 y 40 pies?",
+      "answer": "Los módulos de 20 FT tienen unos 6 m de largo; los de 40 FT, unos 12 m. Ambos miden 2.44 m de ancho. La superficie útil depende de la distribución de cada modelo.",
+      "category": "oficinas",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "faq:office-capacity",
+      "type": "FAQ",
+      "name": "¿Cuántas personas caben en cada modelo?",
+      "question": "¿Cuántas personas caben en cada modelo?",
+      "answer": "Oficina 20 FT tipo 01: 7 personas; Oficina 20 FT tipo 02: 5 personas; Oficina 40 FT tipo 01: 12 personas; Oficina 40 FT tipo 02: 12 personas; Oficina 40 FT tipo 03: 13 personas; Oficina 40 FT tipo 04: 13 personas. Capacidad según la distribución de catálogo.",
+      "category": "oficinas",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published",
+      "officeFacts": "capacity"
+    },
+    {
+      "id": "faq:office-sanitary",
+      "type": "FAQ",
+      "name": "¿Qué modelos incluyen sanitario?",
+      "question": "¿Qué modelos incluyen sanitario?",
+      "answer": "Oficina 20 FT tipo 02: Sanitario de 2.00 m² con aislante térmico, tablaroca RH en muros y plafón y cancelería de aluminio; Oficina 40 FT tipo 02: Sanitario de 2.00 m²; Oficina 40 FT tipo 04: Instalación de WC y lavabo.",
+      "category": "oficinas",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published",
+      "officeFacts": "sanitary"
+    },
+    {
+      "id": "faq:office-climate",
+      "type": "FAQ",
+      "name": "¿Incluyen minisplit?",
+      "question": "¿Incluyen minisplit?",
+      "answer": "Oficina 20 FT tipo 01: 1 minisplit (capacidad por confirmar); Oficina 20 FT tipo 02: 1 minisplit (capacidad por confirmar); Oficina 40 FT tipo 01: 1 minisplit de 1.5 TR; Oficina 40 FT tipo 02: 1 minisplit de 1.5 TR; Oficina 40 FT tipo 03: 1 minisplit de 1.5 TR; Oficina 40 FT tipo 04: 1 minisplit de 1.5 TR.",
+      "category": "oficinas",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published",
+      "officeFacts": "climate"
+    },
+    {
+      "id": "faq:office-supervision",
+      "type": "FAQ",
+      "name": "¿Qué modelos están pensados para supervisión de obra?",
+      "question": "¿Qué modelos están pensados para supervisión de obra?",
+      "answer": "Los modelos compactos sirven para equipos pequeños de supervisión. Los de 40 FT ofrecen más espacio para equipos de coordinación. La elección depende de la capacidad y el equipamiento requeridos.",
+      "category": "oficinas",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "faq:office-furniture",
+      "type": "FAQ",
+      "name": "¿Incluyen mobiliario?",
+      "question": "¿Incluyen mobiliario?",
+      "answer": "El catálogo general indica que el mobiliario se cotiza por separado. Las fichas de 40 FT describen elementos integrados como escritorios flotantes y, según el modelo, barras. Confirma su alcance en la cotización.",
+      "category": "oficinas",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "faq:office-price-logistics",
+      "type": "FAQ",
+      "name": "¿El precio incluye transporte y maniobras?",
+      "question": "¿El precio incluye transporte y maniobras?",
+      "answer": "El precio de referencia incluye IVA. Transporte, maniobras, instalación en sitio, personalización y mobiliario se revisan por separado. La vigencia y el alcance final se confirman al cotizar.",
+      "category": "oficinas",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "faq:office-delivery",
+      "type": "FAQ",
+      "name": "¿Cuánto tarda la entrega?",
+      "question": "¿Cuánto tarda la entrega?",
+      "answer": "El plazo depende de la disponibilidad, la configuración y la logística hacia tu ubicación. Se confirma al cotizar.",
+      "category": "oficinas",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "faq:office-site",
+      "type": "FAQ",
+      "name": "¿Qué preparación requiere el terreno?",
+      "question": "¿Qué preparación requiere el terreno?",
+      "answer": "El terreno debe estar nivelado y compactado. Se revisan el acceso para transporte y maniobras, la acometida eléctrica y, para modelos con sanitario o tarja, el agua y drenaje.",
+      "category": "oficinas",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "faq:office-multi-container",
+      "type": "FAQ",
+      "name": "¿Se pueden unir dos o más contenedores?",
+      "question": "¿Se pueden unir dos o más contenedores?",
+      "answer": "Sí. Para plantas más amplias o distribuciones especiales se evalúa un proyecto multi-contenedor a medida, fuera de los seis modelos estándar.",
+      "category": "oficinas",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "faq:office-permit",
+      "type": "FAQ",
+      "name": "¿Se necesita permiso de construcción?",
+      "question": "¿Se necesita permiso de construcción?",
+      "answer": "Los requisitos dependen del uso, el predio y la normativa aplicable. Consúltalos con la autoridad local o el responsable del inmueble.",
+      "category": "oficinas",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "faq:office-quote",
+      "type": "FAQ",
+      "name": "¿Qué información necesitan para cotizar?",
+      "question": "¿Qué información necesitan para cotizar?",
+      "answer": "Indica la ubicación, el uso, el número de personas, la duración prevista, el acceso, las condiciones del terreno y los servicios requeridos.",
+      "category": "oficinas",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "faq:oficina-cdmx-rent",
+      "type": "FAQ",
+      "name": "¿Dónde rentar una oficina móvil en CDMX?",
+      "question": "¿Dónde rentar una oficina móvil en CDMX?",
+      "answer": "Creativos Espacios atiende solicitudes de renta de oficinas en contenedores marítimos en Ciudad de México para obras, patios logísticos y equipos administrativos temporales. Para revisar tu caso, indica la ubicación, el número de personas y la duración prevista. El modelo, la disponibilidad y la maniobra se confirman al cotizar.",
+      "category": "oficina-movil-geo",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-moviles-cdmx",
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "faq:oficina-cdmx-condition",
+      "type": "FAQ",
+      "name": "¿Qué diferencia hay entre una oficina móvil y un contenedor de almacenamiento?",
+      "question": "¿Qué diferencia hay entre una oficina móvil y un contenedor de almacenamiento?",
+      "answer": "Un contenedor de almacenamiento sirve para resguardar materiales, herramientas o inventario. Una oficina móvil parte de una unidad base que se acondiciona para trabajar. La distribución y el alcance pueden incorporar iluminación, contactos, ventanas, puertas, climatización, divisiones y, cuando el modelo lo contempla, servicios hidrosanitarios.",
+      "category": "oficina-movil-geo",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-moviles-cdmx",
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "faq:oficina-cdmx-insulation",
+      "type": "FAQ",
+      "name": "¿Qué aislamiento térmico tienen las oficinas móviles?",
+      "question": "¿Qué aislamiento térmico tienen las oficinas móviles?",
+      "answer": "El catálogo de Creativos Espacios describe aislamiento térmico en el techo. Para elegir una oficina, revisa con el equipo qué partes del módulo llevarán aislamiento y qué climatización corresponde al uso. El material, espesor, desempeño y alcance en muros, techo y piso se especifican para cada cotización.",
+      "category": "oficina-movil-geo",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-moviles-cdmx",
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "faq:oficina-cdmx-delivery",
+      "type": "FAQ",
+      "name": "¿Cuánto tarda la entrega de una oficina móvil en CDMX?",
+      "question": "¿Cuánto tarda la entrega de una oficina móvil en CDMX?",
+      "answer": "El plazo depende de la disponibilidad de la unidad, el nivel de acondicionamiento, la ubicación y la maniobra de descarga. Creativos Espacios revisa esos factores con el cliente para confirmar la fecha de entrega y las condiciones de transporte, posicionamiento y preparación del terreno de cada proyecto.",
+      "category": "oficina-movil-geo",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-moviles-cdmx",
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "faq:oficina-cdmx-site",
+      "type": "FAQ",
+      "name": "¿Qué preparación requiere el terreno?",
+      "question": "¿Qué preparación requiere el terreno?",
+      "answer": "Revisa que la superficie de apoyo esté nivelada y compactada, e identifica el acceso de transporte y el espacio de descarga. Antes de confirmar la maniobra, comparte la ubicación y fotografías de los obstáculos. Según la oficina elegida, se revisan también la acometida eléctrica y las conexiones de agua y drenaje.",
+      "category": "oficina-movil-geo",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-moviles-cdmx",
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "faq:oficina-cdmx-multiple",
+      "type": "FAQ",
+      "name": "¿Se pueden unir dos o más contenedores?",
+      "question": "¿Se pueden unir dos o más contenedores?",
+      "answer": "Una configuración multi-contenedor puede ampliar la superficie o dar cabida a una distribución corporativa especial. Creativos Espacios evalúa estos proyectos a medida según la planta, las instalaciones y la logística del sitio. Las uniones, las intervenciones en la estructura y la distribución se definen durante la revisión técnica.",
+      "category": "oficina-movil-geo",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-moviles-cdmx",
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "faq:oficina-cdmx-price",
+      "type": "FAQ",
+      "name": "¿Cuánto cuesta rentar o comprar una oficina móvil en CDMX?",
+      "question": "¿Cuánto cuesta rentar o comprar una oficina móvil en CDMX?",
+      "answer": "La inversión depende de la modalidad, el modelo, el tiempo de uso y el alcance de acondicionamiento. También cuentan el transporte, la descarga y las condiciones de instalación. El catálogo detallado muestra precios de referencia con IVA incluido. La cotización confirma el precio y los servicios incluidos para tu proyecto.",
+      "category": "oficina-movil-geo",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-moviles-cdmx",
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published"
+    },
+    {
+      "id": "faq:oficina-cdmx-adaptation",
+      "type": "FAQ",
+      "name": "¿Cuánto cuesta adaptar un contenedor como oficina?",
+      "question": "¿Cuánto cuesta adaptar un contenedor como oficina?",
+      "answer": "Para calcular el costo de adaptación se revisan el tamaño y condición de la unidad base, los acabados, el aislamiento, las instalaciones, la climatización y la distribución. El acondicionamiento y la logística forman parte de la evaluación. Indica el uso, la ubicación y el equipamiento para que CE cotice el alcance completo.",
+      "category": "oficina-movil-geo",
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "sourceIds": [
+        "source:oficinas-moviles-cdmx",
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published"
+    },
+    {
       "id": "claim:company-country",
       "type": "Claim",
       "name": "Es empresa mexicana",
@@ -2310,6 +3723,127 @@
       ]
     },
     {
+      "id": "claim:office-catalog-models",
+      "type": "Claim",
+      "name": "El catálogo documenta seis oficinas terminadas en dos tamaños nominales, 20 FT y 40 FT.",
+      "subjectId": "service:relocatable-offices",
+      "statement": "El catálogo documenta seis oficinas terminadas en dos tamaños nominales, 20 FT y 40 FT.",
+      "status": "verified",
+      "visibility": "public",
+      "volatility": "stable",
+      "sourceIds": [
+        "source:oficinas-modulares-pdf",
+        "source:oficinas-page"
+      ],
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "id": "claim:office-capacities",
+      "type": "Claim",
+      "name": "La capacidad de cada oficina corresponde a la distribución que muestra su ficha.",
+      "subjectId": "service:relocatable-offices",
+      "statement": "La capacidad de cada oficina corresponde a la distribución que muestra su ficha.",
+      "status": "verified",
+      "visibility": "public",
+      "volatility": "stable",
+      "sourceIds": [
+        "source:oficinas-modulares-pdf"
+      ],
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "id": "claim:office-areas",
+      "type": "Claim",
+      "name": "Las superficies publicadas son las que indica cada ficha del catálogo.",
+      "subjectId": "service:relocatable-offices",
+      "statement": "Las superficies publicadas son las que indica cada ficha del catálogo.",
+      "status": "verified",
+      "visibility": "public",
+      "volatility": "stable",
+      "sourceIds": [
+        "source:oficinas-modulares-pdf"
+      ],
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "id": "claim:office-catalog-reference-prices",
+      "type": "Claim",
+      "name": "Los importes del catálogo son referencias en MXN con IVA incluido. La vigencia comercial y el alcance final se confirman en la cotización.",
+      "subjectId": "service:relocatable-offices",
+      "statement": "Los importes del catálogo son referencias en MXN con IVA incluido. La vigencia comercial y el alcance final se confirman en la cotización.",
+      "status": "verified",
+      "visibility": "public",
+      "volatility": "dynamic",
+      "sourceIds": [
+        "source:oficinas-modulares-pdf",
+        "source:oficinas-page"
+      ],
+      "verifiedAt": "2026-11-30",
+      "reviewAfter": "2027-02-28"
+    },
+    {
+      "id": "claim:office-equipment-by-model",
+      "type": "Claim",
+      "name": "Las fichas indican contactos, iluminación y un minisplit por modelo. El sanitario y otros elementos dependen de la ficha.",
+      "subjectId": "service:relocatable-offices",
+      "statement": "Las fichas indican contactos, iluminación y un minisplit por modelo. El sanitario y otros elementos dependen de la ficha.",
+      "status": "verified",
+      "visibility": "public",
+      "volatility": "stable",
+      "sourceIds": [
+        "source:oficinas-modulares-pdf"
+      ],
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "id": "claim:office-sale-rental",
+      "type": "Claim",
+      "name": "Creativos Espacios atiende consultas de compra y renta. Modalidad, configuración y disponibilidad se confirman al cotizar.",
+      "subjectId": "service:relocatable-offices",
+      "statement": "Creativos Espacios atiende consultas de compra y renta. Modalidad, configuración y disponibilidad se confirman al cotizar.",
+      "status": "verified",
+      "visibility": "public",
+      "volatility": "dynamic",
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-moviles-cdmx"
+      ],
+      "verifiedAt": "2026-11-30",
+      "reviewAfter": "2027-02-28"
+    },
+    {
+      "id": "claim:office-relocation",
+      "type": "Claim",
+      "name": "La oficina se puede reubicar si el acceso, el transporte, las maniobras y el nuevo sitio son aptos.",
+      "subjectId": "service:relocatable-offices",
+      "statement": "La oficina se puede reubicar si el acceso, el transporte, las maniobras y el nuevo sitio son aptos.",
+      "status": "verified",
+      "visibility": "public",
+      "volatility": "project-specific",
+      "sourceIds": [
+        "source:oficinas-modulares-pdf",
+        "source:oficinas-page"
+      ],
+      "verifiedAt": "2026-11-30"
+    },
+    {
+      "id": "claim:office-coverage",
+      "type": "Claim",
+      "name": "Creativos Espacios atiende solicitudes en Ciudad de México y evalúa destinos en la Zona Metropolitana del Valle de México según ubicación, acceso y maniobras.",
+      "subjectId": "service:relocatable-offices",
+      "statement": "Creativos Espacios atiende solicitudes en Ciudad de México y evalúa destinos en la Zona Metropolitana del Valle de México según ubicación, acceso y maniobras.",
+      "status": "verified",
+      "visibility": "public",
+      "volatility": "periodic",
+      "sourceIds": [
+        "source:oficinas-moviles-cdmx",
+        "source:oficinas-page",
+        "source:contact"
+      ],
+      "verifiedAt": "2026-11-30",
+      "reviewAfter": "2027-02-28"
+    },
+    {
       "id": "source:homepage",
       "type": "webpage",
       "name": "Creativos Espacios - Homepage",
@@ -2331,9 +3865,9 @@
       "status": "canonical"
     },
     {
-      "id": "source:solutions-oficinas",
+      "id": "source:oficinas-page",
       "type": "webpage",
-      "name": "Oficinas Reubicables",
+      "name": "Oficinas móviles y modulares de Creativos Espacios",
       "url": "https://creativosespacios.mx/soluciones/oficinas/",
       "status": "canonical"
     },
@@ -2357,6 +3891,20 @@
       "name": "Proyectos realizados con contenedores adaptados",
       "url": "https://creativosespacios.mx/proyectos-realizados-contenedores-modulares/",
       "status": "canonical"
+    },
+    {
+      "id": "source:oficinas-moviles-cdmx",
+      "type": "webpage",
+      "name": "Oficinas móviles en CDMX",
+      "url": "https://creativosespacios.mx/oficinas-moviles-cdmx/",
+      "status": "canonical"
+    },
+    {
+      "id": "source:oficinas-modulares-pdf",
+      "type": "document",
+      "name": "OFICINAS MODULARES.pdf — catálogo de Creativos Espacios",
+      "status": "reference",
+      "description": "Medidas y condiciones generales en págs. 2 y 4–9. Fichas y sketches en págs. 12–23."
     },
     {
       "id": "commercial:sales",
@@ -2495,11 +4043,11 @@
     {
       "id": "intent:site-supervision-space",
       "type": "Intent",
-      "name": "Espacio para supervisión de obra",
-      "description": "Habilitar un espacio de trabajo en sitio para la dirección y control de proyectos.",
-      "goal": "Control y dirección en campo",
-      "need": "Oficina en terreno",
-      "transactionStage": "exploration",
+      "name": "Oficina administrativa para obra",
+      "description": "Habilitar un espacio para supervisión y coordinación de obra.",
+      "goal": "Habilitar un espacio para supervisión y coordinación de obra",
+      "need": "Oficina de campo para el equipo de obra",
+      "transactionStage": "selection",
       "useCaseIds": [
         "usecase:site-supervision"
       ],
@@ -2514,15 +4062,28 @@
         "industry:infrastructure"
       ],
       "exampleExpressions": [
-        "Oficina para residente de obra",
-        "Espacio para arquitectos en proyecto",
-        "Caseta para reuniones de avance"
+        "Oficina administrativa para obra",
+        "Oficina modular para supervisión de obra en CDMX"
       ],
       "sourceIds": [
-        "source:solutions-oficinas"
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
       ],
       "status": "published",
-      "visibility": "public"
+      "visibility": "public",
+      "canonicalPath": "/oficina-para-supervision-de-obra-cdmx/",
+      "coverageIds": [
+        "coverage:cdmx",
+        "coverage:zmvm"
+      ],
+      "officeModelIds": [
+        "office-model:20ft-type-01",
+        "office-model:20ft-type-02",
+        "office-model:40ft-type-01",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
+      ]
     },
     {
       "id": "intent:need-container-warehouse",
@@ -2576,10 +4137,10 @@
     {
       "id": "intent:need-mobile-office",
       "type": "Intent",
-      "name": "Necesidad de oficina móvil",
-      "description": "Habilitar un espacio de trabajo acondicionado y reubicable para funciones administrativas.",
-      "goal": "Establecer un punto de trabajo funcional en cualquier ubicación",
-      "need": "Espacio administrativo reubicable",
+      "name": "Necesidad de oficina móvil en CDMX",
+      "description": "Encontrar una oficina móvil en contenedor en CDMX.",
+      "goal": "Encontrar una oficina móvil en contenedor en CDMX",
+      "need": "Espacio de trabajo reubicable",
       "transactionStage": "exploration",
       "useCaseIds": [
         "usecase:mobile-office"
@@ -2589,11 +4150,32 @@
       ],
       "exampleExpressions": [
         "Necesito una oficina móvil en CDMX",
-        "Contenedor acondicionado para oficina",
-        "Espacio de trabajo temporal en planta"
+        "Dónde rentar una oficina móvil en CDMX",
+        "Oficina móvil en contenedor marítimo",
+        "Oficina modular para obra en CDMX",
+        "Oficina reubicable para planta",
+        "Caseta de oficina con baño",
+        "Oficina móvil con aire acondicionado"
       ],
       "status": "published",
-      "visibility": "public"
+      "visibility": "public",
+      "canonicalPath": "/oficinas-moviles-cdmx/",
+      "coverageIds": [
+        "coverage:cdmx",
+        "coverage:zmvm"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-moviles-cdmx"
+      ],
+      "officeModelIds": [
+        "office-model:20ft-type-01",
+        "office-model:20ft-type-02",
+        "office-model:40ft-type-01",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
+      ]
     },
     {
       "id": "intent:container-one-trip-sale",
@@ -2791,6 +4373,287 @@
       "visibility": "public"
     },
     {
+      "id": "intent:office-rental",
+      "type": "Intent",
+      "name": "Renta de oficina móvil en CDMX",
+      "description": "Consultar una oficina en renta según plazo y disponibilidad.",
+      "goal": "Consultar una oficina en renta según plazo y disponibilidad",
+      "need": "Espacio temporal de trabajo",
+      "canonicalPath": "/oficinas-moviles-cdmx/",
+      "transactionStage": "transactional",
+      "useCaseIds": [
+        "usecase:temporary-office"
+      ],
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "exampleExpressions": [
+        "Renta de oficinas móviles en CDMX",
+        "Dónde rentar una oficina móvil en CDMX"
+      ],
+      "coverageIds": [
+        "coverage:cdmx",
+        "coverage:zmvm"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-moviles-cdmx"
+      ],
+      "status": "published",
+      "visibility": "public",
+      "officeModelIds": [
+        "office-model:20ft-type-01",
+        "office-model:20ft-type-02",
+        "office-model:40ft-type-01",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
+      ]
+    },
+    {
+      "id": "intent:office-purchase",
+      "type": "Intent",
+      "name": "Compra de oficina móvil en CDMX",
+      "description": "Cotizar una oficina modular para uso recurrente.",
+      "goal": "Cotizar una oficina modular para uso recurrente",
+      "need": "Oficina acondicionada en propiedad",
+      "canonicalPath": "/oficinas-moviles-cdmx/",
+      "transactionStage": "transactional",
+      "useCaseIds": [
+        "usecase:mobile-office"
+      ],
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "exampleExpressions": [
+        "Comprar oficina móvil en CDMX",
+        "Venta de casetas de oficina en contenedor"
+      ],
+      "coverageIds": [
+        "coverage:cdmx",
+        "coverage:zmvm"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-moviles-cdmx"
+      ],
+      "status": "published",
+      "visibility": "public",
+      "officeModelIds": [
+        "office-model:20ft-type-01",
+        "office-model:20ft-type-02",
+        "office-model:40ft-type-01",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
+      ]
+    },
+    {
+      "id": "intent:office-rent-vs-buy",
+      "type": "Intent",
+      "name": "Comparar renta y compra de oficina móvil",
+      "description": "Evaluar modalidad según duración, recurrencia y acondicionamiento.",
+      "goal": "Evaluar modalidad según duración, recurrencia y acondicionamiento",
+      "need": "Comparación de alternativas comerciales",
+      "canonicalPath": "/oficinas-moviles-cdmx/",
+      "transactionStage": "comparison",
+      "useCaseIds": [
+        "usecase:mobile-office",
+        "usecase:temporary-office"
+      ],
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "exampleExpressions": [
+        "¿Conviene comprar o rentar una oficina móvil?",
+        "Comparar renta y venta de oficinas modulares"
+      ],
+      "coverageIds": [
+        "coverage:cdmx",
+        "coverage:zmvm"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-moviles-cdmx"
+      ],
+      "status": "published",
+      "visibility": "public",
+      "officeModelIds": [
+        "office-model:20ft-type-01",
+        "office-model:20ft-type-02",
+        "office-model:40ft-type-01",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
+      ]
+    },
+    {
+      "id": "intent:office-price-20ft",
+      "type": "Intent",
+      "name": "Precio de oficina modular de 20 pies",
+      "description": "Consultar referencias de precio y equipamiento de modelos de 20 FT.",
+      "goal": "Consultar referencias de precio y equipamiento de modelos de 20 FT",
+      "need": "Oficina compacta de catálogo",
+      "canonicalPath": "/soluciones/oficinas/",
+      "transactionStage": "comparison",
+      "useCaseIds": [],
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "exampleExpressions": [
+        "Precio de oficina modular de 20 pies",
+        "Cuánto cuesta una oficina de 20 FT"
+      ],
+      "coverageIds": [
+        "coverage:cdmx",
+        "coverage:zmvm"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published",
+      "visibility": "public",
+      "officeModelIds": [
+        "office-model:20ft-type-01",
+        "office-model:20ft-type-02"
+      ]
+    },
+    {
+      "id": "intent:office-price-40ft",
+      "type": "Intent",
+      "name": "Precio de oficina modular de 40 pies",
+      "description": "Consultar referencias de precio y equipamiento de modelos de 40 FT.",
+      "goal": "Consultar referencias de precio y equipamiento de modelos de 40 FT",
+      "need": "Oficina operativa de catálogo",
+      "canonicalPath": "/soluciones/oficinas/",
+      "transactionStage": "comparison",
+      "useCaseIds": [],
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "exampleExpressions": [
+        "Precio de oficina modular de 40 pies",
+        "Cuánto cuesta una oficina de 40 FT con baño"
+      ],
+      "coverageIds": [
+        "coverage:cdmx",
+        "coverage:zmvm"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published",
+      "visibility": "public",
+      "officeModelIds": [
+        "office-model:40ft-type-01",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
+      ]
+    },
+    {
+      "id": "intent:office-logistics-yard",
+      "type": "Intent",
+      "name": "Oficina móvil para patio logístico",
+      "description": "Ubicar un punto de control o coordinación en el patio.",
+      "goal": "Ubicar un punto de control o coordinación en el patio",
+      "need": "Área operativa reubicable",
+      "canonicalPath": "/oficinas-moviles-cdmx/",
+      "transactionStage": "selection",
+      "useCaseIds": [
+        "usecase:logistics-yard-office"
+      ],
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "exampleExpressions": [
+        "Oficina móvil para patio logístico",
+        "Caseta de control en patio de maniobras"
+      ],
+      "coverageIds": [
+        "coverage:cdmx",
+        "coverage:zmvm"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-moviles-cdmx"
+      ],
+      "status": "published",
+      "visibility": "public",
+      "officeModelIds": [
+        "office-model:20ft-type-01",
+        "office-model:20ft-type-02"
+      ]
+    },
+    {
+      "id": "intent:office-staff-expansion",
+      "type": "Intent",
+      "name": "Oficina para ampliación temporal de personal",
+      "description": "Seleccionar espacio adicional según el equipo.",
+      "goal": "Seleccionar espacio adicional según el equipo",
+      "need": "Capacidad temporal para más personal",
+      "canonicalPath": "/soluciones/oficinas/",
+      "transactionStage": "selection",
+      "useCaseIds": [
+        "usecase:staff-expansion"
+      ],
+      "serviceIds": [
+        "service:relocatable-offices"
+      ],
+      "exampleExpressions": [
+        "Oficina para ampliación temporal de personal",
+        "Oficina modular para más puestos de trabajo"
+      ],
+      "coverageIds": [
+        "coverage:cdmx",
+        "coverage:zmvm"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published",
+      "visibility": "public",
+      "officeModelIds": [
+        "office-model:40ft-type-01",
+        "office-model:40ft-type-02",
+        "office-model:40ft-type-03",
+        "office-model:40ft-type-04"
+      ]
+    },
+    {
+      "id": "intent:corporate-office-custom",
+      "type": "Intent",
+      "name": "Oficina corporativa a medida",
+      "description": "Evaluar una oficina con varios módulos o distribución especial.",
+      "goal": "Evaluar una oficina con varios módulos o distribución especial",
+      "need": "Proyecto modular corporativo",
+      "canonicalPath": "/contenedores-one-trip-para-proyectos-corporativos-cdmx/",
+      "transactionStage": "validation",
+      "useCaseIds": [
+        "usecase:multi-container-office"
+      ],
+      "serviceIds": [
+        "service:modular-projects"
+      ],
+      "exampleExpressions": [
+        "Oficina corporativa en contenedores a medida",
+        "Proyecto multi-contenedor para oficinas corporativas"
+      ],
+      "coverageIds": [
+        "coverage:cdmx",
+        "coverage:zmvm"
+      ],
+      "sourceIds": [
+        "source:oficinas-page",
+        "source:oficinas-modulares-pdf"
+      ],
+      "status": "published",
+      "visibility": "public"
+    },
+    {
       "id": "price:container-20ft-used-sale",
       "type": "Price",
       "name": "price:container-20ft-used-sale",
@@ -2878,6 +4741,11 @@
     {
       "source": "org:creativos-espacios",
       "target": "coverage:edomex",
+      "relation": "servesArea"
+    },
+    {
+      "source": "org:creativos-espacios",
+      "target": "coverage:cdmx",
       "relation": "servesArea"
     },
     {
@@ -3087,12 +4955,57 @@
     },
     {
       "source": "service:relocatable-offices",
+      "target": "usecase:mobile-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "service:relocatable-offices",
       "target": "usecase:site-supervision",
       "relation": "supportsUseCase"
     },
     {
       "source": "service:relocatable-offices",
       "target": "usecase:temporary-administration",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "service:relocatable-offices",
+      "target": "usecase:relocatable-administrative-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "service:relocatable-offices",
+      "target": "usecase:logistics-yard-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "service:relocatable-offices",
+      "target": "usecase:temporary-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "service:relocatable-offices",
+      "target": "usecase:staff-expansion",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "service:relocatable-offices",
+      "target": "usecase:remodeling-continuity",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "service:relocatable-offices",
+      "target": "usecase:office-with-sanitary",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "service:relocatable-offices",
+      "target": "usecase:climatized-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "service:relocatable-offices",
+      "target": "usecase:operations-center-meeting-room",
       "relation": "supportsUseCase"
     },
     {
@@ -3107,22 +5020,7 @@
     },
     {
       "source": "service:relocatable-offices",
-      "target": "industry:energy",
-      "relation": "servesIndustry"
-    },
-    {
-      "source": "service:relocatable-offices",
-      "target": "industry:telecommunications",
-      "relation": "servesIndustry"
-    },
-    {
-      "source": "service:relocatable-offices",
-      "target": "industry:maintenance",
-      "relation": "servesIndustry"
-    },
-    {
-      "source": "service:relocatable-offices",
-      "target": "industry:services",
+      "target": "industry:industrial",
       "relation": "servesIndustry"
     },
     {
@@ -3132,7 +5030,22 @@
     },
     {
       "source": "service:relocatable-offices",
-      "target": "coverage:national-mx",
+      "target": "industry:services",
+      "relation": "servesIndustry"
+    },
+    {
+      "source": "service:relocatable-offices",
+      "target": "industry:manufacturing",
+      "relation": "servesIndustry"
+    },
+    {
+      "source": "service:relocatable-offices",
+      "target": "industry:logistics",
+      "relation": "servesIndustry"
+    },
+    {
+      "source": "service:relocatable-offices",
+      "target": "coverage:cdmx",
       "relation": "servesArea"
     },
     {
@@ -3142,8 +5055,43 @@
     },
     {
       "source": "service:relocatable-offices",
-      "target": "coverage:edomex",
-      "relation": "servesArea"
+      "target": "office-model:20ft-type-01",
+      "relation": "supports"
+    },
+    {
+      "source": "service:relocatable-offices",
+      "target": "office-model:20ft-type-02",
+      "relation": "supports"
+    },
+    {
+      "source": "service:relocatable-offices",
+      "target": "office-model:40ft-type-01",
+      "relation": "supports"
+    },
+    {
+      "source": "service:relocatable-offices",
+      "target": "office-model:40ft-type-02",
+      "relation": "supports"
+    },
+    {
+      "source": "service:relocatable-offices",
+      "target": "office-model:40ft-type-03",
+      "relation": "supports"
+    },
+    {
+      "source": "service:relocatable-offices",
+      "target": "office-model:40ft-type-04",
+      "relation": "supports"
+    },
+    {
+      "source": "service:relocatable-offices",
+      "target": "service:modular-projects",
+      "relation": "relatedService"
+    },
+    {
+      "source": "service:modular-projects",
+      "target": "configuration:data-center",
+      "relation": "offersConfiguration"
     },
     {
       "source": "service:modular-projects",
@@ -3153,6 +5101,16 @@
     {
       "source": "service:modular-projects",
       "target": "usecase:specialized-operations",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "service:modular-projects",
+      "target": "usecase:multi-container-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "service:modular-projects",
+      "target": "usecase:data-center",
       "relation": "supportsUseCase"
     },
     {
@@ -3226,6 +5184,811 @@
       "relation": "servesArea"
     },
     {
+      "source": "office-model:20ft-type-01",
+      "target": "product:container-20ft",
+      "relation": "basedOnContainer"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "configuration:office-operation",
+      "relation": "hasConfiguration"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "configuration:office-supervision",
+      "relation": "hasConfiguration"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "usecase:mobile-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "usecase:site-supervision",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "usecase:relocatable-administrative-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "usecase:temporary-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "usecase:logistics-yard-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "usecase:climatized-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "industry:construction",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "industry:infrastructure",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "industry:logistics",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "industry:industrial",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "industry:temporary-projects",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "coverage:cdmx",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "coverage:zmvm",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "claim:office-catalog-models",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "claim:office-capacities",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "claim:office-areas",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "claim:office-catalog-reference-prices",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:20ft-type-01",
+      "target": "claim:office-equipment-by-model",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "product:container-20ft",
+      "relation": "basedOnContainer"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "configuration:office-operation",
+      "relation": "hasConfiguration"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "configuration:office-supervision",
+      "relation": "hasConfiguration"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "usecase:mobile-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "usecase:site-supervision",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "usecase:relocatable-administrative-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "usecase:temporary-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "usecase:logistics-yard-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "usecase:climatized-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "usecase:office-with-sanitary",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "industry:construction",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "industry:infrastructure",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "industry:logistics",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "industry:industrial",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "industry:temporary-projects",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "coverage:cdmx",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "coverage:zmvm",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "claim:office-catalog-models",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "claim:office-capacities",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "claim:office-areas",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "claim:office-catalog-reference-prices",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:20ft-type-02",
+      "target": "claim:office-equipment-by-model",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "product:container-40ft",
+      "relation": "basedOnContainer"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "configuration:office-operation",
+      "relation": "hasConfiguration"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "configuration:office-supervision",
+      "relation": "hasConfiguration"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "configuration:office-personal",
+      "relation": "hasConfiguration"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "usecase:mobile-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "usecase:site-supervision",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "usecase:temporary-administration",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "usecase:relocatable-administrative-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "usecase:temporary-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "usecase:staff-expansion",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "usecase:remodeling-continuity",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "usecase:climatized-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "industry:construction",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "industry:infrastructure",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "industry:industrial",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "industry:services",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "industry:temporary-projects",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "coverage:cdmx",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "coverage:zmvm",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "claim:office-catalog-models",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "claim:office-capacities",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "claim:office-areas",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "claim:office-catalog-reference-prices",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-01",
+      "target": "claim:office-equipment-by-model",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "product:container-40ft",
+      "relation": "basedOnContainer"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "configuration:office-operation",
+      "relation": "hasConfiguration"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "configuration:office-supervision",
+      "relation": "hasConfiguration"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "configuration:office-personal",
+      "relation": "hasConfiguration"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "usecase:mobile-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "usecase:site-supervision",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "usecase:temporary-administration",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "usecase:relocatable-administrative-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "usecase:temporary-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "usecase:staff-expansion",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "usecase:remodeling-continuity",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "usecase:climatized-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "usecase:office-with-sanitary",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "industry:construction",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "industry:infrastructure",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "industry:industrial",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "industry:services",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "industry:temporary-projects",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "coverage:cdmx",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "coverage:zmvm",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "claim:office-catalog-models",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "claim:office-capacities",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "claim:office-areas",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "claim:office-catalog-reference-prices",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-02",
+      "target": "claim:office-equipment-by-model",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "product:container-40ft",
+      "relation": "basedOnContainer"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "configuration:office-operation",
+      "relation": "hasConfiguration"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "configuration:office-supervision",
+      "relation": "hasConfiguration"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "configuration:office-personal",
+      "relation": "hasConfiguration"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "usecase:mobile-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "usecase:site-supervision",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "usecase:temporary-administration",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "usecase:relocatable-administrative-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "usecase:temporary-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "usecase:staff-expansion",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "usecase:remodeling-continuity",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "usecase:climatized-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "usecase:operations-center-meeting-room",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "industry:construction",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "industry:infrastructure",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "industry:industrial",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "industry:services",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "industry:temporary-projects",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "coverage:cdmx",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "coverage:zmvm",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "claim:office-catalog-models",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "claim:office-capacities",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "claim:office-areas",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "claim:office-catalog-reference-prices",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-03",
+      "target": "claim:office-equipment-by-model",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "product:container-40ft",
+      "relation": "basedOnContainer"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "configuration:office-operation",
+      "relation": "hasConfiguration"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "configuration:office-supervision",
+      "relation": "hasConfiguration"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "configuration:office-personal",
+      "relation": "hasConfiguration"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "usecase:mobile-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "usecase:site-supervision",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "usecase:temporary-administration",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "usecase:relocatable-administrative-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "usecase:temporary-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "usecase:staff-expansion",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "usecase:remodeling-continuity",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "usecase:climatized-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "usecase:office-with-sanitary",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "usecase:operations-center-meeting-room",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "industry:construction",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "industry:infrastructure",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "industry:industrial",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "industry:services",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "industry:temporary-projects",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "coverage:cdmx",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "coverage:zmvm",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "claim:office-catalog-models",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "claim:office-capacities",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "claim:office-areas",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "claim:office-catalog-reference-prices",
+      "relation": "describedBy"
+    },
+    {
+      "source": "office-model:40ft-type-04",
+      "target": "claim:office-equipment-by-model",
+      "relation": "describedBy"
+    },
+    {
+      "source": "configuration:office-supervision",
+      "target": "usecase:site-supervision",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "configuration:office-operation",
+      "target": "usecase:relocatable-administrative-office",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "configuration:office-operation",
+      "target": "usecase:temporary-administration",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "configuration:office-operation",
+      "target": "usecase:operations-center-meeting-room",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "configuration:office-personal",
+      "target": "usecase:staff-expansion",
+      "relation": "supportsUseCase"
+    },
+    {
+      "source": "configuration:office-personal",
+      "target": "usecase:remodeling-continuity",
+      "relation": "supportsUseCase"
+    },
+    {
       "source": "usecase:b2b-temporary-storage",
       "target": "product:container-20ft",
       "relation": "isSupportedByProduct"
@@ -3273,27 +6036,72 @@
     {
       "source": "usecase:site-supervision",
       "target": "product:container-20ft",
-      "relation": "isSupportedByProduct"
+      "relation": "canBeAdaptedFrom"
     },
     {
       "source": "usecase:site-supervision",
       "target": "product:container-40ft",
-      "relation": "isSupportedByProduct"
+      "relation": "canBeAdaptedFrom"
+    },
+    {
+      "source": "usecase:site-supervision",
+      "target": "industry:construction",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:site-supervision",
+      "target": "industry:infrastructure",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:site-supervision",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:site-supervision",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
     },
     {
       "source": "usecase:temporary-administration",
       "target": "product:container-20ft",
-      "relation": "isSupportedByProduct"
+      "relation": "canBeAdaptedFrom"
     },
     {
       "source": "usecase:temporary-administration",
       "target": "product:container-40ft",
-      "relation": "isSupportedByProduct"
+      "relation": "canBeAdaptedFrom"
     },
     {
       "source": "usecase:temporary-administration",
       "target": "product:container-40hc",
-      "relation": "isSupportedByProduct"
+      "relation": "canBeAdaptedFrom"
+    },
+    {
+      "source": "usecase:temporary-administration",
+      "target": "industry:industrial",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:temporary-administration",
+      "target": "industry:services",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:temporary-administration",
+      "target": "industry:temporary-projects",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:temporary-administration",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:temporary-administration",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
     },
     {
       "source": "usecase:custom-infrastructure",
@@ -3368,17 +6176,47 @@
     {
       "source": "usecase:mobile-office",
       "target": "product:container-20ft",
-      "relation": "isSupportedByProduct"
+      "relation": "canBeAdaptedFrom"
     },
     {
       "source": "usecase:mobile-office",
       "target": "product:container-40ft",
-      "relation": "isSupportedByProduct"
+      "relation": "canBeAdaptedFrom"
     },
     {
       "source": "usecase:mobile-office",
       "target": "product:container-40hc",
-      "relation": "isSupportedByProduct"
+      "relation": "canBeAdaptedFrom"
+    },
+    {
+      "source": "usecase:mobile-office",
+      "target": "industry:construction",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:mobile-office",
+      "target": "industry:infrastructure",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:mobile-office",
+      "target": "industry:industrial",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:mobile-office",
+      "target": "industry:temporary-projects",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:mobile-office",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:mobile-office",
+      "target": "source:oficinas-moviles-cdmx",
+      "relation": "supportedBy"
     },
     {
       "source": "usecase:data-center",
@@ -3394,6 +6232,236 @@
       "source": "usecase:data-center",
       "target": "product:container-40hc",
       "relation": "isSupportedByProduct"
+    },
+    {
+      "source": "usecase:relocatable-administrative-office",
+      "target": "industry:industrial",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:relocatable-administrative-office",
+      "target": "industry:manufacturing",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:relocatable-administrative-office",
+      "target": "industry:services",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:relocatable-administrative-office",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:relocatable-administrative-office",
+      "target": "source:oficinas-moviles-cdmx",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:logistics-yard-office",
+      "target": "industry:logistics",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:logistics-yard-office",
+      "target": "industry:industrial",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:logistics-yard-office",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:logistics-yard-office",
+      "target": "source:oficinas-moviles-cdmx",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:temporary-office",
+      "target": "industry:construction",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:temporary-office",
+      "target": "industry:industrial",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:temporary-office",
+      "target": "industry:temporary-projects",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:temporary-office",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:temporary-office",
+      "target": "source:oficinas-moviles-cdmx",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:staff-expansion",
+      "target": "industry:industrial",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:staff-expansion",
+      "target": "industry:services",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:staff-expansion",
+      "target": "industry:temporary-projects",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:staff-expansion",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:staff-expansion",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:remodeling-continuity",
+      "target": "industry:services",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:remodeling-continuity",
+      "target": "industry:industrial",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:remodeling-continuity",
+      "target": "industry:temporary-projects",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:remodeling-continuity",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:remodeling-continuity",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:office-with-sanitary",
+      "target": "industry:construction",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:office-with-sanitary",
+      "target": "industry:industrial",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:office-with-sanitary",
+      "target": "industry:logistics",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:office-with-sanitary",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:office-with-sanitary",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:climatized-office",
+      "target": "industry:construction",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:climatized-office",
+      "target": "industry:industrial",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:climatized-office",
+      "target": "industry:logistics",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:climatized-office",
+      "target": "industry:temporary-projects",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:climatized-office",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:climatized-office",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:operations-center-meeting-room",
+      "target": "industry:services",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:operations-center-meeting-room",
+      "target": "industry:logistics",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:operations-center-meeting-room",
+      "target": "industry:industrial",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:operations-center-meeting-room",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:operations-center-meeting-room",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:multi-container-office",
+      "target": "industry:construction",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:multi-container-office",
+      "target": "industry:infrastructure",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:multi-container-office",
+      "target": "industry:industrial",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:multi-container-office",
+      "target": "industry:services",
+      "relation": "appliesToIndustry"
+    },
+    {
+      "source": "usecase:multi-container-office",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "usecase:multi-container-office",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
     },
     {
       "source": "case:makerspace-santa-cruz-meyehualco",
@@ -3986,6 +7054,111 @@
       "relation": "about"
     },
     {
+      "source": "faq:office-models",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:office-sizes",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:office-capacity",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:office-sanitary",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:office-climate",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:office-supervision",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:office-furniture",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:office-price-logistics",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:office-delivery",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:office-site",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:office-multi-container",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:office-permit",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:office-quote",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:oficina-cdmx-rent",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:oficina-cdmx-condition",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:oficina-cdmx-insulation",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:oficina-cdmx-delivery",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:oficina-cdmx-site",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:oficina-cdmx-multiple",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:oficina-cdmx-price",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "faq:oficina-cdmx-adaptation",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
       "source": "claim:company-country",
       "target": "org:creativos-espacios",
       "relation": "about"
@@ -4013,6 +7186,116 @@
     {
       "source": "claim:projects-evidence-page",
       "target": "source:proyectos-realizados",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "claim:office-catalog-models",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "claim:office-catalog-models",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "claim:office-catalog-models",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "claim:office-capacities",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "claim:office-capacities",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "claim:office-areas",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "claim:office-areas",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "claim:office-catalog-reference-prices",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "claim:office-catalog-reference-prices",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "claim:office-catalog-reference-prices",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "claim:office-equipment-by-model",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "claim:office-equipment-by-model",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "claim:office-sale-rental",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "claim:office-sale-rental",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "claim:office-sale-rental",
+      "target": "source:oficinas-moviles-cdmx",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "claim:office-relocation",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "claim:office-relocation",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "claim:office-relocation",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "claim:office-coverage",
+      "target": "service:relocatable-offices",
+      "relation": "about"
+    },
+    {
+      "source": "claim:office-coverage",
+      "target": "source:oficinas-moviles-cdmx",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "claim:office-coverage",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "claim:office-coverage",
+      "target": "source:contact",
       "relation": "supportedBy"
     },
     {
@@ -4142,8 +7425,53 @@
     },
     {
       "source": "intent:site-supervision-space",
-      "target": "source:solutions-oficinas",
+      "target": "coverage:cdmx",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:site-supervision-space",
+      "target": "coverage:zmvm",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:site-supervision-space",
+      "target": "source:oficinas-page",
       "relation": "supportedBy"
+    },
+    {
+      "source": "intent:site-supervision-space",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "intent:site-supervision-space",
+      "target": "office-model:20ft-type-01",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:site-supervision-space",
+      "target": "office-model:20ft-type-02",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:site-supervision-space",
+      "target": "office-model:40ft-type-01",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:site-supervision-space",
+      "target": "office-model:40ft-type-02",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:site-supervision-space",
+      "target": "office-model:40ft-type-03",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:site-supervision-space",
+      "target": "office-model:40ft-type-04",
+      "relation": "mayUseOfficeModel"
     },
     {
       "source": "intent:need-container-warehouse",
@@ -4189,6 +7517,56 @@
       "source": "intent:need-mobile-office",
       "target": "service:relocatable-offices",
       "relation": "mayRequire"
+    },
+    {
+      "source": "intent:need-mobile-office",
+      "target": "coverage:cdmx",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:need-mobile-office",
+      "target": "coverage:zmvm",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:need-mobile-office",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "intent:need-mobile-office",
+      "target": "source:oficinas-moviles-cdmx",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "intent:need-mobile-office",
+      "target": "office-model:20ft-type-01",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:need-mobile-office",
+      "target": "office-model:20ft-type-02",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:need-mobile-office",
+      "target": "office-model:40ft-type-01",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:need-mobile-office",
+      "target": "office-model:40ft-type-02",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:need-mobile-office",
+      "target": "office-model:40ft-type-03",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:need-mobile-office",
+      "target": "office-model:40ft-type-04",
+      "relation": "mayUseOfficeModel"
     },
     {
       "source": "intent:container-one-trip-sale",
@@ -4328,6 +7706,391 @@
     {
       "source": "intent:see-completed-projects",
       "target": "source:proyectos-realizados",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "intent:office-rental",
+      "target": "usecase:temporary-office",
+      "relation": "resolvesTo"
+    },
+    {
+      "source": "intent:office-rental",
+      "target": "service:relocatable-offices",
+      "relation": "mayRequire"
+    },
+    {
+      "source": "intent:office-rental",
+      "target": "coverage:cdmx",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:office-rental",
+      "target": "coverage:zmvm",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:office-rental",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "intent:office-rental",
+      "target": "source:oficinas-moviles-cdmx",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "intent:office-rental",
+      "target": "office-model:20ft-type-01",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-rental",
+      "target": "office-model:20ft-type-02",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-rental",
+      "target": "office-model:40ft-type-01",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-rental",
+      "target": "office-model:40ft-type-02",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-rental",
+      "target": "office-model:40ft-type-03",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-rental",
+      "target": "office-model:40ft-type-04",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-purchase",
+      "target": "usecase:mobile-office",
+      "relation": "resolvesTo"
+    },
+    {
+      "source": "intent:office-purchase",
+      "target": "service:relocatable-offices",
+      "relation": "mayRequire"
+    },
+    {
+      "source": "intent:office-purchase",
+      "target": "coverage:cdmx",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:office-purchase",
+      "target": "coverage:zmvm",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:office-purchase",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "intent:office-purchase",
+      "target": "source:oficinas-moviles-cdmx",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "intent:office-purchase",
+      "target": "office-model:20ft-type-01",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-purchase",
+      "target": "office-model:20ft-type-02",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-purchase",
+      "target": "office-model:40ft-type-01",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-purchase",
+      "target": "office-model:40ft-type-02",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-purchase",
+      "target": "office-model:40ft-type-03",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-purchase",
+      "target": "office-model:40ft-type-04",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-rent-vs-buy",
+      "target": "usecase:mobile-office",
+      "relation": "resolvesTo"
+    },
+    {
+      "source": "intent:office-rent-vs-buy",
+      "target": "usecase:temporary-office",
+      "relation": "resolvesTo"
+    },
+    {
+      "source": "intent:office-rent-vs-buy",
+      "target": "service:relocatable-offices",
+      "relation": "mayRequire"
+    },
+    {
+      "source": "intent:office-rent-vs-buy",
+      "target": "coverage:cdmx",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:office-rent-vs-buy",
+      "target": "coverage:zmvm",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:office-rent-vs-buy",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "intent:office-rent-vs-buy",
+      "target": "source:oficinas-moviles-cdmx",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "intent:office-rent-vs-buy",
+      "target": "office-model:20ft-type-01",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-rent-vs-buy",
+      "target": "office-model:20ft-type-02",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-rent-vs-buy",
+      "target": "office-model:40ft-type-01",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-rent-vs-buy",
+      "target": "office-model:40ft-type-02",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-rent-vs-buy",
+      "target": "office-model:40ft-type-03",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-rent-vs-buy",
+      "target": "office-model:40ft-type-04",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-price-20ft",
+      "target": "service:relocatable-offices",
+      "relation": "mayRequire"
+    },
+    {
+      "source": "intent:office-price-20ft",
+      "target": "coverage:cdmx",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:office-price-20ft",
+      "target": "coverage:zmvm",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:office-price-20ft",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "intent:office-price-20ft",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "intent:office-price-20ft",
+      "target": "office-model:20ft-type-01",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-price-20ft",
+      "target": "office-model:20ft-type-02",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-price-40ft",
+      "target": "service:relocatable-offices",
+      "relation": "mayRequire"
+    },
+    {
+      "source": "intent:office-price-40ft",
+      "target": "coverage:cdmx",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:office-price-40ft",
+      "target": "coverage:zmvm",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:office-price-40ft",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "intent:office-price-40ft",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "intent:office-price-40ft",
+      "target": "office-model:40ft-type-01",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-price-40ft",
+      "target": "office-model:40ft-type-02",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-price-40ft",
+      "target": "office-model:40ft-type-03",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-price-40ft",
+      "target": "office-model:40ft-type-04",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-logistics-yard",
+      "target": "usecase:logistics-yard-office",
+      "relation": "resolvesTo"
+    },
+    {
+      "source": "intent:office-logistics-yard",
+      "target": "service:relocatable-offices",
+      "relation": "mayRequire"
+    },
+    {
+      "source": "intent:office-logistics-yard",
+      "target": "coverage:cdmx",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:office-logistics-yard",
+      "target": "coverage:zmvm",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:office-logistics-yard",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "intent:office-logistics-yard",
+      "target": "source:oficinas-moviles-cdmx",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "intent:office-logistics-yard",
+      "target": "office-model:20ft-type-01",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-logistics-yard",
+      "target": "office-model:20ft-type-02",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-staff-expansion",
+      "target": "usecase:staff-expansion",
+      "relation": "resolvesTo"
+    },
+    {
+      "source": "intent:office-staff-expansion",
+      "target": "service:relocatable-offices",
+      "relation": "mayRequire"
+    },
+    {
+      "source": "intent:office-staff-expansion",
+      "target": "coverage:cdmx",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:office-staff-expansion",
+      "target": "coverage:zmvm",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:office-staff-expansion",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "intent:office-staff-expansion",
+      "target": "source:oficinas-modulares-pdf",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "intent:office-staff-expansion",
+      "target": "office-model:40ft-type-01",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-staff-expansion",
+      "target": "office-model:40ft-type-02",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-staff-expansion",
+      "target": "office-model:40ft-type-03",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:office-staff-expansion",
+      "target": "office-model:40ft-type-04",
+      "relation": "mayUseOfficeModel"
+    },
+    {
+      "source": "intent:corporate-office-custom",
+      "target": "usecase:multi-container-office",
+      "relation": "resolvesTo"
+    },
+    {
+      "source": "intent:corporate-office-custom",
+      "target": "service:modular-projects",
+      "relation": "mayRequire"
+    },
+    {
+      "source": "intent:corporate-office-custom",
+      "target": "coverage:cdmx",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:corporate-office-custom",
+      "target": "coverage:zmvm",
+      "relation": "appliesTo"
+    },
+    {
+      "source": "intent:corporate-office-custom",
+      "target": "source:oficinas-page",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "intent:corporate-office-custom",
+      "target": "source:oficinas-modulares-pdf",
       "relation": "supportedBy"
     },
     {
