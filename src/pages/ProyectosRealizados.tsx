@@ -3,8 +3,12 @@ import { Link } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 import { SEO } from '../components/SEO';
-import { SemanticSelectors } from '../semantic/selectors';
 import { getHeroMotionConfig } from '../lib/heroMotion';
+import { getWhatsAppUrl } from '../config/contact';
+import { Reveal } from '../components/Reveal';
+import { ChapterNav } from '../components/proyectos/ChapterNav';
+import { CaseFinder } from '../components/proyectos/CaseFinder';
+import { ChapterBridge } from '../components/proyectos/ChapterBridge';
 import { getCanonicalUrl, getWebPageId, ORG_ID, WEBSITE_ID } from '../lib/canonical';
 import {
   chapters,
@@ -201,8 +205,8 @@ const CaseSection: React.FC<{
   reverse: boolean;
   onOpen: (images: ProjectImage[], index: number, title: string) => void;
 }> = ({ item, reverse, onOpen }) => (
-  <article id={item.id} className="scroll-mt-28 border-t border-slate-200 py-16 first:border-t-0 md:py-20">
-    <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+  <article id={item.id} className="scroll-mt-40 border-t border-slate-200 py-16 first:border-t-0 md:py-20">
+    <Reveal className="grid gap-10 lg:grid-cols-12 lg:gap-16">
       <div className={`lg:col-span-5 ${reverse ? 'lg:order-2' : ''}`}>
         <div className="lg:sticky lg:top-32">
           <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.25em] text-brand-orange">{item.category}</p>
@@ -247,7 +251,7 @@ const CaseSection: React.FC<{
       <div className={`lg:col-span-7 ${reverse ? 'lg:order-1' : ''}`}>
         <CaseGallery item={item} onOpen={(i) => onOpen(item.images, i, item.title)} />
       </div>
-    </div>
+    </Reveal>
   </article>
 );
 
@@ -289,7 +293,6 @@ const offerLinks = [
 ];
 
 const ProyectosRealizados: React.FC = () => {
-  const org = SemanticSelectors.getOrganization();
   const reducedMotion = useReducedMotion();
   const heroMotion = getHeroMotionConfig(Boolean(reducedMotion));
   const [lightbox, setLightbox] = useState<LightboxState | null>(null);
@@ -304,7 +307,7 @@ const ProyectosRealizados: React.FC = () => {
     openerRef.current?.focus();
   }, []);
 
-  const ctaWhatsApp = () => window.open(org.contact.whatsapp, '_blank', 'noopener,noreferrer');
+  const ctaWhatsApp = () => window.open(getWhatsAppUrl(), '_blank', 'noopener,noreferrer');
 
   const pageUrl = getCanonicalUrl(PATH);
   const jsonLd = {
@@ -384,14 +387,14 @@ const ProyectosRealizados: React.FC = () => {
             <motion.div variants={heroMotion.body} className="flex flex-wrap items-center gap-4">
               <a
                 href="#proyectos"
-                className="inline-flex items-center gap-3 rounded-sm bg-brand-orange px-8 py-4 text-sm font-bold tracking-wider text-white transition-colors hover:bg-white hover:text-brand-petroleum"
+                className="motion-focus inline-flex items-center gap-3 rounded-sm bg-brand-orange px-8 py-4 text-sm font-bold tracking-wider text-white transition-colors hover:bg-white hover:text-brand-petroleum"
               >
                 VER LOS PROYECTOS
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <button
                 onClick={ctaWhatsApp}
-                className="inline-flex items-center gap-3 rounded-sm border border-white/30 px-8 py-4 text-sm font-bold tracking-wider text-white transition-colors hover:bg-white/10"
+                className="motion-focus inline-flex items-center gap-3 rounded-sm border border-white/30 px-8 py-4 text-sm font-bold tracking-wider text-white transition-colors hover:bg-white/10"
               >
                 COMENTAR MI NECESIDAD
               </button>
@@ -452,7 +455,7 @@ const ProyectosRealizados: React.FC = () => {
                 <li key={ch.id}>
                   <a
                     href={`#${ch.id}`}
-                    className="inline-block py-1 font-medium text-brand-petroleum underline decoration-brand-orange decoration-2 underline-offset-4 transition-colors hover:text-brand-orange"
+                    className="motion-focus inline-flex min-h-[44px] items-center font-medium text-brand-petroleum underline decoration-brand-orange decoration-2 underline-offset-4 transition-colors duration-150 hover:text-brand-orange"
                   >
                     {ch.title}
                   </a>
@@ -463,17 +466,21 @@ const ProyectosRealizados: React.FC = () => {
         </div>
       </section>
 
+      {/* 2b. ORIENTACIÓN: casos parecidos */}
+      <CaseFinder />
+
       {/* 3. CAPÍTULOS Y PROYECTOS */}
       <div id="proyectos" className="scroll-mt-28">
+        <ChapterNav chapters={chapters} />
         {chapters.map((chapter, ci) => (
           <section
             key={chapter.id}
             id={chapter.id}
             aria-labelledby={`${chapter.id}-title`}
-            className={`scroll-mt-28 py-16 md:py-24 ${ci % 2 === 0 ? 'bg-white' : 'bg-slate-50'}`}
+            className={`scroll-mt-40 py-16 md:py-24 ${ci % 2 === 0 ? 'bg-white' : 'bg-slate-50'}`}
           >
             <div className="container mx-auto px-6 lg:px-12">
-              <header className="mb-6 max-w-3xl">
+              <Reveal as="div" section className="mb-6 max-w-3xl">
                 <p className="mb-4 text-xs font-bold uppercase tracking-[0.25em] text-brand-orange">
                   {chapter.eyebrow}
                 </p>
@@ -484,11 +491,13 @@ const ProyectosRealizados: React.FC = () => {
                   {chapter.title}
                 </h2>
                 <p className="font-sans text-lg leading-relaxed text-slate-600">{chapter.intro}</p>
-              </header>
+              </Reveal>
 
               {chapter.cases.map((item, i) => (
                 <CaseSection key={item.id} item={item} reverse={i % 2 === 1} onOpen={open} />
               ))}
+
+              <ChapterBridge chapter={chapter} />
             </div>
           </section>
         ))}

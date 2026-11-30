@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { SEO } from '../components/SEO';
+import { Reveal } from '../components/Reveal';
+import { ProjectsBridge } from '../components/proyectos/ProjectsBridge';
 import { ArrowRight, MessageSquare } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getHeroMotionConfig } from '../lib/heroMotion';
@@ -153,7 +155,7 @@ const Oficinas: React.FC = () => {
         </motion.div>
       </header>
 
-      <section className="py-20 md:py-32 bg-brand-white">
+      <Reveal as="section" section className="py-20 md:py-32 bg-brand-white">
         <div className="container mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 md:gap-24 items-start">
           <div>
             <span className="section-subtitle">Ingeniería del espacio</span>
@@ -189,9 +191,9 @@ const Oficinas: React.FC = () => {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
-      <section className="py-20 md:py-32 bg-brand-gray/10 border-y border-brand-gray">
+      <Reveal as="section" section className="py-20 md:py-32 bg-brand-gray/10 border-y border-brand-gray">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="text-center max-w-4xl mx-auto mb-16 md:mb-20">
             <h2 className="section-title">Configuraciones según las necesidades de tu operación</h2>
@@ -253,7 +255,14 @@ const Oficinas: React.FC = () => {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
+
+      <ProjectsBridge
+        to="/proyectos-realizados-contenedores-modulares/#oficinas"
+        title="Así lucen las oficinas en contenedor ya instaladas."
+        text="Oficinas de 20 y 40 pies, nuevas y usadas, con los acabados y detalles que se documentaron en cada caso."
+        linkLabel="Ver oficinas realizadas"
+      />
 
       <FAQ 
         items={[...faqData, ...generalFaq]} 

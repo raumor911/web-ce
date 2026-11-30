@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { SEO } from '../components/SEO';
+import { Reveal } from '../components/Reveal';
+import { ProjectsBridge } from '../components/proyectos/ProjectsBridge';
 import { Truck, ShieldCheck, Clock, ArrowRight } from 'lucide-react';
 import { getHeroMotionConfig } from '../lib/heroMotion';
 import { FAQ } from '../components/FAQ';
@@ -140,7 +142,7 @@ const VentaRenta: React.FC = () => {
         </motion.div>
       </header>
 
-      <section className="py-20 md:py-32 container mx-auto px-6 lg:px-12">
+      <Reveal as="section" section className="py-20 md:py-32 container mx-auto px-6 lg:px-12">
         <div className="mb-16 md:mb-24 text-center max-w-3xl mx-auto">
           <h2 className="text-3xl md:text-5xl font-serif text-brand-petroleum mb-6">Equipamiento Disponible</h2>
           <p className="text-brand-graphite text-lg font-sans">
@@ -190,10 +192,10 @@ const VentaRenta: React.FC = () => {
             </a>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Logistics section */}
-      <section className="bg-brand-gray/20 border-t border-brand-gray py-20 md:py-32">
+      <Reveal as="section" section className="bg-brand-gray/20 border-t border-brand-gray py-20 md:py-32">
         <div className="container mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-20">
           <div className="flex flex-col items-center text-center gap-6 md:gap-8">
             <Truck className="w-12 h-12 md:w-14 md:h-14 text-brand-orange" />
@@ -217,10 +219,10 @@ const VentaRenta: React.FC = () => {
             </p>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Use Cases Section */}
-      <section className="py-20 md:py-32 bg-brand-white">
+      <Reveal as="section" section className="py-20 md:py-32 bg-brand-white">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="mb-16 max-w-3xl">
             <h2 className="mb-6 text-3xl font-bold text-brand-petroleum md:text-4xl uppercase tracking-tight">
@@ -251,7 +253,13 @@ const VentaRenta: React.FC = () => {
             ))}
           </div>
         </div>
-      </section>
+      </Reveal>
+
+      <ProjectsBridge
+        title="¿Necesitas algo más que un contenedor?"
+        text="Revisa proyectos reales en los que un contenedor se adaptó como oficina, laboratorio, aula o parte de un edificio."
+        linkLabel="Ver proyectos realizados"
+      />
 
       <FAQ 
         items={[...faqData, ...generalFaq].map(f => ({ question: f.question, answer: f.answer }))} 
