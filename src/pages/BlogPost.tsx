@@ -6,6 +6,9 @@ import { SEO } from '../components/SEO';
 import { SemanticSelectors } from '../semantic/selectors';
 import { Calendar, ArrowLeft, Clock, Share2, Facebook, Linkedin } from 'lucide-react';
 import { formatArticleHtml } from '../lib/formatArticle';
+import { buildArticleOutline, decodeEntities } from '../lib/articleContext.mjs';
+import { ArticleAside } from '../components/blog/ArticleAside';
+import { ArticleAiStrip } from '../components/blog/ArticleAiStrip';
 import { getPostBySlug, WordPressPost } from '../services/wordpress';
 
 const BlogPost: React.FC = () => {
@@ -177,6 +180,8 @@ const BlogPost: React.FC = () => {
   }
 
   const featuredMedia = post._embedded?.['wp:featuredmedia']?.[0];
+  const articleHtml = formatArticleHtml(post.content.rendered);
+  const outline = buildArticleOutline(articleHtml, { title: decodeEntities(post.title.rendered) });
   const postTags = (post._embedded?.['wp:term']?.flat() || []).filter((t) => t.taxonomy === 'post_tag');
 
   return (
@@ -255,14 +260,25 @@ const BlogPost: React.FC = () => {
           </div>
         )}
 
-        <div className="max-w-3xl mx-auto px-6 lg:px-12">
+        <div className="max-w-6xl mx-auto px-6 lg:px-12 mb-12">
+          <ArticleAiStrip title={decodeEntities(post.title.rendered)} canonicalUrl={getCanonicalUrl(`/blog/${post.slug}`)} />
+        </div>
+
+        <div className="max-w-6xl mx-auto px-6 lg:px-12">
+          <div className="flex flex-col gap-8 xl:grid xl:grid-cols-[minmax(0,48rem)_16rem] xl:justify-center xl:gap-12">
+          {outline.showToc && (
+            <div className="xl:order-2">
+              <ArticleAside outline={outline.items} showToc={outline.showToc} />
+            </div>
+          )}
+          <div className="min-w-0 xl:order-1">
           <motion.div 
             itemProp="articleBody"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="article-body"
-            dangerouslySetInnerHTML={{ __html: formatArticleHtml(post.content.rendered) }}
+            dangerouslySetInnerHTML={{ __html: outline.html }}
           />
 
           {postTags.length > 0 && (
@@ -336,6 +352,8 @@ const BlogPost: React.FC = () => {
               Consultar sobre este tema
               <ArrowLeft className="w-4 h-4 rotate-180 transition-transform group-hover:translate-x-1" />
             </Link>
+          </div>
+          </div>
           </div>
         </div>
       </article>
