@@ -22,12 +22,21 @@ export const ArticleAiStrip: React.FC<Props> = ({ title, canonicalUrl }) => {
   useEffect(() => setCopy({ state: 'idle' }), [canonicalUrl]);
 
   /**
-   * Copia síncrona dentro del clic, antes de que el navegador abra la pestaña del asistente.
-   * La API asíncrona (navigator.clipboard) falla en Chrome si la página pierde el foco al abrirse
-   * la pestaña nueva, y el portapapeles se queda con lo que el usuario tenía antes.
+   * Copia dentro del mismo clic, antes de que el navegador abra la pestaña del asistente
+   * (al abrirse, la página pierde el foco y Chrome rechaza escrituras posteriores).
+   * Se inician los dos métodos a la vez para no depender de uno solo: la API asíncrona
+   * (puede estar bloqueada por política del navegador) y execCommand (síncrono).
    */
   const copyPrompt = (who: string) => {
     const text = buildReviewPrompt(title, canonicalUrl);
+    let asyncOk: Promise<boolean> = Promise.resolve(false);
+    if (navigator.clipboard?.writeText && window.isSecureContext) {
+      try {
+        asyncOk = navigator.clipboard.writeText(text).then(() => true, () => false);
+      } catch {
+        asyncOk = Promise.resolve(false);
+      }
+    }
     let ok = false;
     const active = document.activeElement as HTMLElement | null;
     const area = document.createElement('textarea');
@@ -49,15 +58,7 @@ export const ArticleAiStrip: React.FC<Props> = ({ title, canonicalUrl }) => {
       setCopy({ state: 'copied', who });
       return;
     }
-    // Respaldo: API asíncrona (puede fallar si la pestaña ya perdió el foco).
-    if (navigator.clipboard?.writeText && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(
-        () => setCopy({ state: 'copied', who }),
-        () => setCopy({ state: 'failed', who }),
-      );
-    } else {
-      setCopy({ state: 'failed', who });
-    }
+    void asyncOk.then((done) => setCopy({ state: done ? 'copied' : 'failed', who }));
   };
 
   return (
