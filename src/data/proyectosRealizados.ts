@@ -16,6 +16,14 @@ export interface ProjectImage {
   pdfPage: number;
 }
 
+export interface ChapterBridge {
+  /** Resumen de una línea de lo que se resolvió en el capítulo. */
+  resolved: string;
+  solutions: { label: string; to: string }[];
+  /** Texto del CTA contextual. */
+  cta: string;
+}
+
 export interface ProjectCase {
   id: string;
   category: string;
@@ -34,6 +42,9 @@ export interface ProjectChapter {
   eyebrow: string;
   title: string;
   intro: string;
+  /** Etiqueta corta para el índice de capítulos. */
+  shortTitle: string;
+  bridge: ChapterBridge;
   cases: ProjectCase[];
 }
 
@@ -54,6 +65,15 @@ export const chapters: ProjectChapter[] = [
     title: 'Cuando el contenedor se convierte en edificio',
     intro:
       'Un contenedor puede ser la unidad de una construcción mayor. Este proyecto muestra el recorrido completo: desde las piezas con aberturas en patio hasta un inmueble terminado.',
+    shortTitle: 'Contenedor a edificio',
+    bridge: {
+      resolved: 'Varios contenedores se integraron en un inmueble de tres niveles con estructura de acero.',
+      solutions: [
+        { label: 'Proyectos modulares especiales', to: '/proyectos/' },
+        { label: 'Venta y renta de contenedores', to: '/soluciones/venta-renta/' },
+      ],
+      cta: 'Quiero revisar una solución parecida a este proyecto.',
+    },
     cases: [
       {
         id: 'makerspace-santa-cruz-meyehualco',
@@ -139,6 +159,15 @@ export const chapters: ProjectChapter[] = [
     title: 'Espacios para investigar y trabajar con precisión',
     intro:
       'Algunas operaciones necesitan un entorno controlado y transportable. Aquí, el contenedor se vuelve laboratorio o recinto técnico.',
+    shortTitle: 'Investigar y trabajar',
+    bridge: {
+      resolved: 'Un laboratorio se fabricó en un sitio y se entregó en otro, dentro de un contenedor.',
+      solutions: [
+        { label: 'Proyectos modulares especiales', to: '/proyectos/' },
+        { label: 'Contenedor de 40 pies', to: '/contenedor-40-pies-cdmx/' },
+      ],
+      cta: 'Quiero revisar una solución parecida a este proyecto.',
+    },
     cases: [
       {
         id: 'laboratorio-icaycc-unam',
@@ -214,6 +243,17 @@ export const chapters: ProjectChapter[] = [
     title: 'Oficinas en contenedor, de 20 y 40 pies',
     intro:
       'La oficina es el uso más frecuente del archivo: un espacio de trabajo listo para instalarse donde la operación lo necesita. Cada unidad cambia en tamaño, acabados y nivel de instalación.',
+    shortTitle: 'Oficinas 20 y 40 pies',
+    bridge: {
+      resolved: 'Espacios de trabajo listos para instalarse donde la operación los necesita.',
+      solutions: [
+        { label: 'Oficinas móviles', to: '/oficinas-moviles-cdmx/' },
+        { label: 'Contenedor de 20 pies', to: '/contenedor-20-pies-cdmx/' },
+        { label: 'Contenedor de 40 pies', to: '/contenedor-40-pies-cdmx/' },
+        { label: 'Contenedores usados', to: '/contenedores-usados-cdmx/' },
+      ],
+      cta: 'Quiero revisar una solución parecida a este proyecto.',
+    },
     cases: [
       {
         id: 'oficinas-proveedor-gas-natural',
@@ -489,6 +529,15 @@ export const chapters: ProjectChapter[] = [
     title: 'Un aula que viaja',
     intro:
       'Cuando la capacitación debe ir a donde están las personas, el contenedor puede montarse sobre un remolque y convertirse en un centro de aprendizaje móvil.',
+    shortTitle: 'Un aula que viaja',
+    bridge: {
+      resolved: 'Un contenedor sobre remolque funciona como centro de capacitación que llega donde están las personas.',
+      solutions: [
+        { label: 'Proyectos modulares especiales', to: '/proyectos/' },
+        { label: 'Contenedor de 40 pies', to: '/contenedor-40-pies-cdmx/' },
+      ],
+      cta: 'Quiero revisar una solución parecida a este proyecto.',
+    },
     cases: [
       {
         id: 'centro-capacitacion-modular-movil',
@@ -546,3 +595,56 @@ export const chapters: ProjectChapter[] = [
 ];
 
 export const allCases = chapters.flatMap((c) => c.cases);
+
+/** Selector «Encuentra un caso parecido». Cada opción apunta a un caso o capítulo existente; no hay galería paralela. */
+export interface CaseFinderOption {
+  id: string;
+  label: string;
+  hint: string;
+  /** Fotografía real de fondo para que el usuario reconozca el tipo de espacio. */
+  image: { src: string; alt: string; width: number; height: number };
+  /** Ancla dentro de la página, o ruta existente cuando la página aún no documenta un caso. */
+  target: { type: 'anchor'; id: string } | { type: 'route'; to: string; note: string };
+}
+
+export const caseFinderOptions: CaseFinderOption[] = [
+  {
+    id: 'oficina-obra-planta',
+    label: 'Oficina para obra o planta',
+    hint: 'Oficinas de 20 y 40 pies, nuevas y usadas.',
+    image: { src: '/images/proyectos-realizados/oficinas-40-dc-proveedor-gas-natural-exterior.webp', alt: 'Contenedor blanco de 40 pies convertido en oficinas, con ventanas y plataforma con barandal', width: 800, height: 800 },
+    target: { type: 'anchor', id: 'oficinas' },
+  },
+  {
+    id: 'laboratorio',
+    label: 'Laboratorio o espacio técnico',
+    hint: 'Laboratorio fabricado en un sitio y entregado en otro.',
+    image: { src: '/images/proyectos-realizados/laboratorio-unam-omecca-contenedor-en-traslado.webp', alt: 'Contenedor de laboratorio rotulado OMECCA sobre una plataforma con grúa articulada', width: 800, height: 600 },
+    target: { type: 'anchor', id: 'laboratorio-icaycc-unam' },
+  },
+  {
+    id: 'aula',
+    label: 'Aula o centro de capacitación',
+    hint: 'Contenedor sobre remolque con gradas y área de trabajo.',
+    image: { src: '/images/proyectos-realizados/centro-capacitacion-movil-40-dc-exterior-remolque.webp', alt: 'Contenedor de 40 pies sobre remolque, con escalera de acceso, usado como aula móvil', width: 800, height: 600 },
+    target: { type: 'anchor', id: 'centro-capacitacion-modular-movil' },
+  },
+  {
+    id: 'edificacion',
+    label: 'Edificación o conjunto modular',
+    hint: 'Inmueble de tres niveles hecho con contenedores.',
+    image: { src: '/images/proyectos-realizados/makerspace-santa-cruz-meyehualco-edificio-terminado.webp', alt: 'Edificio de tres niveles hecho con contenedores amarillo, verde claro y blanco', width: 800, height: 800 },
+    target: { type: 'anchor', id: 'makerspace-santa-cruz-meyehualco' },
+  },
+  {
+    id: 'almacenamiento',
+    label: 'Almacenamiento o apoyo operativo',
+    hint: 'Todavía no hay un caso documentado en esta página.',
+    image: { src: '/images/contenedor-para-almacenamiento-resguardo.jpg', alt: 'Contenedor marítimo usado para almacenamiento y resguardo', width: 1600, height: 1200 },
+    target: {
+      type: 'route',
+      to: '/contenedores-para-almacenamiento-cdmx/',
+      note: 'Ver la página de contenedores para almacenamiento',
+    },
+  },
+];

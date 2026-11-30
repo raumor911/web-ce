@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Box, Building2, Warehouse, CheckCircle2, Zap, Truck, MessageSquare } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SEO } from '../components/SEO';
+import { Reveal } from '../components/Reveal';
+import { ProjectsBridge } from '../components/proyectos/ProjectsBridge';
 import { SemanticSelectors } from '../semantic/selectors';
 import { getCanonicalUrl, getWebPageId, ORG_ID, WEBSITE_ID } from '../lib/canonical';
 import { DeliveryQuoteDrawer } from '../components/commercial/DeliveryQuoteDrawer';
@@ -145,7 +147,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* Problem/Need Section - Narrative start */}
-      <section className="py-20 md:py-32 bg-brand-white border-b border-brand-gray">
+      <Reveal as="section" section className="py-20 md:py-32 bg-brand-white border-b border-brand-gray">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-20 items-center">
             <div>
@@ -170,10 +172,10 @@ const Home: React.FC = () => {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Solutions Grid - The "How" */}
-      <section className="py-20 md:py-32 bg-brand-gray/10">
+      <Reveal as="section" section className="py-20 md:py-32 bg-brand-gray/10">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="text-center max-w-4xl mx-auto mb-16 md:mb-24">
             <span className="section-subtitle">Portafolio de soluciones</span>
@@ -234,10 +236,10 @@ const Home: React.FC = () => {
             ))}
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Process Section - B2B Confidence */}
-      <section className="py-20 md:py-32 bg-brand-white">
+      <Reveal as="section" section className="py-20 md:py-32 bg-brand-white">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-16 md:gap-24">
             <div className="lg:col-span-1">
@@ -265,10 +267,17 @@ const Home: React.FC = () => {
             </div>
           </div>
         </div>
-      </section>
+      </Reveal>
+
+      {/* Evidencia: proyectos realizados */}
+      <ProjectsBridge
+        title="Mira cómo un contenedor se convierte en oficina, laboratorio, aula o edificio."
+        text="Fotografías reales de espacios que Creativos Espacios ya adaptó, con lo documentado de cada proyecto y las soluciones relacionadas."
+        linkLabel="Ver proyectos realizados"
+      />
 
       {/* Trust Markers - High Legibility */}
-      <section className="py-16 md:py-24 bg-brand-gray/20 border-y border-brand-gray">
+      <Reveal as="section" section className="py-16 md:py-24 bg-brand-gray/20 border-y border-brand-gray">
         <div className="container mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
           <div className="flex flex-col items-center text-center gap-4 md:gap-6">
             <Zap className="w-10 h-10 md:w-12 md:h-12 text-brand-orange" />
@@ -283,10 +292,10 @@ const Home: React.FC = () => {
             <h5 className="font-bold text-[10px] uppercase tracking-[0.2em] text-brand-petroleum">Calidad Estructural</h5>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* Final CTA */}
-      <section className="py-24 md:py-40 bg-brand-white text-center">
+      <Reveal as="section" section className="py-24 md:py-40 bg-brand-white text-center">
         <div className="container mx-auto px-6 lg:px-12 max-w-5xl">
           <h2 className="mb-10 md:mb-16 leading-tight">
             ¿Listo para incorporar capacidad <br />
@@ -301,7 +310,7 @@ const Home: React.FC = () => {
             </Link>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* DELIVERY QUOTE DRAWER (F4.0) */}
       <DeliveryQuoteDrawer

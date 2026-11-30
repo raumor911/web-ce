@@ -1,13 +1,18 @@
 import React from 'react';
-import { Outlet, Link } from 'react-router-dom';
+import { Outlet, Link, useLocation } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import logoCreativosEspacios from '../assets/images/logo-creativos-espacios.png';
 import { Helmet } from 'react-helmet-async';
 import { Facebook, Instagram, Linkedin, MapPin as GoogleIcon } from 'lucide-react';
 import { SemanticSelectors } from '../semantic/selectors';
+import { ScrollProgress } from './ScrollProgress';
+import { useScrollReveal } from '../hooks/useScrollReveal';
+import { AutoProjectsBridge } from './proyectos/AutoProjectsBridge';
 
 export const Layout: React.FC = () => {
   const org = SemanticSelectors.getOrganization();
+  const { pathname } = useLocation();
+  useScrollReveal(pathname);
 
   return (
     <div className="min-h-screen flex flex-col bg-brand-white">
@@ -42,7 +47,7 @@ export const Layout: React.FC = () => {
                     "availableLanguage": "Spanish"
                   },
                   "sameAs": [
-                    "https://wa.me/522291846751",
+                    "${org.contact.whatsapp}",
                     "https://www.facebook.com/creativosespaciosmx",
                     "https://www.instagram.com/creativosespaciosmx/",
                     "https://www.linkedin.com/company/creativos-espacios/",
@@ -77,7 +82,7 @@ export const Layout: React.FC = () => {
                     "closes": "${org.contact.openingHours?.closes ?? ''}"
                   },
                   "sameAs": [
-                    "https://wa.me/522291846751",
+                    "${org.contact.whatsapp}",
                     "https://www.facebook.com/creativosespaciosmx",
                     "https://www.instagram.com/creativosespaciosmx/",
                     "https://www.linkedin.com/company/creativos-espacios/"
@@ -98,9 +103,13 @@ export const Layout: React.FC = () => {
           `}
         </script>
       </Helmet>
+      <ScrollProgress />
       <Navbar />
-      <main className="flex-grow overflow-x-hidden">
-        <Outlet />
+      <main className="flex-grow overflow-x-clip">
+        <div key={pathname} className="page-enter">
+          <Outlet />
+          <AutoProjectsBridge pathname={pathname} />
+        </div>
       </main>
       <footer className="bg-brand-gray/20 text-brand-graphite py-20 md:py-24 border-t border-brand-gray">
         <div className="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-20">

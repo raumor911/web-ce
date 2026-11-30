@@ -5,6 +5,15 @@
 @layer base {
   :root {
     font-family: 'Inter', system-ui, sans-serif;
+    /* Tokens de motion (Especificación UX/UI y motion v1, §6.2) */
+    --motion-fast: 150ms;
+    --motion-base: 240ms;
+    --motion-enter: 420ms;
+    --motion-section: 560ms;
+    --motion-page: 280ms;
+    --motion-stagger: 70ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   html {
@@ -19,6 +28,21 @@
     min-height: -webkit-fill-available;
     @apply antialiased text-base md:text-lg overflow-x-hidden;
     -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Foco visible consistente en todo el sitio (teclado), sin afectar el foco con mouse. */
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  [role='button']:focus-visible {
+    outline: 3px solid #1A1C23;
+    outline-offset: 3px;
+  }
+  .bg-brand-petroleum a:focus-visible,
+  .bg-brand-petroleum button:focus-visible,
+  .bg-brand-graphite a:focus-visible,
+  .bg-brand-graphite button:focus-visible {
+    outline-color: #FDFDFD;
   }
 
   input, select, textarea {
@@ -44,20 +68,29 @@
 
 @layer components {
   .btn-brand {
-    @apply px-6 py-4 md:px-10 md:py-5 font-sans text-xs md:text-sm uppercase tracking-[0.2em] font-bold transition-all duration-300;
+    @apply px-6 py-4 md:px-10 md:py-5 min-h-[44px] font-sans text-xs md:text-sm uppercase tracking-[0.2em] font-bold;
+    transition: background-color var(--motion-base) var(--ease-in-out), color var(--motion-base) var(--ease-in-out),
+      box-shadow var(--motion-base) var(--ease-in-out), transform var(--motion-fast) var(--ease-out);
+  }
+  .btn-brand:focus-visible,
+  .motion-focus:focus-visible {
+    outline: 3px solid #1A1C23;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px #FDFDFD;
   }
   
   .btn-primary {
-    @apply btn-brand text-white shadow-lg hover:shadow-xl active:scale-95 inline-block text-center;
+    @apply btn-brand text-white shadow-lg hover:shadow-xl active:scale-[0.97] inline-block text-center;
     background-color: #EF6C33;
   }
 
   .btn-primary:hover {
     background-color: #1A1C23;
+    transform: translateY(-1px);
   }
   
   .btn-outline {
-    @apply btn-brand bg-transparent border-2 transition-all duration-300 inline-block text-center;
+    @apply btn-brand bg-transparent border-2 active:scale-[0.97] inline-block text-center;
     color: #1A1C23;
     border-color: #1A1C23;
   }
@@ -72,14 +105,45 @@
   }
 
   .section-subtitle {
-    @apply font-sans text-xs md:text-sm uppercase tracking-[0.3em] mb-6 block font-bold;
+    @apply font-sans text-xs md:text-sm uppercase tracking-[0.3em] mb-6 flex items-center gap-3 font-bold;
     color: theme('colors.brand.orange');
   }
+  .section-subtitle::before {
+    content: '';
+    flex: none;
+    width: 1.75rem;
+    height: 1px;
+    background: currentColor;
+    transform-origin: left center;
+  }
+  .text-center .section-subtitle { justify-content: center; }
 
   .card-industrial {
-    @apply bg-white border p-10 transition-all duration-500 hover:shadow-2xl hover:-translate-y-1;
+    @apply relative bg-white border p-10 hover:-translate-y-1;
     border-color: theme('colors.brand.gray');
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -16px rgba(15, 23, 42, 0.12);
+    transition: box-shadow var(--motion-base) var(--ease-in-out), transform var(--motion-base) var(--ease-out),
+      border-color var(--motion-base) var(--ease-in-out);
   }
+  .card-industrial:hover {
+    border-color: rgba(249, 115, 22, 0.35);
+    box-shadow: 0 2px 4px rgba(15, 23, 42, 0.05), 0 24px 48px -20px rgba(15, 23, 42, 0.25);
+  }
+  /* Filete de acento que se dibuja al pasar el cursor o enfocar */
+  .card-industrial::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 2px;
+    background: #F97316;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--motion-enter) var(--ease-out);
+  }
+  .card-industrial:hover::after,
+  .card-industrial:focus-within::after { transform: scaleX(1); }
 }
 
 /* ---------- Editorial article body (WordPress content) ---------- */
@@ -197,4 +261,111 @@
   }
   .article-body .article-callout p:first-of-type { @apply text-slate-900 font-medium; }
   .article-body .article-callout + h2 { margin-top: 2.5em; }
+}
+
+/* ---------- Motion global ---------- */
+@layer components {
+  /* Entrada de ruta: el contenido nunca queda oculto; solo opacidad parcial y 8 px de desplazamiento. */
+  .page-enter {
+    animation: page-enter var(--motion-page) var(--ease-out) backwards;
+  }
+  @keyframes page-enter {
+    from { opacity: 0.55; transform: translate3d(0, 8px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  /* Entrada por scroll: solo se oculta cuando JS ya confirmó que el bloque está fuera de pantalla. */
+  .reveal-pending {
+    opacity: 0.08;
+    transform: translate3d(0, 22px, 0);
+  }
+  .reveal-in {
+    transition: opacity var(--motion-enter) var(--ease-out), transform var(--motion-enter) var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal-in.reveal-section {
+    transition-duration: var(--motion-section);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Nivel premium: detalle, iconografía y recorrido ---------- */
+::selection { background: rgba(249, 115, 22, 0.22); }
+
+/* Trazo más fino y consistente en toda la iconografía */
+main svg.lucide,
+footer svg.lucide { stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Íconos decorativos grandes: insignia con borde, tinte de marca y respuesta al hover.
+   Los clases las asigna useScrollReveal (íconos >= 32 px fuera de enlaces y botones). */
+main svg.lucide.icon-badge {
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0.85rem;
+  box-sizing: border-box;
+  stroke-width: 1.5;
+  color: #F97316;
+  background: rgba(249, 115, 22, 0.07);
+  border: 1px solid rgba(249, 115, 22, 0.28);
+  border-radius: 0.9rem;
+  transition: background-color var(--motion-base) var(--ease-in-out), color var(--motion-base) var(--ease-in-out),
+    border-color var(--motion-base) var(--ease-in-out), transform var(--motion-base) var(--ease-out),
+    box-shadow var(--motion-base) var(--ease-in-out);
+}
+main svg.lucide.icon-badge:hover,
+main .group:hover svg.lucide.icon-badge,
+main .card-industrial:hover svg.lucide.icon-badge {
+  background: #F97316;
+  color: #fff;
+  border-color: #F97316;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -10px rgba(249, 115, 22, 0.6);
+}
+
+/* El filete del eyebrow y las insignias se "dibujan" al entrar la sección */
+.section-subtitle.reveal-pending::before { transform: scaleX(0); }
+.section-subtitle.reveal-in::before {
+  transition: transform var(--motion-section) var(--ease-out) 180ms;
+}
+.reveal-pending svg.icon-badge { transform: scale(0.85); opacity: 0.3; }
+.reveal-in svg.icon-badge {
+  transition: transform var(--motion-enter) var(--ease-out) 120ms, opacity var(--motion-enter) var(--ease-out) 120ms,
+    background-color var(--motion-base) var(--ease-in-out), color var(--motion-base) var(--ease-in-out),
+    border-color var(--motion-base) var(--ease-in-out), box-shadow var(--motion-base) var(--ease-in-out);
+}
+
+/* Fotografías: entrada suave al aparecer (nunca parten de transparencia total) */
+main img:not(.reveal-pending):not(.reveal-in) { animation: img-enter var(--motion-enter) var(--ease-out) backwards; }
+@keyframes img-enter { from { opacity: 0.45; } to { opacity: 1; } }
+
+/* Barra de progreso de lectura */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 70;
+  background: #F97316;
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-pending svg.icon-badge { opacity: 1; transform: none; }
+  .section-subtitle.reveal-pending::before { transform: none; }
+  main img { animation: none !important; }
 }
