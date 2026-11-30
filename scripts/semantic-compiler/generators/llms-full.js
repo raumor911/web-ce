@@ -3,6 +3,7 @@ import path from 'path';
 import { canonicalPath, canonicalUrl } from '../../../src/lib/canonicalUrl.mjs';
 import { contactLines } from './contact.js';
 import { usagePolicySection } from './usage-policy.js';
+import { officeSection } from './offices.js';
 
 export function generateLLMSFull(knowledge, outDir) {
   const org = knowledge.organization;
@@ -18,7 +19,8 @@ export function generateLLMSFull(knowledge, outDir) {
     content += `### ${s.name}\n${s.description}\n`;
   });
   
-  content += `\n## Productos\n\n`;
+  content += `\n` + officeSection(knowledge, true);
+  content += `## Productos\n\n`;
   knowledge.products.forEach(p => {
     content += `### ${p.name}\n${p.description}\nDimensiones: ${p.dimensions}\n`;
     p.features.forEach(f => content += `- ${f}\n`);

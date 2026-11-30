@@ -26,7 +26,7 @@ export function formatArticleHtml(html: string): string {
     // wp comments
     .replace(/<!--[\s\S]*?-->/g, '')
     // nbsp and empty paragraphs
-    .replace(/&nbsp;| /g, ' ')
+    .replace(/&nbsp;|\u00a0/g, ' ')
     .replace(/<p>\s*(<br\s*\/?>)?\s*<\/p>/gi, '')
     // headings h1 inside body -> h2 (page already has an h1)
     .replace(/<h1(\s[^>]*)?>/gi, '<h2>')

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Truck, Info } from 'lucide-react';
+import { Truck } from 'lucide-react';
 
 interface DeliveryCostNoticeProps {
   locationName?: string;

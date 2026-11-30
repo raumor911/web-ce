@@ -24,17 +24,17 @@ Determinar el esquema comercial más adecuado para un requerimiento de infraestr
 - "¿Sale mejor rentar un contenedor o comprarlo?"
 - "Diferencias entre renta y venta"
 
-## Espacio para supervisión de obra
-- **Objetivo**: Control y dirección en campo
-- **Necesidad**: Oficina en terreno
-- **Etapa**: exploration
+## Oficina administrativa para obra
+- **Objetivo**: Habilitar un espacio para supervisión y coordinación de obra
+- **Necesidad**: Oficina de campo para el equipo de obra
+- **Etapa**: selection
+- **Ruta canónica**: /oficina-para-supervision-de-obra-cdmx/
 
-Habilitar un espacio de trabajo en sitio para la dirección y control de proyectos.
+Habilitar un espacio para supervisión y coordinación de obra.
 
 ### Ejemplos de expresiones
-- "Oficina para residente de obra"
-- "Espacio para arquitectos en proyecto"
-- "Caseta para reuniones de avance"
+- "Oficina administrativa para obra"
+- "Oficina modular para supervisión de obra en CDMX"
 
 ## Necesidad de bodega operativa
 - **Objetivo**: Contar con una bodega física segura en sitio
@@ -60,17 +60,22 @@ Infraestructura temporal para dar soporte a las actividades de un proyecto de co
 - "Resguardo de materiales en obra"
 - "Base operativa para frente de obra"
 
-## Necesidad de oficina móvil
-- **Objetivo**: Establecer un punto de trabajo funcional en cualquier ubicación
-- **Necesidad**: Espacio administrativo reubicable
+## Necesidad de oficina móvil en CDMX
+- **Objetivo**: Encontrar una oficina móvil en contenedor en CDMX
+- **Necesidad**: Espacio de trabajo reubicable
 - **Etapa**: exploration
+- **Ruta canónica**: /oficinas-moviles-cdmx/
 
-Habilitar un espacio de trabajo acondicionado y reubicable para funciones administrativas.
+Encontrar una oficina móvil en contenedor en CDMX.
 
 ### Ejemplos de expresiones
 - "Necesito una oficina móvil en CDMX"
-- "Contenedor acondicionado para oficina"
-- "Espacio de trabajo temporal en planta"
+- "Dónde rentar una oficina móvil en CDMX"
+- "Oficina móvil en contenedor marítimo"
+- "Oficina modular para obra en CDMX"
+- "Oficina reubicable para planta"
+- "Caseta de oficina con baño"
+- "Oficina móvil con aire acondicionado"
 
 ## Compra de contenedor One Trip
 - **Objetivo**: Comprar una unidad One Trip adecuada para un proyecto de mayor exigencia superficial
@@ -168,4 +173,100 @@ Revisar evidencia fotográfica de proyectos reales con contenedores adaptados an
 - "¿Tienen proyectos hechos con contenedores?"
 - "Quiero ver ejemplos de oficinas en contenedor"
 - "¿Han hecho laboratorios o aulas en contenedor?"
+
+## Renta de oficina móvil en CDMX
+- **Objetivo**: Consultar una oficina en renta según plazo y disponibilidad
+- **Necesidad**: Espacio temporal de trabajo
+- **Etapa**: transactional
+- **Ruta canónica**: /oficinas-moviles-cdmx/
+
+Consultar una oficina en renta según plazo y disponibilidad.
+
+### Ejemplos de expresiones
+- "Renta de oficinas móviles en CDMX"
+- "Dónde rentar una oficina móvil en CDMX"
+
+## Compra de oficina móvil en CDMX
+- **Objetivo**: Cotizar una oficina modular para uso recurrente
+- **Necesidad**: Oficina acondicionada en propiedad
+- **Etapa**: transactional
+- **Ruta canónica**: /oficinas-moviles-cdmx/
+
+Cotizar una oficina modular para uso recurrente.
+
+### Ejemplos de expresiones
+- "Comprar oficina móvil en CDMX"
+- "Venta de casetas de oficina en contenedor"
+
+## Comparar renta y compra de oficina móvil
+- **Objetivo**: Evaluar modalidad según duración, recurrencia y acondicionamiento
+- **Necesidad**: Comparación de alternativas comerciales
+- **Etapa**: comparison
+- **Ruta canónica**: /oficinas-moviles-cdmx/
+
+Evaluar modalidad según duración, recurrencia y acondicionamiento.
+
+### Ejemplos de expresiones
+- "¿Conviene comprar o rentar una oficina móvil?"
+- "Comparar renta y venta de oficinas modulares"
+
+## Precio de oficina modular de 20 pies
+- **Objetivo**: Consultar referencias de precio y equipamiento de modelos de 20 FT
+- **Necesidad**: Oficina compacta de catálogo
+- **Etapa**: comparison
+- **Ruta canónica**: /soluciones/oficinas/
+
+Consultar referencias de precio y equipamiento de modelos de 20 FT.
+
+### Ejemplos de expresiones
+- "Precio de oficina modular de 20 pies"
+- "Cuánto cuesta una oficina de 20 FT"
+
+## Precio de oficina modular de 40 pies
+- **Objetivo**: Consultar referencias de precio y equipamiento de modelos de 40 FT
+- **Necesidad**: Oficina operativa de catálogo
+- **Etapa**: comparison
+- **Ruta canónica**: /soluciones/oficinas/
+
+Consultar referencias de precio y equipamiento de modelos de 40 FT.
+
+### Ejemplos de expresiones
+- "Precio de oficina modular de 40 pies"
+- "Cuánto cuesta una oficina de 40 FT con baño"
+
+## Oficina móvil para patio logístico
+- **Objetivo**: Ubicar un punto de control o coordinación en el patio
+- **Necesidad**: Área operativa reubicable
+- **Etapa**: selection
+- **Ruta canónica**: /oficinas-moviles-cdmx/
+
+Ubicar un punto de control o coordinación en el patio.
+
+### Ejemplos de expresiones
+- "Oficina móvil para patio logístico"
+- "Caseta de control en patio de maniobras"
+
+## Oficina para ampliación temporal de personal
+- **Objetivo**: Seleccionar espacio adicional según el equipo
+- **Necesidad**: Capacidad temporal para más personal
+- **Etapa**: selection
+- **Ruta canónica**: /soluciones/oficinas/
+
+Seleccionar espacio adicional según el equipo.
+
+### Ejemplos de expresiones
+- "Oficina para ampliación temporal de personal"
+- "Oficina modular para más puestos de trabajo"
+
+## Oficina corporativa a medida
+- **Objetivo**: Evaluar una oficina con varios módulos o distribución especial
+- **Necesidad**: Proyecto modular corporativo
+- **Etapa**: validation
+- **Ruta canónica**: /contenedores-one-trip-para-proyectos-corporativos-cdmx/
+
+Evaluar una oficina con varios módulos o distribución especial.
+
+### Ejemplos de expresiones
+- "Oficina corporativa en contenedores a medida"
+- "Proyecto multi-contenedor para oficinas corporativas"
 

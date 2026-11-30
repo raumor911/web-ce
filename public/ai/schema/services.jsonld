@@ -25,15 +25,6 @@
       "@type": "Offer",
       "itemOffered": {
         "@type": "Service",
-        "@id": "https://creativosespacios.mx/soluciones/oficinas/#relocatable-offices",
-        "name": "Oficinas reubicables",
-        "description": "Espacios de trabajo configurables diseñados para instalarse rápidamente en campo o en planta."
-      }
-    },
-    {
-      "@type": "Offer",
-      "itemOffered": {
-        "@type": "Service",
         "@id": "https://creativosespacios.mx/proyectos/#modular-projects",
         "name": "Proyectos modulares",
         "description": "Soluciones a la medida que integran múltiples módulos o especificaciones especiales según los requerimientos técnicos del cliente."

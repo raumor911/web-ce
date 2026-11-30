@@ -1,362 +1,340 @@
-import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { SEO } from '../components/SEO';
-import { CheckCircle2, ArrowRight, HardHat, Package, Wrench, Maximize, Boxes, Info, Truck, Building2, Layout, Zap, Sun, DoorOpen, Wind, Palette, Split, Clock, MessageSquare } from 'lucide-react';
-import { getHeroMotionConfig } from '../lib/heroMotion';
-import { SemanticSelectors } from '../semantic/selectors';
-import { getCanonicalUrl, getWebPageId, WEBSITE_ID } from '../lib/canonical';
+import { ArrowRight, Check, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ContainerOfferCard } from '../components/commercial/ContainerOfferCard';
-import { DeliveryQuoteDrawer } from '../components/commercial/DeliveryQuoteDrawer';
-import { PublicContainerOffer } from '../types/semantic';
+import { SEO } from '../components/SEO';
+import { OfficeComparisonTable } from '../components/oficinas/OfficeComparisonTable';
+import { OfficeConfigurationGuide } from '../components/oficinas/OfficeConfigurationGuide';
+import { getWhatsAppUrl } from '../config/contact';
+import { allCases, imageSrc } from '../data/proyectosRealizados';
+import { getCanonicalPath, getCanonicalUrl, getWebPageId, WEBSITE_ID } from '../lib/canonical';
+import { OFFICE_SERVICE_ID, officeServiceSchema } from '../lib/officeCatalog.mjs';
+import { SemanticSelectors } from '../semantic/selectors';
 
-const OficinasMovilesCDMX: React.FC = () => {
-  const org = SemanticSelectors.getOrganization();
-  const location = SemanticSelectors.getLocationById('loc:cdmx');
-  const baseLocation = SemanticSelectors.getLocationById(org.locationId);
-  const useCase = SemanticSelectors.getUseCaseById('usecase:mobile-office');
-  const faqs = SemanticSelectors.getFaqByCategory('oficina-movil');
+const title = 'Oficinas Móviles en CDMX | Renta y Venta en Contenedores';
+const description = 'Renta y venta de oficinas móviles en CDMX basadas en contenedores marítimos de 20 y 40 pies. Soluciones para obra, patios logísticos, industria y proyectos temporales.';
+const socialDescription = 'Oficinas móviles para obra, industria, patios logísticos y proyectos temporales. Venta y renta de unidades de 20 y 40 pies.';
 
-  // F4.0 - Public Offers
-  const purchaseOffers = SemanticSelectors.getPublicOffers({ 
-    serviceId: 'service:container-sale', 
-    condition: 'used' 
-  });
+const officeService = SemanticSelectors.getServiceById(OFFICE_SERVICE_ID)!;
+const officeCoverage = SemanticSelectors.getCoverageForService(OFFICE_SERVICE_ID);
+const officeModels = SemanticSelectors.getOfficeModelsForService(OFFICE_SERVICE_ID);
+const localPath = SemanticSelectors.getIntentById('intent:need-mobile-office')?.canonicalPath ?? officeService.localIntentPath!;
+const catalogPath = getCanonicalPath(officeService.canonicalPath);
+const supervisionPath = getCanonicalPath(SemanticSelectors.getUseCaseById('usecase:site-supervision')!.canonicalPath!);
+const corporatePath = getCanonicalPath(SemanticSelectors.getIntentById('intent:corporate-office-custom')!.canonicalPath!);
+const projectsPath = '/proyectos-realizados-contenedores-modulares/#oficinas';
+const geoTopics = ['rent', 'condition', 'insulation', 'delivery', 'site', 'multiple', 'price', 'adaptation'] as const;
+type AnswerTopic = (typeof geoTopics)[number];
 
-  const [selectedOffer, setSelectedOffer] = useState<PublicContainerOffer | null>(null);
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+const regionalFaq = SemanticSelectors.getFaqByCategory('oficina-movil-geo');
+const geoAnswers = new Map(geoTopics.map(topic => [
+  topic,
+  regionalFaq.find(faq => faq.id === `faq:oficina-cdmx-${topic}`)!,
+] as const));
+const faqs = SemanticSelectors.getFaqByCategory('oficina-movil');
 
-  const handleQuote = (offer: PublicContainerOffer) => {
-    setSelectedOffer(offer);
-    setIsDrawerOpen(true);
-  };
-  
-  const reducedMotion = useReducedMotion();
-  const heroMotion = getHeroMotionConfig(Boolean(reducedMotion));
+const projectImages = allCases.flatMap(item => item.images);
+const hero = projectImages.find(image => image.file === 'oficina-contenedor-20-dc-azul-exterior')!;
+const evidence = projectImages.find(image => image.file === 'oficina-contenedor-40-hc-ventanas-proyectables-exterior')!;
+const heroSrc = imageSrc(hero.file);
+const baseLocation = SemanticSelectors.getOrganizationLocation()?.name;
 
-  const pageUrl = getCanonicalUrl('/oficinas-moviles-cdmx');
-  const webpageId = getWebPageId('/oficinas-moviles-cdmx');
+const rentUrl = getWhatsAppUrl('Hola, quiero consultar la renta de una oficina móvil. ¿Qué información necesitan para revisar el modelo, el plazo y la entrega?');
+const saleUrl = getWhatsAppUrl('Hola, quiero cotizar la compra de una oficina móvil. ¿Qué información necesitan para evaluar el sitio y el acondicionamiento?');
+const quoteUrl = getWhatsAppUrl('Hola, quiero cotizar una oficina móvil. Puedo compartir la ubicación, el uso, el número de personas y la duración del proyecto.');
+const logisticsUrl = getWhatsAppUrl('Hola, quiero revisar el acceso para entregar una oficina móvil. Puedo compartir la ubicación y fotografías del sitio.');
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "@id": webpageId,
-        "url": pageUrl,
-        "name": `Oficinas móviles en ${location?.name || 'CDMX'} | Creativos Espacios`,
-        "isPartOf": { "@id": WEBSITE_ID },
-        "description": `Oficinas móviles basadas en contenedores para proyectos, obra y necesidades operativas en ${location?.name || 'Ciudad de México'}.`
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Inicio",
-            "item": getCanonicalUrl('/')
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": `Oficinas móviles en ${location?.name || 'CDMX'}`,
-            "item": pageUrl
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": faqs.map(faq => ({
-          "@type": "Question",
-          "name": faq.question,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": faq.answer
-          }
-        }))
-      }
-    ]
-  };
-
-  const ctaWhatsApp = () => {
-    window.open(org.contact.whatsapp, '_blank');
-  };
-
-  return (
-    <div className="bg-brand-white min-h-screen">
-      <SEO 
-        title={`Oficinas móviles en ${location?.name || 'CDMX'}`}
-        description={`Oficinas móviles basadas en contenedores para proyectos, obra y necesidades operativas en ${location?.name || 'Ciudad de México'}.`}
-        jsonLd={jsonLd}
-      />
-      
-      {/* HERO */}
-      <header className="group relative overflow-hidden border-b border-[rgba(255,255,255,0.12)] bg-brand-petroleum py-20 md:py-32">
-        <div className="pointer-events-none absolute inset-0">
-          <motion.img
-            src="/images/oficina-contenedor-creativos-espacios.png"
-            alt={`Oficinas móviles en ${location?.name || 'Ciudad de México'}`}
-            loading="eager"
-            className="h-full w-full object-cover grayscale transition-transform duration-[1400ms] ease-out md:group-hover:scale-[1.02]"
-            variants={heroMotion.background}
-            initial="hidden"
-            animate="visible"
-          />
-          <div className="absolute inset-0 bg-[rgba(15,23,42,0.65)]"></div>
-          <div className="absolute inset-0 bg-gradient-to-r from-[rgba(15,23,42,0.9)] via-[rgba(15,23,42,0.7)] to-[rgba(15,23,42,0.4)]"></div>
-        </div>
-        <motion.div
-          className="container relative z-10 mx-auto px-6 lg:px-12"
-          variants={heroMotion.container}
-          initial="hidden"
-          animate="visible"
-        >
-          <motion.span variants={heroMotion.eyebrow} className="mb-4 block text-sm font-bold tracking-[0.2em] text-brand-orange uppercase">
-            ESPACIO DE TRABAJO REUBICABLE
-          </motion.span>
-          <motion.h1 variants={heroMotion.title} className="mb-8 leading-tight text-white max-w-4xl">
-            Oficinas móviles en {location?.name || 'CDMX'}
-          </motion.h1>
-          <motion.p variants={heroMotion.body} className="mb-10 max-w-2xl text-lg leading-relaxed text-white md:text-xl font-sans">
-            Espacios basados en contenedores que pueden acondicionarse para incorporar funciones administrativas u operativas donde el proyecto las necesita.
-          </motion.p>
-          
-          <motion.div variants={heroMotion.body} className="flex flex-wrap gap-4">
-            <button 
-              onClick={ctaWhatsApp}
-              className="group relative flex items-center gap-3 overflow-hidden rounded-sm bg-brand-orange px-8 py-4 text-sm font-bold tracking-wider text-white transition-all hover:bg-brand-orange-dark"
-            >
-              CONSULTAR OFICINA MÓVIL
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </button>
-            <Link 
-              to="/soluciones/oficinas/"
-              className="flex items-center gap-3 rounded-sm border border-white/30 bg-white/10 px-8 py-4 text-sm font-bold tracking-wider text-white backdrop-blur-sm transition-all hover:bg-white/20"
-            >
-              VER OFICINAS
-            </Link>
-          </motion.div>
-        </motion.div>
-      </header>
-
-      {/* BLOQUE — CUÁNDO PUEDE SER ÚTIL */}
-      <section className="py-24 bg-brand-white">
-        <div className="container mx-auto px-6 lg:px-12">
-          <div className="mb-16 max-w-3xl">
-            <h2 className="mb-6 text-3xl font-bold text-brand-petroleum md:text-4xl">
-              Cuando necesitas trabajar cerca de la operación
-            </h2>
-            <p className="text-lg text-slate-600 font-sans">
-              Las oficinas móviles ofrecen una respuesta ágil para establecer puntos de trabajo en ubicaciones estratégicas desde {baseLocation?.name || 'Iztapalapa'}, atendiendo toda la {location?.name || 'CDMX'}.
-            </p>
-            <div className="mt-6">
-              <Link to="/oficina-para-supervision-de-obra-cdmx/" className="text-brand-orange font-bold text-sm tracking-widest uppercase inline-flex items-center gap-2 hover:gap-3 transition-all">
-                SOLUCIÓN PARA SUPERVISIÓN DE OBRA <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              { icon: <HardHat className="h-6 w-6" />, title: "Obra", desc: "Punto de supervisión y control administrativo en sitio." },
-              { icon: <Building2 className="h-6 w-6" />, title: "Patios", desc: "Oficinas operativas en centros logísticos o patios de maniobra." },
-              { icon: <Clock className="h-6 w-6" />, title: "Temporales", desc: "Infraestructura para proyectos con duración definida." },
-              { icon: <Truck className="h-6 w-6" />, title: "Remotas", desc: "Espacios de trabajo en ubicaciones de difícil acceso." },
-              { icon: <Maximize className="h-6 w-6" />, title: "Ampliaciones", desc: "Crecimiento de áreas administrativas sin construcción fija." },
-              { icon: <Layout className="h-6 w-6" />, title: "Provisionales", desc: "Puntos de atención o administración de emergencia." }
-            ].map((item, index) => (
-              <div key={index} className="group overflow-hidden border border-slate-100 bg-slate-50/50 rounded-sm hover:border-brand-orange/20 transition-all">
-                <div className="aspect-video overflow-hidden">
-                  <img 
-                    src="/images/oficina-contenedor-creativos-espacios.png" 
-                    alt={item.title}
-                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
-                  />
-                </div>
-                <div className="p-8">
-                  <div className="text-brand-orange mb-6">{item.icon}</div>
-                  <h3 className="text-xl font-bold text-brand-petroleum mb-3">{item.title}</h3>
-                  <p className="text-slate-600 font-sans text-sm">{item.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* BLOQUE — ACONDICIONAMIENTO */}
-      <section className="py-24 bg-brand-petroleum text-white">
-        <div className="container mx-auto px-6 lg:px-12">
-          <div className="max-w-3xl mb-16">
-            <h2 className="mb-6 text-3xl font-bold md:text-4xl">
-              El contenedor es la base, no el producto terminado
-            </h2>
-            <p className="text-lg text-white/70 font-sans leading-relaxed">
-              Una oficina móvil requiere una configuración específica para permitir una función de trabajo confortable y eficiente.
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { icon: <Zap className="h-6 w-6" />, label: "Instalaciones eléctricas" },
-              { icon: <Sun className="h-6 w-6" />, label: "Iluminación" },
-              { icon: <Maximize className="h-6 w-6" />, label: "Ventanas" },
-              { icon: <DoorOpen className="h-6 w-6" />, label: "Puertas" },
-              { icon: <Wind className="h-6 w-6" />, label: "Climatización" },
-              { icon: <Palette className="h-6 w-6" />, label: "Acabados" },
-              { icon: <Split className="h-6 w-6" />, label: "Divisiones" }
-            ].map((item, index) => (
-              <div key={index} className="p-6 bg-white/5 border border-white/10 rounded-sm text-center group hover:border-brand-orange transition-colors">
-                <div className="text-brand-orange mb-4 flex justify-center">{item.icon}</div>
-                <span className="text-sm font-bold uppercase tracking-wider">{item.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* BLOQUE — COMPRA O RENTA */}
-      <section className="py-24 bg-brand-white">
-        <div className="container mx-auto px-6 lg:px-12">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="mb-8 text-3xl font-bold text-brand-petroleum md:text-4xl">
-                Compra o renta según la duración del proyecto
-              </h2>
-              <p className="mb-8 text-lg text-slate-600 font-sans leading-relaxed">
-                Adaptamos la modalidad comercial a los tiempos de tu operación en la {location?.name || 'Ciudad de México'}.
-              </p>
-              <div className="space-y-4 mb-10">
-                <div className="p-4 bg-slate-50 border border-slate-100 rounded-sm flex items-start gap-4">
-                  <div className="bg-brand-orange/10 p-2 rounded-full"><Clock className="h-4 w-4 text-brand-orange" /></div>
-                  <div>
-                    <h4 className="font-bold text-brand-petroleum">Renta de Oficinas</h4>
-                    <p className="text-sm text-slate-500 font-sans">Ideal para proyectos con plazos definidos y necesidades de movilidad.</p>
-                  </div>
-                </div>
-                <div className="p-4 bg-slate-50 border border-slate-100 rounded-sm flex items-start gap-4">
-                  <div className="bg-brand-orange/10 p-2 rounded-full"><Building2 className="h-4 w-4 text-brand-orange" /></div>
-                  <div>
-                    <h4 className="font-bold text-brand-petroleum">Compra de Oficinas</h4>
-                    <p className="text-sm text-slate-500 font-sans">Recomendada para activos que formarán parte de la infraestructura fija de la empresa.</p>
-                  </div>
-                </div>
-              </div>
-              <div className="flex gap-8">
-                <Link to="/compra-contenedores-cdmx/" className="font-bold text-brand-orange inline-flex items-center gap-2 hover:gap-3 transition-all">COMPRA <ArrowRight className="h-4 w-4" /></Link>
-                <Link to="/renta-contenedores-cdmx/" className="font-bold text-brand-orange inline-flex items-center gap-2 hover:gap-3 transition-all">RENTA <ArrowRight className="h-4 w-4" /></Link>
-              </div>
-            </div>
-            <div className="relative">
-              <img 
-                src="/images/oficina-contenedor-creativos-espacios.png" 
-                alt={`Oficina móvil en ${location?.name || 'CDMX'}`} 
-                className="rounded-sm shadow-2xl grayscale"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* BLOQUE — TAMAÑO Y CONFIGURACIÓN */}
-      <section className="py-24 bg-slate-50">
-        <div className="container mx-auto px-6 lg:px-12">
-          <div className="text-center mb-16">
-            <span className="section-subtitle">UNIDADES BASE</span>
-            <h2 className="mb-6 text-3xl font-bold text-brand-petroleum md:text-4xl uppercase tracking-tight">
-              Contenedores para habilitar como oficina móvil
-            </h2>
-            <p className="max-w-2xl mx-auto text-lg text-slate-600 font-sans">
-              Utilizamos contenedores marítimos estructuralmente íntegros como base para el acondicionamiento de su espacio de trabajo reubicable.
-            </p>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-            {purchaseOffers
-              .filter(offer => useCase?.supportedProductIds.includes(offer.product.id))
-              .map((offer) => (
-                <ContainerOfferCard
-                  key={offer.product.id}
-                  offer={offer}
-                  onQuote={handleQuote}
-                />
-              ))}
-          </div>
-          
-          <div className="mt-12 text-center">
-            <p className="text-sm text-slate-500 font-sans italic max-w-2xl mx-auto">
-              * Los precios corresponden a la unidad base. El costo final de la oficina móvil dependerá del nivel de acondicionamiento (aislamiento, acabados, clima, instalaciones) requerido para su operación.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* BLOQUE — DIFERENCIA */}
-      <section className="py-24 bg-brand-white border-b border-slate-100">
-        <div className="container mx-auto px-6 lg:px-12">
-          <div className="max-w-4xl mx-auto p-10 bg-brand-petroleum/5 border-l-8 border-brand-orange">
-            <h2 className="text-2xl font-bold text-brand-petroleum mb-6">De contenedor a espacio de trabajo</h2>
-            <p className="text-lg text-slate-700 font-sans leading-relaxed italic">
-              "Un contenedor utilizado únicamente para almacenamiento resuelve una necesidad de resguardo. Una oficina móvil requiere configuración adicional para permitir una función de trabajo."
-            </p>
-            <Link
-              to="/proyectos-realizados-contenedores-modulares/#oficinas"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-brand-petroleum underline decoration-brand-orange decoration-2 underline-offset-4 hover:text-brand-orange transition-colors"
-            >
-              Ver oficinas en contenedor ya construidas <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA FINAL */}
-      <section className="py-24 bg-brand-petroleum text-white">
-        <div className="container mx-auto px-6 lg:px-12 text-center">
-          <h2 className="mb-8 text-3xl font-bold md:text-5xl">
-            ¿Qué función debe cumplir tu oficina?
-          </h2>
-          <p className="mb-12 text-xl text-white/70 max-w-3xl mx-auto font-sans">
-            Cuéntanos cuántas funciones debe integrar, dónde se utilizará y durante cuánto tiempo estará en operación.
-          </p>
-          <button 
-            onClick={ctaWhatsApp}
-            className="bg-brand-orange px-12 py-5 text-sm font-bold tracking-widest hover:bg-brand-orange-dark transition-all inline-flex items-center gap-3"
-          >
-            SOLICITAR INFORMACIÓN <ArrowRight className="h-4 w-4" />
-          </button>
-        </div>
-      </section>
-
-      {/* FAQ SECTION */}
-      <section className="py-24 bg-brand-white">
-        <div className="container mx-auto px-6 lg:px-12">
-          <h2 className="mb-16 text-center text-3xl font-bold text-brand-petroleum md:text-4xl">
-            Preguntas frecuentes sobre oficinas móviles
-          </h2>
-          <div className="max-w-3xl mx-auto grid gap-8">
-            {faqs.map((faq, index) => (
-              <div key={index} className="border-b border-slate-200 pb-8">
-                <h3 className="text-lg font-bold text-brand-petroleum mb-4 flex gap-4">
-                  <span className="text-brand-orange">?</span>
-                  {faq.question}
-                </h3>
-                <p className="text-slate-600 font-sans pl-8">{faq.answer}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* DELIVERY QUOTE DRAWER (F4.0) */}
-      <DeliveryQuoteDrawer
-        isOpen={isDrawerOpen}
-        onClose={() => setIsDrawerOpen(false)}
-        offer={selectedOffer}
-        whatsappNumber={org.contact.whatsapp}
-      />
-    </div>
-  );
+const pageUrl = getCanonicalUrl(localPath);
+const serviceSchema = officeServiceSchema(officeService, officeCoverage);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': getWebPageId(localPath),
+      url: pageUrl,
+      name: title,
+      description,
+      isPartOf: { '@id': WEBSITE_ID },
+      about: { '@id': serviceSchema['@id'] },
+      primaryImageOfPage: getCanonicalUrl(heroSrc),
+    },
+    serviceSchema,
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: getCanonicalUrl('/') },
+        { '@type': 'ListItem', position: 2, name: 'Oficinas móviles en CDMX', item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: [...geoAnswers.values(), ...faqs].map(faq => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    },
+  ],
 };
 
-export default OficinasMovilesCDMX;
+const applications = [
+  ['Residencia y supervisión', 'Control de obra, coordinación de contratistas y seguimiento administrativo en sitio.'],
+  ['Patios logísticos', 'Puntos de control para personal que coordina entradas, salidas y operación del patio.'],
+  ['Oficinas temporales', 'Espacio de trabajo durante una mudanza o remodelación de planta.'],
+  ['Equipos remotos', 'Puntos de operación donde la viabilidad depende del acceso y los servicios del predio.'],
+  ['Ampliaciones', 'Capacidad administrativa adicional durante un pico de contratación.'],
+  ['Atención provisional', 'Espacios para recepción, reuniones o seguimiento durante una operación temporal.'],
+];
+
+const siteChecklist = [
+  ['Acceso y giro', 'Ancho libre de la calle y del portón, radios de giro y obstáculos de entrada.'],
+  ['Vehículo y posicionamiento', 'Longitud del transporte y espacio disponible para alinearlo y colocar la unidad.'],
+  ['Altura libre', 'Cables, árboles, puentes y otros obstáculos en la ruta y la entrada.'],
+  ['Área de descarga', 'Superficie de apoyo, nivelación, compactación y puntos previstos de descarga.'],
+  ['Equipo de izaje', 'Acceso y superficie de apoyo para el equipo de maniobra y sus estabilizadores.'],
+  ['Tránsito y horarios', 'Restricciones de circulación de vehículos pesados y horarios aplicables al sitio.'],
+  ['Acceso limitado', 'Revisar si una configuración modular alternativa cabe en la ruta y puede instalarse en el proyecto.'],
+];
+
+const tableSizes = (['20 FT', '40 FT'] as const).map(size => {
+  const group = officeModels.filter(model => model.size === size);
+  return {
+    area: [...new Set(group.map(model => model.areaM2))].sort((a, b) => a - b).map(area => area.toFixed(2)).join(' y ') + ' m²',
+    people: [...new Set(group.map(model => model.people))].sort((a, b) => a - b).join(' y ') + ' personas',
+    sanitary: `${group.filter(model => model.sanitary).length} de ${group.length} modelos`,
+    climate: [...new Set(group.map(model => model.climate))].join(' · '),
+  };
+});
+const [compact, larger] = tableSizes;
+
+function Answer({ topic }: { topic: AnswerTopic }) {
+  const entry = geoAnswers.get(topic)!;
+  return (
+    <>
+      <h2 className="section-title mb-4 max-w-4xl">{entry.question}</h2>
+      <p className="max-w-3xl leading-relaxed text-slate-700">{entry.answer}</p>
+    </>
+  );
+}
+
+const section = 'scroll-mt-28 py-14 md:py-20';
+const container = 'container mx-auto px-6 lg:px-12';
+const textLink = 'motion-focus inline-flex min-h-11 items-center gap-2 font-bold text-brand-petroleum underline decoration-brand-orange decoration-2 underline-offset-4';
+const whatsappProps = { target: '_blank', rel: 'noopener noreferrer' };
+
+export default function OficinasMovilesCDMX() {
+  const reducedMotion = useReducedMotion();
+
+  return (
+    <div className="bg-brand-white">
+      <SEO title={title} fullTitle={title} description={description} ogTitle={title} ogDescription={socialDescription} ogImage={heroSrc} jsonLd={jsonLd} />
+
+      <header className="bg-brand-petroleum text-white">
+        <div className={`${container} grid items-center gap-10 py-12 md:py-16 lg:grid-cols-2 lg:gap-12`}>
+          <div>
+            <h1 className="mb-6 !text-4xl leading-[1.08] text-white sm:!text-5xl xl:!text-6xl">
+              Oficinas móviles en CDMX: venta y renta para obra e industria
+            </h1>
+            <p className="max-w-xl text-lg leading-relaxed text-white/85">
+              Creativos Espacios diseña, adapta, vende y renta oficinas móviles en contenedores marítimos para obra, industria, patios logísticos y proyectos temporales en Ciudad de México.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a {...whatsappProps} href={rentUrl} className="btn-primary text-brand-petroleum hover:text-white">Consultar renta</a>
+              <a {...whatsappProps} href={saleUrl} className="btn-brand inline-flex items-center border border-white/45 text-white hover:bg-white/10">Cotizar compra</a>
+            </div>
+          </div>
+          <motion.figure
+            className="min-w-0"
+            initial={reducedMotion ? false : { y: 4 }}
+            animate={{ y: 0 }}
+            transition={{ duration: reducedMotion ? 0 : 0.4 }}
+          >
+            <img
+              src={heroSrc}
+              srcSet={`/images/oficinas-modulares/oficina-cdmx-exterior-480.webp 480w, ${heroSrc} 800w`}
+              sizes="(min-width: 1280px) 590px, (min-width: 1024px) 43vw, calc(100vw - 3rem)"
+              width={hero.width}
+              height={hero.height}
+              alt={hero.alt}
+              loading="eager"
+              decoding="async"
+              {...({ fetchpriority: 'high' } as Record<string, string>)}
+              className="aspect-[800/553] w-full rounded-sm object-cover"
+            />
+            <figcaption className="mt-2 text-sm text-white/75">Oficina de 20 pies de un proyecto realizado por Creativos Espacios.</figcaption>
+          </motion.figure>
+        </div>
+      </header>
+
+      <nav aria-label="En esta página" className="border-b border-slate-200">
+        <div className={`${container} flex flex-wrap gap-x-6 gap-y-1 py-3 text-sm font-semibold text-brand-petroleum`}>
+          {[['#modalidades', 'Renta y venta'], ['#tamanos', '20 y 40 pies'], ['#orientador', 'Orientador'], ['#maniobras', 'Entrega y maniobras'], ['#inversion', 'Cotización']].map(([href, label]) => (
+            <a key={href} href={href} className="motion-focus flex min-h-11 items-center underline decoration-brand-orange underline-offset-4">{label}</a>
+          ))}
+        </div>
+      </nav>
+
+      <section id="modalidades" className={section}>
+        <div className={container}>
+          <Answer topic="rent" />
+          <OfficeComparisonTable
+            caption="Comparativo de modalidades para oficinas móviles"
+            columns={['Criterio', 'Renta', 'Venta']}
+            rows={[
+              ['Horizonte de uso', 'Proyectos temporales o con duración definida.', 'Uso recurrente o adquisición de un activo reubicable.'],
+              ['Configuración', 'Revisar si hay una distribución apta para el plazo y uso.', 'Definir modelo y acondicionamiento según el proyecto.'],
+              ['Logística', 'Acordar entrega, maniobra y retiro.', 'Acordar entrega, posicionamiento y alcance final.'],
+              ['Contacto', <a {...whatsappProps} href={rentUrl} className={textLink}>Consultar disponibilidad de renta</a>, <a {...whatsappProps} href={saleUrl} className={textLink}>Cotizar compra</a>],
+            ]}
+          />
+          <p className="mt-4 max-w-3xl text-slate-700">Si el espacio necesita varios módulos, acabados corporativos o una distribución especial, evalúa un proyecto a medida.</p>
+          <Link to={corporatePath} className={textLink}>Explorar proyectos corporativos y soluciones modulares a medida <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
+        </div>
+      </section>
+
+      <section id="tamanos" className={`${section} border-t border-slate-200`}>
+        <div className={container}>
+          <h2 className="section-title mb-4">Oficinas administrativas reubicables de 20 y 40 pies</h2>
+          <p className="max-w-3xl text-slate-700">Compara el número de personas, privacidad, escritorios, sanitario, climatización e instalación eléctrica. La superficie disponible y el acceso del sitio también influyen en la elección.</p>
+          <OfficeComparisonTable
+            caption="Capacidades y superficies documentadas de oficinas de 20 y 40 pies"
+            columns={['Criterio', '20 pies', '40 pies']}
+            rows={[
+              ['Uso habitual', 'Supervisión, control o un equipo compacto.', 'Administración, coordinación o equipos más grandes.'],
+              ['Superficie de catálogo', compact.area, larger.area],
+              ['Capacidad de catálogo', compact.people, larger.people],
+              ['Sanitario documentado', compact.sanitary, larger.sanitary],
+              ['Climatización documentada', compact.climate, larger.climate],
+            ]}
+          />
+          <div className="mt-7 max-w-3xl">
+            <h3 className="mb-3 text-brand-petroleum">Casetas de oficina con baño y aire acondicionado</h3>
+            <p className="text-slate-700">El catálogo incluye modelos con sanitario o instalación de WC y lavabo, además de minisplit. Revisa en cada ficha el equipamiento y confirma con CE las conexiones de agua, drenaje y electricidad que requiere el sitio.</p>
+            <Link to={catalogPath} className={`${textLink} mt-3`}>Ver modelos, planos, características y precios de oficinas modulares <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
+          </div>
+        </div>
+      </section>
+
+      <OfficeConfigurationGuide models={officeModels} />
+
+      <section id="usos" className={section}>
+        <div className={container}>
+          <h2 className="section-title mb-4">Oficinas móviles para obra y construcción en CDMX</h2>
+          <p className="max-w-3xl text-slate-700">Organiza reuniones, documentación y supervisión cerca del frente de trabajo. Si la operación cambia de sitio, CE puede evaluar el traslado y las condiciones de la nueva ubicación.</p>
+          <Link to={supervisionPath} className={`${textLink} mt-3`}>Ver solución para supervisión de obra <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
+          <ul className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {applications.map(([name, detail]) => (
+              <li key={name} className="rounded-sm border border-slate-200 bg-slate-50 p-5">
+                <h3 className="mb-2 !text-xl text-brand-petroleum">{name}</h3>
+                <p className="text-sm leading-relaxed text-slate-700">{detail}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className={`${section} border-y border-slate-200 bg-slate-50`}>
+        <div className={`${container} space-y-10`}>
+          <div><Answer topic="condition" /></div>
+          <div><Answer topic="insulation" /></div>
+        </div>
+      </section>
+
+      <section id="alternativas" className={section}>
+        <div className={container}>
+          <h2 className="section-title mb-4">Oficina en contenedor, caseta prefabricada o remolque</h2>
+          <p className="max-w-3xl text-slate-700">Pide esta información a cada proveedor. Los cerramientos, el confort y las condiciones de instalación se comparan por modelo y por sitio.</p>
+          <OfficeComparisonTable
+            caption="Qué verificar antes de elegir entre una oficina en contenedor, una caseta prefabricada y un remolque"
+            columns={['Criterio', 'Contenedor marítimo', 'Caseta prefabricada', 'Remolque de oficina']}
+            rows={[
+              ['Cerramientos y seguridad', 'Revisar puertas, ventanas, cerraduras y refuerzos por modelo.', 'Pedir especificaciones de cerramientos, accesos y anclajes.', 'Revisar cerraduras, ventanas y accesos al estacionarlo.'],
+              ['Huella y crecimiento', 'Medir superficie de apoyo y revisar la viabilidad de añadir módulos.', 'Confirmar superficie de montaje y opciones de ampliación.', 'Medir la huella estacionada, el acceso y la zona de enganche.'],
+              ['Mantenimiento', 'Consultar revisión de sellos, acabados e instalaciones.', 'Solicitar el plan de mantenimiento de uniones e instalaciones.', 'Pedir el plan de mantenimiento de la unidad y su tren rodante.'],
+              ['Aislamiento y confort', 'Confirmar aislamiento, ventilación y climatización según ficha.', 'Pedir la ficha de aislamiento y ventilación de la configuración.', 'Revisar aislamiento, ventilación y condiciones de confort en el sitio.'],
+            ]}
+          />
+        </div>
+      </section>
+
+      <section id="maniobras" className={`${section} border-y border-slate-200 bg-slate-50`}>
+        <div className={container}>
+          <h2 className="section-title mb-4">Logística de entrega y maniobras en CDMX y Área Metropolitana</h2>
+          <p className="max-w-3xl text-slate-700">Atendemos solicitudes en Ciudad de México y evaluamos entregas en la Zona Metropolitana del Valle de México según el modelo, el transporte, el acceso y la descarga.</p>
+          <ul className="my-7 grid gap-3 sm:grid-cols-2">
+            {siteChecklist.map(([name, detail]) => (
+              <li key={name} className="flex min-w-0 gap-3 rounded-sm border border-slate-200 bg-white p-4">
+                <Check className="mt-0.5 h-5 w-5 shrink-0 text-brand-orange" aria-hidden="true" />
+                <div><strong className="text-brand-petroleum">{name}</strong><p className="mt-1 text-sm leading-relaxed text-slate-700">{detail}</p></div>
+              </li>
+            ))}
+          </ul>
+          <div className="rounded-sm border-l-4 border-brand-orange bg-white p-5">
+            <p className="text-slate-700">¿Tienes dudas sobre el acceso? Envíanos la ubicación y fotografías del sitio para revisar la viabilidad de la maniobra.</p>
+            <a {...whatsappProps} href={logisticsUrl} className={`${textLink} mt-2`}>Consultar acceso por WhatsApp <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></a>
+          </div>
+          <div className="mt-10 space-y-9">
+            <div><Answer topic="delivery" /></div>
+            <div><Answer topic="site" /></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="proyectos" className={section}>
+        <div className={`${container} grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.75fr)]`}>
+          <div className="space-y-8">
+            <div>
+              <h2 className="section-title mb-4">Oficinas en contenedores ya realizadas</h2>
+              <p className="max-w-3xl text-slate-700">Revisa los casos de Creativos Espacios para ver cómo cambian la distribución, el equipamiento y los accesos según el uso de cada oficina.</p>
+              <Link to={projectsPath} className={`${textLink} mt-3`}>Ver oficinas y espacios modulares realizados por CE <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
+            </div>
+            <div><Answer topic="multiple" /></div>
+            <p className="text-slate-700">Nuestro centro operativo está en {baseLocation}, Ciudad de México. <Link to="/contacto/" className={textLink}>Ver dirección y horario de atención</Link></p>
+          </div>
+          <figure className="min-w-0">
+            <img src={imageSrc(evidence.file)} width={evidence.width} height={evidence.height} alt={evidence.alt} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-sm object-cover" />
+            <figcaption className="mt-2 text-sm text-slate-600">Registro de una oficina de 40 pies en un patio de contenedores.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="inversion" className={`${section} border-y border-slate-200 bg-slate-50`}>
+        <div className={container}>
+          <Answer topic="price" />
+          <ul className="my-6 grid gap-3 text-sm text-slate-700 sm:grid-cols-2">
+            {['Tamaño, modelo y duración del proyecto.', 'Aislamiento, acabados e instalación eléctrica.', 'Sanitario, climatización, mobiliario y divisiones.', 'Distancia, acceso, transporte, descarga e instalación.'].map(factor => (
+              <li key={factor} className="flex items-start gap-2"><Check className="h-5 w-5 shrink-0 text-brand-orange" aria-hidden="true" />{factor}</li>
+            ))}
+          </ul>
+          <a {...whatsappProps} href={quoteUrl} className="btn-primary text-brand-petroleum hover:text-white">Solicitar cotización</a>
+          <div className="mt-9"><Answer topic="adaptation" /></div>
+        </div>
+      </section>
+
+      <section id="preguntas" className={section}>
+        <div className={container}>
+          <h2 className="section-title">Preguntas frecuentes sobre oficinas móviles</h2>
+          <div className="max-w-3xl divide-y divide-slate-200 border-y border-slate-200" data-no-reveal>
+            {faqs.map(faq => (
+              <details key={faq.id} className="group">
+                <summary className="motion-focus flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 font-bold text-brand-petroleum [&::-webkit-details-marker]:hidden">
+                  {faq.question}
+                  <ChevronDown className="h-5 w-5 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
+                </summary>
+                <p className="pb-5 leading-relaxed text-slate-700">{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className={`${section} bg-brand-petroleum text-white`}>
+        <div className={container}>
+          <h2 className="mb-4 text-white">¿Dónde necesitas instalar tu oficina?</h2>
+          <p className="mb-6 max-w-2xl text-white/85">Comparte la ubicación, cuántas personas trabajarán ahí, el uso del espacio y el tiempo que lo necesitas. CE revisará el modelo, el equipamiento y la entrega contigo.</p>
+          <a {...whatsappProps} href={quoteUrl} className="btn-primary text-brand-petroleum hover:text-white">Cotizar una oficina móvil</a>
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -1,5 +1,5 @@
 import { Knowledge } from './index';
-import { ID, Organization, Service, Product, Configuration, UseCase, FAQ, Claim, Source, CommercialPolicy, Coverage, Industry, Case, Terminology, CanonicalAnswer, Intent, Location, PriceBookEntry, Condition, InventoryEntry, PublicContainerOffer } from '../types/semantic';
+import { ID, Organization, Service, Product, Configuration, UseCase, FAQ, Claim, Coverage, Industry, CanonicalAnswer, Intent, Location, PriceBookEntry, Condition, InventoryEntry, PublicContainerOffer } from '../types/semantic';
 
 export const SemanticSelectors = {
   getOrganization: (): Organization => Knowledge.organization,
@@ -8,6 +8,18 @@ export const SemanticSelectors = {
     Knowledge.services.find(s => s.id === id),
   
   getServices: (): Service[] => Knowledge.services,
+
+  getOfficeModelsForService: (serviceId: ID) =>
+    Knowledge.officeModels.filter(model => model.serviceId === serviceId),
+
+  getOfficeModelById: (id: ID) =>
+    Knowledge.officeModels.find(model => model.id === id),
+
+  getOfficeModelsForUseCase: (useCaseId: ID) =>
+    Knowledge.officeModels.filter(model => model.useCaseIds.includes(useCaseId)),
+
+  getIntentById: (id: ID) =>
+    Knowledge.intents.find(intent => intent.id === id && intent.status === 'published' && intent.visibility === 'public'),
   
   getServiceByPath: (path: string): Service | undefined => {
     // Normalize path to match canonicalPath format (slashless except home)
@@ -49,8 +61,8 @@ export const SemanticSelectors = {
 
   getProductsForUseCase: (useCaseId: ID): Product[] => {
     const useCase = Knowledge.useCases.find(u => u.id === useCaseId);
-    if (!useCase || !useCase.supportedProductIds) return [];
-    return Knowledge.products.filter(p => useCase.supportedProductIds!.includes(p.id));
+    const productIds = useCase?.supportedProductIds ?? useCase?.baseProductIds ?? [];
+    return Knowledge.products.filter(p => productIds.includes(p.id));
   },
 
   getUseCasesForProduct: (productId: ID): UseCase[] => {
@@ -85,8 +97,8 @@ export const SemanticSelectors = {
   getFaqByCategory: (category: string): FAQ[] => {
     return Knowledge.faq.filter(f => 
       f.status === 'published' && (
-        (f as any).category === category || 
-        (! (f as any).category && f.tags?.includes(category))
+        f.category === category ||
+        (!f.category && f.tags?.includes(category))
       )
     );
   },

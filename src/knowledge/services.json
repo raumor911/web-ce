@@ -29,17 +29,64 @@
   },
   {
     "id": "service:relocatable-offices",
-    "name": "Oficinas reubicables",
+    "name": "Oficinas móviles y oficinas modulares",
     "category": "Infraestructura modular",
-    "description": "Espacios de trabajo configurables diseñados para instalarse rápidamente en campo o en planta.",
+    "description": "Oficinas acondicionadas sobre contenedores marítimos de 20 y 40 pies para obra, logística, industria y proyectos temporales. Creativos Espacios atiende solicitudes de venta y renta; condiciones, disponibilidad, acondicionamiento final y logística se confirman al cotizar.",
     "transactionType": "sale-or-rental",
     "canonicalPath": "/soluciones/oficinas",
     "availability": "subject-to-confirmation",
     "requiresAssessment": true,
-    "configurationIds": ["configuration:office-supervision", "configuration:office-operation", "configuration:office-personal"],
-    "useCaseIds": ["usecase:site-supervision", "usecase:temporary-administration"],
-    "industryIds": ["industry:construction", "industry:infrastructure", "industry:energy", "industry:telecommunications", "industry:maintenance", "industry:services", "industry:temporary-projects"],
-    "coverageIds": ["coverage:national-mx", "coverage:zmvm", "coverage:edomex"]
+    "configurationIds": [
+      "configuration:office-supervision",
+      "configuration:office-operation",
+      "configuration:office-personal"
+    ],
+    "useCaseIds": [
+      "usecase:mobile-office",
+      "usecase:site-supervision",
+      "usecase:temporary-administration",
+      "usecase:relocatable-administrative-office",
+      "usecase:logistics-yard-office",
+      "usecase:temporary-office",
+      "usecase:staff-expansion",
+      "usecase:remodeling-continuity",
+      "usecase:office-with-sanitary",
+      "usecase:climatized-office",
+      "usecase:operations-center-meeting-room"
+    ],
+    "industryIds": [
+      "industry:construction",
+      "industry:infrastructure",
+      "industry:industrial",
+      "industry:temporary-projects",
+      "industry:services",
+      "industry:manufacturing",
+      "industry:logistics"
+    ],
+    "coverageIds": [
+      "coverage:cdmx",
+      "coverage:zmvm"
+    ],
+    "localIntentPath": "/oficinas-moviles-cdmx",
+    "sourceIds": [
+      "source:oficinas-modulares-pdf",
+      "source:oficinas-page",
+      "source:oficinas-moviles-cdmx",
+      "source:contact"
+    ],
+    "claimIds": [
+      "claim:office-catalog-models",
+      "claim:office-capacities",
+      "claim:office-areas",
+      "claim:office-catalog-reference-prices",
+      "claim:office-equipment-by-model",
+      "claim:office-sale-rental",
+      "claim:office-relocation",
+      "claim:office-coverage"
+    ],
+    "relatedServiceIds": [
+      "service:modular-projects"
+    ]
   },
   {
     "id": "service:modular-projects",
@@ -50,8 +97,32 @@
     "canonicalPath": "/proyectos",
     "availability": "subject-to-confirmation",
     "requiresAssessment": true,
-    "useCaseIds": ["usecase:custom-infrastructure", "usecase:specialized-operations"],
-    "industryIds": ["industry:construction", "industry:logistics", "industry:manufacturing", "industry:industrial", "industry:maintenance", "industry:commerce", "industry:infrastructure", "industry:telecommunications", "industry:energy", "industry:services", "industry:temporary-projects"],
-    "coverageIds": ["coverage:national-mx", "coverage:zmvm", "coverage:edomex"]
+    "useCaseIds": [
+      "usecase:custom-infrastructure",
+      "usecase:specialized-operations",
+      "usecase:multi-container-office",
+      "usecase:data-center"
+    ],
+    "industryIds": [
+      "industry:construction",
+      "industry:logistics",
+      "industry:manufacturing",
+      "industry:industrial",
+      "industry:maintenance",
+      "industry:commerce",
+      "industry:infrastructure",
+      "industry:telecommunications",
+      "industry:energy",
+      "industry:services",
+      "industry:temporary-projects"
+    ],
+    "coverageIds": [
+      "coverage:national-mx",
+      "coverage:zmvm",
+      "coverage:edomex"
+    ],
+    "configurationIds": [
+      "configuration:data-center"
+    ]
   }
 ]

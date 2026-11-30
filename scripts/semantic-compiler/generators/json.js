@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { canonicalPath, canonicalUrl, CANONICAL_ORIGIN } from '../../../src/lib/canonicalUrl.mjs';
+import { officeModelPath, OFFICE_PRICE_NOTE, OFFICE_SERVICE_ID } from '../../../src/lib/officeCatalog.mjs';
 
 // Salidas públicas: rutas de página con barra final (regla de src/lib/canonicalUrl.mjs).
 // Los datos fuente en src/knowledge conservan la ruta sin barra (clave de ruta interna).
@@ -8,7 +9,10 @@ function withCanonicalPaths(value) {
   if (Array.isArray(value)) return value.map(withCanonicalPaths);
   if (value && typeof value === 'object') {
     return Object.fromEntries(Object.entries(value).map(([k, v]) => {
-      if (k === 'canonicalPath' && typeof v === 'string') return [k, canonicalPath(v)];
+      if (k === 'canonicalPath' && typeof v === 'string') {
+        return [k, value.anchor && value.isFinishedOffice ? officeModelPath(value) : canonicalPath(v)];
+      }
+      if (k === 'localIntentPath' && typeof v === 'string') return [k, canonicalPath(v)];
       if (k === 'url' && typeof v === 'string' && v.startsWith(CANONICAL_ORIGIN + '/')) {
         return [k, canonicalUrl(new URL(v).pathname)];
       }
@@ -24,7 +28,17 @@ export function generateJSON(knowledge, kg, outDir) {
   if (!fs.existsSync(aiDir)) fs.mkdirSync(aiDir, { recursive: true });
 
   fs.writeFileSync(path.join(aiDir, 'company.json'), stringify(knowledge.organization));
-  fs.writeFileSync(path.join(aiDir, 'services.json'), stringify(knowledge.services));
+  const officeModels = knowledge['office-models'].map(model => ({
+    ...model,
+    price: { ...model.price, note: OFFICE_PRICE_NOTE }
+  }));
+  const services = knowledge.services.map(service => service.id === OFFICE_SERVICE_ID ? {
+    ...service,
+    officeModels,
+    modelCatalog: '/ai/office-models.json',
+  } : service);
+  fs.writeFileSync(path.join(aiDir, 'services.json'), stringify(services));
+  fs.writeFileSync(path.join(aiDir, 'office-models.json'), stringify(officeModels));
   if (knowledge.intents) {
     fs.writeFileSync(path.join(aiDir, 'intents.json'), stringify(knowledge.intents));
   }

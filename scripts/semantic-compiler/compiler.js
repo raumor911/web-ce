@@ -21,8 +21,7 @@ function compile() {
   validateKnowledgeData(rawKnowledge);
   
   const normalized = normalizeKnowledge(rawKnowledge);
-  const withRelations = resolveRelationships(normalized);
-  const publicKnowledge = filterPublicationScope(withRelations);
+  const publicKnowledge = resolveRelationships(filterPublicationScope(normalized));
   
   const fingerprint = generateKnowledgeFingerprint();
   const kg = buildKnowledgeGraph(publicKnowledge, fingerprint);
@@ -41,7 +40,7 @@ function compile() {
   // Manifest generation happens last so it sees all generated files
   generateManifest(TMP_OUT_DIR, publicKnowledge, fingerprint);
   
-  validateArtifacts(TMP_OUT_DIR, publicKnowledge);
+  validateArtifacts(TMP_OUT_DIR);
   
   // Copy to public/
   const PUBLIC_DIR = path.join(__dirname, '../../public');

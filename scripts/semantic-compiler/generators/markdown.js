@@ -2,6 +2,8 @@ import fs from 'fs';
 import path from 'path';
 import { canonicalPath, canonicalUrl, CANONICAL_ORIGIN } from '../../../src/lib/canonicalUrl.mjs';
 import { contactLines } from './contact.js';
+import { OFFICE_PRICE_NOTE } from '../../../src/lib/officeCatalog.mjs';
+import { officeModelSummary, renderOfficeModels } from './offices.js';
 
 export function generateMarkdown(knowledge, outDir) {
   const aiDir = path.join(outDir, 'ai');
@@ -26,6 +28,12 @@ export function generateMarkdown(knowledge, outDir) {
       });
       services += `\n`;
     }
+    if (s.officeModelIds?.length) {
+      const models = knowledge['office-models'].filter(model => s.officeModelIds.includes(model.id));
+      services += '### Modelos de oficina terminada\n';
+      services += models.map(model => '- ' + officeModelSummary(model)).join('\n') + '\n\n';
+      services += `${OFFICE_PRICE_NOTE}\n\n[Ver fichas y equipamiento](/ai/office-models.md)\n\n`;
+    }
     const relatedConfigs = knowledge.configurations.filter(c => s.configurationIds?.includes(c.id));
     if (relatedConfigs.length > 0) {
       services += `### Configuraciones\n`;
@@ -36,11 +44,20 @@ export function generateMarkdown(knowledge, outDir) {
     }
   });
   fs.writeFileSync(path.join(aiDir, 'services.md'), services);
+  fs.writeFileSync(path.join(aiDir, 'office-models.md'), renderOfficeModels(knowledge['office-models']));
 
   // use-cases.md
   let usecases = `# Casos de Uso y Aplicaciones\n\n`;
   knowledge['use-cases'].forEach(u => {
     usecases += `## ${u.name}\n${u.description}\n\n`;
+    if (u.exampleExpressions?.length) {
+      usecases += `- Ruta: ${canonicalPath(u.canonicalPath)}\n- Etapa: ${u.transactionStage}\n`;
+      usecases += `- Búsquedas: ${u.exampleExpressions.join(' · ')}\n`;
+      const industries = knowledge.industries.filter(industry => u.industryIds?.includes(industry.id));
+      usecases += `- Industrias: ${industries.map(industry => industry.name).join(', ')}\n\n`;
+      const models = knowledge['office-models'].filter(model => u.officeModelIds?.includes(model.id));
+      if (models.length) usecases += models.map(model => '- ' + officeModelSummary(model)).join('\n') + '\n\n';
+    }
   });
   fs.writeFileSync(path.join(aiDir, 'use-cases.md'), usecases);
 

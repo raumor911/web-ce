@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { SEO } from '../components/SEO';
-import { CheckCircle2, MapPin, MessageSquare, ArrowRight, HardHat, Package, Wrench, Maximize } from 'lucide-react';
+import { MapPin, MessageSquare, ArrowRight, HardHat, Package, Wrench, Maximize } from 'lucide-react';
 import { getHeroMotionConfig } from '../lib/heroMotion';
 import { FAQ } from '../components/FAQ';
 import { SemanticSelectors } from '../semantic/selectors';

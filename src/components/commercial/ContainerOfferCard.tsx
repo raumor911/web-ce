@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Maximize2, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowRight, Maximize2, ShieldCheck } from 'lucide-react';
 import { PublicContainerOffer } from '../../types/semantic';
 import { InventoryStatus } from './InventoryStatus';
 import { OfferPrice } from './OfferPrice';

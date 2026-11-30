@@ -1,0 +1,597 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://creativosespacios.mx/soluciones/oficinas/#service",
+      "url": "https://creativosespacios.mx/soluciones/oficinas/",
+      "name": "Oficinas móviles y oficinas modulares",
+      "description": "Oficinas acondicionadas sobre contenedores marítimos de 20 y 40 pies para obra, logística, industria y proyectos temporales. Creativos Espacios atiende solicitudes de venta y renta; condiciones, disponibilidad, acondicionamiento final y logística se confirman al cotizar.",
+      "serviceType": "Venta y renta de oficinas móviles y modulares",
+      "provider": {
+        "@id": "https://creativosespacios.mx/#organization"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Zona Metropolitana del Valle de México"
+        },
+        {
+          "@type": "City",
+          "name": "Ciudad de México"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://creativosespacios.mx/soluciones/oficinas/#modelos",
+      "name": "Modelos de oficina modular de 20 y 40 pies",
+      "numberOfItems": 6,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "Product",
+            "@id": "https://creativosespacios.mx/soluciones/oficinas/#oficina-20ft-tipo-01",
+            "url": "https://creativosespacios.mx/soluciones/oficinas/#oficina-20ft-tipo-01",
+            "name": "Oficina 20 FT tipo 01",
+            "description": "Oficina compacta para supervisión, coordinación o equipos pequeños.",
+            "image": [
+              "https://creativosespacios.mx/images/oficinas-modulares/oficina-20ft-tipo-01-sketch.webp",
+              "https://creativosespacios.mx/images/oficinas-modulares/oficina-20ft-tipo-01-ficha.webp"
+            ],
+            "brand": {
+              "@type": "Brand",
+              "name": "Creativos Espacios"
+            },
+            "category": "Oficina modular reubicable",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "Tamaño",
+                "value": "20 FT"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Capacidad (personas)",
+                "value": 7
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Superficie",
+                "value": 14.62,
+                "unitText": "m²"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Dimensiones",
+                "value": "6 m de largo × 2.44 m de ancho; altura aproximada 2.60 m"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Ventanas",
+                "value": "2 ventanas"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Contactos",
+                "value": "8 contactos de energía"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Iluminación",
+                "value": "4 luminarias"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Climatización",
+                "value": "1 minisplit (capacidad por confirmar)"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Sanitario",
+                "value": "No incluido"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "Acabados de tablaroca en plafón"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "Piso de SPC"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "Cancelería de aluminio"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "Product",
+            "@id": "https://creativosespacios.mx/soluciones/oficinas/#oficina-20ft-tipo-02",
+            "url": "https://creativosespacios.mx/soluciones/oficinas/#oficina-20ft-tipo-02",
+            "name": "Oficina 20 FT tipo 02",
+            "description": "Oficina compacta con sanitario y mayor privacidad.",
+            "image": [
+              "https://creativosespacios.mx/images/oficinas-modulares/oficina-20ft-tipo-02-sketch.webp",
+              "https://creativosespacios.mx/images/oficinas-modulares/oficina-20ft-tipo-02-ficha.webp"
+            ],
+            "brand": {
+              "@type": "Brand",
+              "name": "Creativos Espacios"
+            },
+            "category": "Oficina modular reubicable",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "Tamaño",
+                "value": "20 FT"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Capacidad (personas)",
+                "value": 5
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Superficie",
+                "value": 12.62,
+                "unitText": "m²"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Dimensiones",
+                "value": "6 m de largo × 2.44 m de ancho; altura aproximada 2.60 m"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Ventanas",
+                "value": "4 ventanas"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Contactos",
+                "value": "5 contactos de energía"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Iluminación",
+                "value": "4 luminarias"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Climatización",
+                "value": "1 minisplit (capacidad por confirmar)"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Sanitario",
+                "value": "Sanitario de 2.00 m² con aislante térmico, tablaroca RH en muros y plafón y cancelería de aluminio"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "Acabados de tablaroca en plafón"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "Piso de SPC"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "Cancelería de aluminio"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "Product",
+            "@id": "https://creativosespacios.mx/soluciones/oficinas/#oficina-40ft-tipo-01",
+            "url": "https://creativosespacios.mx/soluciones/oficinas/#oficina-40ft-tipo-01",
+            "name": "Oficina 40 FT tipo 01",
+            "description": "Oficina operativa para equipos de trabajo y supervisión ampliada.",
+            "image": [
+              "https://creativosespacios.mx/images/oficinas-modulares/oficina-40ft-tipo-01-sketch.webp",
+              "https://creativosespacios.mx/images/oficinas-modulares/oficina-40ft-tipo-01-ficha.webp"
+            ],
+            "brand": {
+              "@type": "Brand",
+              "name": "Creativos Espacios"
+            },
+            "category": "Oficina modular reubicable",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "Tamaño",
+                "value": "40 FT"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Capacidad (personas)",
+                "value": 12
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Superficie",
+                "value": 27.28,
+                "unitText": "m²"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Dimensiones",
+                "value": "12 m de largo × 2.44 m de ancho; altura aproximada 2.60 m"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Ventanas",
+                "value": "5 ventanas de 1 × 1 m"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Contactos",
+                "value": "16 contactos dúplex"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Iluminación",
+                "value": "10 lámparas LED"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Climatización",
+                "value": "1 minisplit de 1.5 TR"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Sanitario",
+                "value": "No incluido"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Circuitos",
+                "value": "4 circuitos monofásicos"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Escritorios",
+                "value": "12 escritorios flotantes con cajonera"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "1 barra para consumo de alimentos"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "Protecciones de herrería para ventanas, puerta y condensador de minisplit"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "Product",
+            "@id": "https://creativosespacios.mx/soluciones/oficinas/#oficina-40ft-tipo-02",
+            "url": "https://creativosespacios.mx/soluciones/oficinas/#oficina-40ft-tipo-02",
+            "name": "Oficina 40 FT tipo 02",
+            "description": "Oficina operativa con sanitario, barra de consumo y capacidad para equipos grandes.",
+            "image": [
+              "https://creativosespacios.mx/images/oficinas-modulares/oficina-40ft-tipo-02-sketch.webp",
+              "https://creativosespacios.mx/images/oficinas-modulares/oficina-40ft-tipo-02-ficha.webp"
+            ],
+            "brand": {
+              "@type": "Brand",
+              "name": "Creativos Espacios"
+            },
+            "category": "Oficina modular reubicable",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "Tamaño",
+                "value": "40 FT"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Capacidad (personas)",
+                "value": 12
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Superficie",
+                "value": 27.28,
+                "unitText": "m²"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Dimensiones",
+                "value": "12 m de largo × 2.44 m de ancho; altura aproximada 2.60 m"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Ventanas",
+                "value": "5 ventanas más ventana de sanitario"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Contactos",
+                "value": "15 contactos dúplex"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Iluminación",
+                "value": "11 lámparas LED"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Climatización",
+                "value": "1 minisplit de 1.5 TR"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Sanitario",
+                "value": "Sanitario de 2.00 m²"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Circuitos",
+                "value": "4 circuitos monofásicos y 1 circuito bifásico"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Escritorios",
+                "value": "12 escritorios flotantes con cajonera"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Puertas",
+                "value": "Puerta interior"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "Barra para consumo de alimentos"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "Acabados de tablaroca en plafón"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "Piso vinílico de SPC"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "Cancelería de aluminio"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "Protección para ventanas, puerta y condensadora"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "Product",
+            "@id": "https://creativosespacios.mx/soluciones/oficinas/#oficina-40ft-tipo-03",
+            "url": "https://creativosespacios.mx/soluciones/oficinas/#oficina-40ft-tipo-03",
+            "name": "Oficina 40 FT tipo 03",
+            "description": "Oficina para equipos de operación con área privada.",
+            "image": [
+              "https://creativosespacios.mx/images/oficinas-modulares/oficina-40ft-tipo-03-sketch.webp",
+              "https://creativosespacios.mx/images/oficinas-modulares/oficina-40ft-tipo-03-ficha.webp"
+            ],
+            "brand": {
+              "@type": "Brand",
+              "name": "Creativos Espacios"
+            },
+            "category": "Oficina modular reubicable",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "Tamaño",
+                "value": "40 FT"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Capacidad (personas)",
+                "value": 13
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Superficie",
+                "value": 27.28,
+                "unitText": "m²"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Dimensiones",
+                "value": "12 m de largo × 2.44 m de ancho; altura aproximada 2.60 m"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Ventanas",
+                "value": "6 ventanas más 1 ventana de 0.4 × 0.4 m (privado)"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Contactos",
+                "value": "16 contactos dúplex"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Iluminación",
+                "value": "10 lámparas LED"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Climatización",
+                "value": "1 minisplit de 1.5 TR"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Sanitario",
+                "value": "No incluido"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Circuitos",
+                "value": "Instalación eléctrica de 220 V con 4 circuitos monofásicos y 1 circuito bifásico"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Escritorios",
+                "value": "12 escritorios flotantes con cajonera"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Puertas",
+                "value": "2 puertas de aluminio"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "Falso plafón y muros divisorios de tablaroca aislados"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "Piso vinílico de SPC"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "1 barra para consumo de alimentos"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "Protecciones de herrería para ventanas, puerta y condensador de minisplit"
+              }
+            ]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "Product",
+            "@id": "https://creativosespacios.mx/soluciones/oficinas/#oficina-40ft-tipo-04",
+            "url": "https://creativosespacios.mx/soluciones/oficinas/#oficina-40ft-tipo-04",
+            "name": "Oficina 40 FT tipo 04",
+            "description": "Oficina de mayor capacidad con sanitario y operación de equipo completo.",
+            "image": [
+              "https://creativosespacios.mx/images/oficinas-modulares/oficina-40ft-tipo-04-sketch.webp",
+              "https://creativosespacios.mx/images/oficinas-modulares/oficina-40ft-tipo-04-ficha.webp"
+            ],
+            "brand": {
+              "@type": "Brand",
+              "name": "Creativos Espacios"
+            },
+            "category": "Oficina modular reubicable",
+            "additionalProperty": [
+              {
+                "@type": "PropertyValue",
+                "name": "Tamaño",
+                "value": "40 FT"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Capacidad (personas)",
+                "value": 13
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Superficie",
+                "value": 27.28,
+                "unitText": "m²"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Dimensiones",
+                "value": "12 m de largo × 2.44 m de ancho; altura aproximada 2.60 m"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Ventanas",
+                "value": "5 ventanas más 1 ventana de 0.4 × 0.4 m"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Contactos",
+                "value": "15 contactos dúplex"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Iluminación",
+                "value": "11 lámparas LED"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Climatización",
+                "value": "1 minisplit de 1.5 TR"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Sanitario",
+                "value": "Instalación de WC y lavabo"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Circuitos",
+                "value": "Instalación eléctrica de 220 V con 3 circuitos monofásicos y 1 circuito bifásico"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Escritorios",
+                "value": "13 escritorios flotantes con cajonera"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Puertas",
+                "value": "3 puertas de aluminio"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "Falso plafón y muros divisorios de tablaroca aislados"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "Piso vinílico de SPC"
+              },
+              {
+                "@type": "PropertyValue",
+                "name": "Característica",
+                "value": "Protecciones de herrería para ventanas, puerta y condensador de minisplit"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

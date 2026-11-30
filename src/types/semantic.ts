@@ -49,6 +49,7 @@ export interface Service {
   name: string;
   description: string;
   canonicalPath: string;
+  localIntentPath?: string;
   transactionType: TransactionType;
   availabilityPolicy: AvailabilityPolicy;
   requiresAssessment: boolean;
@@ -60,6 +61,55 @@ export interface Service {
   claimIds?: ID[];
   sourceIds?: ID[];
   status: 'active' | 'deprecated';
+}
+
+export interface OfficeModel {
+  id: ID;
+  name: string;
+  anchor: string;
+  serviceId: ID;
+  canonicalPath: string;
+  localIntentPath: string;
+  family: 'compact-office' | 'executive-operational-office';
+  size: '20 FT' | '40 FT';
+  isFinishedOffice: true;
+  people: number;
+  areaM2: number;
+  dimensions: string;
+  windows: string;
+  outlets: string;
+  outletsCount: number;
+  lights: string;
+  lightsCount: number;
+  climate: string;
+  climateShort: string;
+  sanitary: string | null;
+  circuits: string | null;
+  desks: string | null;
+  doors: string | null;
+  features: string[];
+  use: string;
+  price: {
+    amount: number;
+    currency: string;
+    type: 'catalog-reference' | 'active-commercial-price' | 'estimate' | 'pending-validation';
+    status: 'review-required' | 'verified';
+    taxIncluded: boolean | null;
+    lastReviewedAt: string;
+    reviewScope: string;
+  };
+  images: { sketch: string; sheet: string };
+  imageAlt: { sketch: string; sheet: string };
+  pdfPages: [number, number];
+  baseProductId: ID;
+  configurationIds: ID[];
+  useCaseIds: ID[];
+  industryIds: ID[];
+  intentIds: ID[];
+  coverageIds: ID[];
+  claimIds: ID[];
+  sourceIds: ID[];
+  publicationStatus: 'public' | 'internal';
 }
 
 export interface Product {
@@ -124,6 +174,7 @@ export interface Configuration {
   features: string[];
   serviceIds?: ID[];
   useCaseIds?: ID[];
+  sourceIds?: ID[];
 }
 
 export interface UseCase {
@@ -133,6 +184,12 @@ export interface UseCase {
   serviceIds?: ID[];
   productIds?: ID[];
   supportedProductIds?: ID[];
+  baseProductIds?: ID[];
+  industryIds?: ID[];
+  sourceIds?: ID[];
+  canonicalPath?: string;
+  transactionStage?: TransactionStage;
+  exampleExpressions?: string[];
 }
 
 export type LocationType = 'country' | 'federal_entity' | 'city' | 'borough' | 'metropolitan_area';
@@ -180,6 +237,8 @@ export interface FAQ {
   id: ID;
   question: string;
   answer: string;
+  category?: string;
+  officeFacts?: 'models' | 'capacity' | 'sanitary' | 'climate';
   serviceIds?: ID[];
   sourceIds?: ID[];
   claimIds?: ID[];

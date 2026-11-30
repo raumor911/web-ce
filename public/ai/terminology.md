@@ -51,6 +51,51 @@ Descripción incompleta.
 ## empresa de contenedores marítimos
 Descripción incomplet.
 
+## oficina móvil
+Espacio de trabajo acondicionado para funciones administrativas u operativas que puede trasladarse previa evaluación logística.
+
+## oficina modular
+Oficina acondicionada sobre uno o más módulos. El catálogo estándar describe oficinas de un solo módulo.
+
+## oficina en contenedor marítimo
+Contenedor marítimo acondicionado con distribución y equipamiento de oficina.
+
+## oficina para supervisión de obra
+Oficina de campo para coordinación de equipos y seguimiento de obra.
+
+## oficina administrativa temporal
+Espacio de trabajo para administración durante un proyecto, mudanza o ampliación.
+
+## caseta de oficina
+Expresión de búsqueda para una oficina compacta. Confirmar si el usuario requiere contenedor marítimo, sanitario o climatización.
+
+## oficina con sanitario
+Oficina cuya ficha indica sanitario o instalación de WC y lavabo. Confirmar toma de agua y drenaje.
+
+## oficina climatizada
+Oficina con equipo de climatización según la ficha y el alcance de la cotización.
+
+## unidad base o contenedor base
+Contenedor de partida para acondicionamiento. La cotización de la unidad base corresponde al contenedor.
+
+## acondicionamiento de oficina
+Trabajo de adecuación del módulo, con distribución, acabados e instalaciones según el alcance.
+
+## oficina terminada
+Módulo equipado para el uso descrito en su ficha o cotización. El sitio debe cumplir las condiciones de instalación.
+
+## oficina móvil estándar
+Modelo de un módulo con distribución y equipamiento de catálogo. Disponibilidad y condiciones se confirman.
+
+## configuración multi-contenedor
+Integración a medida de varios módulos para ampliar superficie o habilitar funciones especiales.
+
+## proyecto modular a medida
+Diseño y evaluación técnica para una distribución, alcance o integración específicos, como una oficina corporativa.
+
+## infraestructura crítica
+Proyecto técnico especializado, como un Data Center, con requisitos propios de instalaciones y continuidad.
+
 ## Términos que deben evitarse
 
 - fabricante de contenedores marítimos: Término a evitar.

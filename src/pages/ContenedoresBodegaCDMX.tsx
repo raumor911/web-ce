@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { SEO } from '../components/SEO';
 import { FAQ } from '../components/FAQ';
-import { CheckCircle2, ArrowRight, Truck, HardHat, Package, Wrench, Boxes, Info, Building2, ShieldCheck, MapPin, Clock } from 'lucide-react';
+import { CheckCircle2, ArrowRight, Truck, HardHat, Wrench, Boxes, Building2, ShieldCheck } from 'lucide-react';
 import { getHeroMotionConfig } from '../lib/heroMotion';
 import { SemanticSelectors } from '../semantic/selectors';
 import { getCanonicalUrl, getWebPageId, WEBSITE_ID } from '../lib/canonical';

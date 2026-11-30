@@ -1,8 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { SEO } from '../components/SEO';
-import { Shield, Settings, Truck, MapPin, CheckCircle2, Building2, Box, ArrowRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Settings, Truck, Building2, Box } from 'lucide-react';
 import { getCanonicalUrl, getWebPageId, ORG_ID, WEBSITE_ID } from '../lib/canonical';
 
 const Nosotros: React.FC = () => {
@@ -61,7 +60,7 @@ const Nosotros: React.FC = () => {
             src="/images/nosotros-hero-blueprint.png" 
             alt="Ingeniería Industrial" 
             loading="eager"
-            {...({ fetchpriority: "high" } as any)}
+            {...({ fetchpriority: "high" } as Record<string, string>)}
             onError={(event) => {
               event.currentTarget.onerror = null;
               event.currentTarget.src = '/images/nosotros-hero-blueprint.svg';

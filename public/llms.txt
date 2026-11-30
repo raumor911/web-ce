@@ -10,7 +10,7 @@ https://creativosespacios.mx/
 
 - [Venta de contenedores](/soluciones/venta-renta/): Suministro de contenedores de diferentes tamaños y configuraciones para proyectos que requieren activos permanentes.
 - [Renta de contenedores](/soluciones/venta-renta/): Arrendamiento de unidades modulares para almacenamiento o proyectos temporales, con flexibilidad de plazos.
-- [Oficinas reubicables](/soluciones/oficinas/): Espacios de trabajo configurables diseñados para instalarse rápidamente en campo o en planta.
+- [Oficinas móviles y oficinas modulares](/soluciones/oficinas/): Oficinas acondicionadas sobre contenedores marítimos de 20 y 40 pies para obra, logística, industria y proyectos temporales. Creativos Espacios atiende solicitudes de venta y renta; condiciones, disponibilidad, acondicionamiento final y logística se confirman al cotizar.
 - [Proyectos modulares](/proyectos/): Soluciones a la medida que integran múltiples módulos o especificaciones especiales según los requerimientos técnicos del cliente.
 
 ## Aplicaciones principales
@@ -19,15 +19,40 @@ https://creativosespacios.mx/
 - Resguardo de inventario: Almacenamiento de mercancías o insumos para afrontar picos de demanda o falta de espacio en almacenes principales.
 - Resguardo de herramientas: Almacenamiento seguro de equipo y herramienta directamente en el frente de obra o patio de maniobras.
 - Resguardo de materiales: Protección de materiales de construcción e insumos industriales contra intemperie y robo.
-- Supervisión de obra: Módulos habilitados como oficinas de campo para la dirección, supervisión y control operativo de proyectos de construcción.
-- Administración temporal: Oficinas de transición o ampliaciones rápidas para personal administrativo durante remodelaciones o crecimiento acelerado.
+- Supervisión de obra: Oficina de campo para seguimiento de obra, coordinación de contratistas y control operativo.
+- Administración temporal: Espacio de trabajo para mantener funciones administrativas durante transiciones y ampliaciones.
 - Infraestructura a la medida: Soluciones diseñadas específicamente para requerimientos únicos.
 - Operaciones especializadas: Módulos equipados para funciones industriales o comerciales específicas.
 - Almacenamiento en contenedor: Capacidad adicional para materiales, herramientas, inventario o equipo.
 - Bodega en contenedor: Uso del contenedor como espacio de resguardo operativo seguro y robusto.
 - Uso en obra: Contenedor utilizado en proyectos de construcción para almacenamiento o apoyo operativo.
-- Oficina móvil: Espacio acondicionable y reubicable para funciones administrativas u operativas.
+- Oficina móvil: Espacio de trabajo acondicionado sobre un contenedor marítimo para funciones administrativas u operativas. Se puede trasladar si el sitio y la maniobra lo permiten.
 - Infraestructura para Data Center: Módulos diseñados para el resguardo de servidores, equipos de red y sistemas de procesamiento de datos en entornos controlados.
+- Oficina administrativa reubicable: Oficina equipada para funciones administrativas en planta o en instalaciones operativas, sujeta a validación de sitio.
+- Oficina para patio logístico: Punto de control o coordinación para patios logísticos. La ubicación y el acceso se revisan al cotizar.
+- Oficina temporal: Espacio de trabajo para proyectos con duración definida, con modalidad y logística por confirmar.
+- Ampliación temporal de personal: Área de trabajo adicional para equipos en crecimiento, dimensionada según el número de personas y el uso.
+- Continuidad durante remodelaciones: Espacio de transición para mantener la operación administrativa durante una remodelación o mudanza.
+- Oficina con sanitario: Modelo de catálogo con sanitario o instalación de WC y lavabo. Se revisan las tomas de agua y drenaje.
+- Oficina climatizada: Modelo de catálogo con minisplit según ficha. La especificación y alimentación eléctrica se confirman al cotizar.
+- Sala de juntas o centro de operaciones: Oficina de 40 FT con distribución para coordinación o con espacio privado. Se revisa si la función requiere otra distribución.
+- Configuración multi-contenedor: Proyecto especial con varios módulos para ganar superficie o incorporar una distribución específica. Requiere evaluación y diseño a medida.
+
+## Oficinas móviles y oficinas modulares
+
+Oficinas acondicionadas sobre contenedores marítimos de 20 y 40 pies para obra, logística, industria y proyectos temporales. Creativos Espacios atiende solicitudes de venta y renta; condiciones, disponibilidad, acondicionamiento final y logística se confirman al cotizar.
+
+El contenedor base es la unidad que se acondiciona. Una oficina terminada incorpora una distribución de trabajo y elementos como acabados, iluminación, contactos y climatización según su ficha o alcance contratado.
+
+- [Venta y renta de oficinas móviles en CDMX](/oficinas-moviles-cdmx/)
+
+- [Catálogo detallado de oficinas](/soluciones/oficinas/)
+
+- [Modelos, capacidades, equipamiento y fichas](/ai/office-models.md) ([JSON](/ai/office-models.json))
+
+- [Proyectos corporativos a medida](/contenedores-one-trip-para-proyectos-corporativos-cdmx/): integran varios módulos o distribuciones especiales y requieren evaluación propia.
+
+Precio de catálogo de referencia con IVA incluido. Vigencia, alcance final y logística se confirman en la cotización.
 
 ## Contenedores One Trip
 

@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { generateKnowledgeFingerprint } from './fingerprint.js';
+import { OFFICE_SERVICE_ID } from '../../src/lib/officeCatalog.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -256,6 +257,53 @@ function validateKnowledge() {
         reportError(`Invalid lastVerifiedAt date: ${inv.lastVerifiedAt} in ${inv.id}`);
       }
     });
+  }
+
+  const officeService = data.services?.find(service => service.id === OFFICE_SERVICE_ID);
+  const officeIntent = data.intents?.find(intent => intent.id === 'intent:need-mobile-office');
+  const officeModels = data['office-models'] ?? [];
+  const anchors = new Set();
+  for (const model of officeModels) {
+    if (!/^office-model:(20|40)ft-type-0[1-4]$/.test(model.id) ||
+        !/^oficina-(20|40)ft-tipo-0[1-4]$/.test(model.anchor) || anchors.has(model.anchor)) {
+      reportError(`Invalid or duplicate office model anchor: ${model.id}`);
+    }
+    anchors.add(model.anchor);
+    if (model.serviceId !== OFFICE_SERVICE_ID || model.canonicalPath !== officeService?.canonicalPath ||
+        model.localIntentPath !== officeService?.localIntentPath || model.isFinishedOffice !== true ||
+        !['public', 'internal'].includes(model.publicationStatus)) {
+      reportError(`Invalid office service, routes or publication settings: ${model.id}`);
+    }
+    const price = model.price;
+    if (price?.type !== 'catalog-reference' || price.status !== 'review-required' || price.currency !== 'MXN' ||
+        !Number.isFinite(price.amount) || price.amount <= 0 || !price.reviewScope ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(price.lastReviewedAt)) {
+      reportError(`Invalid reference price or missing review metadata: ${model.id}`);
+    }
+    if (!model.sourceIds?.includes('source:oficinas-modulares-pdf') || model.pdfPages?.length !== 2 ||
+        !Number.isInteger(model.people) || model.people <= 0 || !Number.isFinite(model.areaM2) || model.areaM2 <= 0) {
+      reportError(`Missing catalog source or invalid capacity/surface: ${model.id}`);
+    }
+    for (const [imageType, suffix] of [['sketch', 'sketch'], ['sheet', 'ficha']]) {
+      const asset = model.images?.[imageType];
+      const expected = `/images/oficinas-modulares/${model.anchor}-${suffix}.webp`;
+      if (asset !== expected || !model.imageAlt?.[imageType] ||
+          ![expected, expected.replace('.webp', '-1600.webp')].every(file =>
+            fs.existsSync(path.join(__dirname, '../../public', file)))) {
+        reportError(`Missing or invalid ${imageType} for ${model.id}`);
+      }
+    }
+  }
+  const expectedOfficeAnchors = [[20, 2], [40, 4]].flatMap(([size, count]) =>
+    Array.from({ length: count }, (_, i) => `oficina-${size}ft-tipo-0${i + 1}`));
+  if (officeModels.filter(model => model.publicationStatus === 'public').length !== expectedOfficeAnchors.length ||
+      !expectedOfficeAnchors.every(anchor => anchors.has(anchor))) {
+    reportError('Expected the six public office catalog models');
+  }
+  if (!officeIntent?.serviceIds.includes(OFFICE_SERVICE_ID) ||
+      officeIntent.canonicalPath !== officeService?.localIntentPath ||
+      officeIntent.canonicalPath === officeService?.canonicalPath) {
+    reportError('Office intent must reference the local route and its detailed service');
   }
 
   if (hasErrors) {

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { SEO } from '../components/SEO';
-import { ArrowRight, MessageSquare } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { getHeroMotionConfig } from '../lib/heroMotion';
 import { FAQ } from '../components/FAQ';
@@ -128,7 +128,7 @@ const Proyectos: React.FC = () => {
             src="/images/proyectos-hero.png"
             alt="Proyecto modular instalado"
             loading="eager"
-            {...({ fetchpriority: "high" } as any)}
+            {...({ fetchpriority: "high" } as Record<string, string>)}
             onError={(event) => {
               event.currentTarget.onerror = null;
               event.currentTarget.src = '/images/proyectos-hero.svg';

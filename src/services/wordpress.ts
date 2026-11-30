@@ -139,7 +139,6 @@ export function getTags(): Promise<WordPressTag[]> {
  */
 export async function getAllPosts(): Promise<WordPressPost[]> {
   const allPosts: WordPressPost[] = [];
-  let page = 1;
   let totalPages = 1;
   
   try {

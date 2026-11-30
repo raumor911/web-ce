@@ -30,16 +30,56 @@
   {
     "id": "usecase:site-supervision",
     "name": "Supervisión de obra",
-    "description": "Módulos habilitados como oficinas de campo para la dirección, supervisión y control operativo de proyectos de construcción.",
-    "serviceIds": ["service:relocatable-offices"],
-    "supportedProductIds": ["product:container-20ft", "product:container-40ft"]
+    "description": "Oficina de campo para seguimiento de obra, coordinación de contratistas y control operativo.",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "industryIds": [
+      "industry:construction",
+      "industry:infrastructure"
+    ],
+    "canonicalPath": "/oficina-para-supervision-de-obra-cdmx",
+    "transactionStage": "selection",
+    "exampleExpressions": [
+      "oficina administrativa para obra",
+      "oficina para supervisión de obra en CDMX"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "baseProductIds": [
+      "product:container-20ft",
+      "product:container-40ft"
+    ]
   },
   {
     "id": "usecase:temporary-administration",
     "name": "Administración temporal",
-    "description": "Oficinas de transición o ampliaciones rápidas para personal administrativo durante remodelaciones o crecimiento acelerado.",
-    "serviceIds": ["service:relocatable-offices"],
-    "supportedProductIds": ["product:container-20ft", "product:container-40ft", "product:container-40hc"]
+    "description": "Espacio de trabajo para mantener funciones administrativas durante transiciones y ampliaciones.",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "industryIds": [
+      "industry:industrial",
+      "industry:services",
+      "industry:temporary-projects"
+    ],
+    "canonicalPath": "/soluciones/oficinas",
+    "transactionStage": "selection",
+    "exampleExpressions": [
+      "oficina administrativa temporal",
+      "oficina de transición para personal administrativo"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "baseProductIds": [
+      "product:container-20ft",
+      "product:container-40ft",
+      "product:container-40hc"
+    ]
   },
   {
     "id": "usecase:custom-infrastructure",
@@ -79,9 +119,31 @@
   {
     "id": "usecase:mobile-office",
     "name": "Oficina móvil",
-    "description": "Espacio acondicionable y reubicable para funciones administrativas u operativas.",
-    "serviceIds": ["service:relocatable-offices"],
-    "supportedProductIds": ["product:container-20ft", "product:container-40ft", "product:container-40hc"]
+    "description": "Espacio de trabajo acondicionado sobre un contenedor marítimo para funciones administrativas u operativas. Se puede trasladar si el sitio y la maniobra lo permiten.",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "industryIds": [
+      "industry:construction",
+      "industry:infrastructure",
+      "industry:industrial",
+      "industry:temporary-projects"
+    ],
+    "canonicalPath": "/oficinas-moviles-cdmx",
+    "transactionStage": "exploration",
+    "exampleExpressions": [
+      "necesito una oficina móvil en CDMX",
+      "oficina móvil en contenedor marítimo"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-moviles-cdmx"
+    ],
+    "baseProductIds": [
+      "product:container-20ft",
+      "product:container-40ft",
+      "product:container-40hc"
+    ]
   },
   {
     "id": "usecase:data-center",
@@ -89,5 +151,213 @@
     "description": "Módulos diseñados para el resguardo de servidores, equipos de red y sistemas de procesamiento de datos en entornos controlados.",
     "serviceIds": ["service:modular-projects"],
     "supportedProductIds": ["product:container-20ft", "product:container-40ft", "product:container-40hc"]
+  },
+  {
+    "id": "usecase:relocatable-administrative-office",
+    "name": "Oficina administrativa reubicable",
+    "description": "Oficina equipada para funciones administrativas en planta o en instalaciones operativas, sujeta a validación de sitio.",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "industryIds": [
+      "industry:industrial",
+      "industry:manufacturing",
+      "industry:services"
+    ],
+    "canonicalPath": "/oficinas-moviles-cdmx",
+    "transactionStage": "selection",
+    "exampleExpressions": [
+      "oficina reubicable para planta",
+      "oficina administrativa en contenedor"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-moviles-cdmx"
+    ]
+  },
+  {
+    "id": "usecase:logistics-yard-office",
+    "name": "Oficina para patio logístico",
+    "description": "Punto de control o coordinación para patios logísticos. La ubicación y el acceso se revisan al cotizar.",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "industryIds": [
+      "industry:logistics",
+      "industry:industrial"
+    ],
+    "canonicalPath": "/oficinas-moviles-cdmx",
+    "transactionStage": "selection",
+    "exampleExpressions": [
+      "oficina móvil para patio logístico",
+      "caseta administrativa para patio de maniobras"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-moviles-cdmx"
+    ]
+  },
+  {
+    "id": "usecase:temporary-office",
+    "name": "Oficina temporal",
+    "description": "Espacio de trabajo para proyectos con duración definida, con modalidad y logística por confirmar.",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "industryIds": [
+      "industry:construction",
+      "industry:industrial",
+      "industry:temporary-projects"
+    ],
+    "canonicalPath": "/oficinas-moviles-cdmx",
+    "transactionStage": "exploration",
+    "exampleExpressions": [
+      "renta de oficina temporal",
+      "oficina móvil para un proyecto temporal"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-moviles-cdmx"
+    ]
+  },
+  {
+    "id": "usecase:staff-expansion",
+    "name": "Ampliación temporal de personal",
+    "description": "Área de trabajo adicional para equipos en crecimiento, dimensionada según el número de personas y el uso.",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "industryIds": [
+      "industry:industrial",
+      "industry:services",
+      "industry:temporary-projects"
+    ],
+    "canonicalPath": "/soluciones/oficinas",
+    "transactionStage": "selection",
+    "exampleExpressions": [
+      "oficina para ampliación temporal de personal",
+      "oficina modular para equipo adicional"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ]
+  },
+  {
+    "id": "usecase:remodeling-continuity",
+    "name": "Continuidad durante remodelaciones",
+    "description": "Espacio de transición para mantener la operación administrativa durante una remodelación o mudanza.",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "industryIds": [
+      "industry:services",
+      "industry:industrial",
+      "industry:temporary-projects"
+    ],
+    "canonicalPath": "/soluciones/oficinas",
+    "transactionStage": "selection",
+    "exampleExpressions": [
+      "oficina temporal durante remodelación",
+      "continuidad administrativa durante una mudanza"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ]
+  },
+  {
+    "id": "usecase:office-with-sanitary",
+    "name": "Oficina con sanitario",
+    "description": "Modelo de catálogo con sanitario o instalación de WC y lavabo. Se revisan las tomas de agua y drenaje.",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "industryIds": [
+      "industry:construction",
+      "industry:industrial",
+      "industry:logistics"
+    ],
+    "canonicalPath": "/soluciones/oficinas",
+    "transactionStage": "selection",
+    "exampleExpressions": [
+      "caseta de oficina con baño",
+      "oficina modular con WC"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ]
+  },
+  {
+    "id": "usecase:climatized-office",
+    "name": "Oficina climatizada",
+    "description": "Modelo de catálogo con minisplit según ficha. La especificación y alimentación eléctrica se confirman al cotizar.",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "industryIds": [
+      "industry:construction",
+      "industry:industrial",
+      "industry:logistics",
+      "industry:temporary-projects"
+    ],
+    "canonicalPath": "/soluciones/oficinas",
+    "transactionStage": "selection",
+    "exampleExpressions": [
+      "oficina móvil con aire acondicionado",
+      "oficina en contenedor con minisplit"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ]
+  },
+  {
+    "id": "usecase:operations-center-meeting-room",
+    "name": "Sala de juntas o centro de operaciones",
+    "description": "Oficina de 40 FT con distribución para coordinación o con espacio privado. Se revisa si la función requiere otra distribución.",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "industryIds": [
+      "industry:services",
+      "industry:logistics",
+      "industry:industrial"
+    ],
+    "canonicalPath": "/soluciones/oficinas",
+    "transactionStage": "selection",
+    "exampleExpressions": [
+      "sala de juntas en contenedor",
+      "centro de operaciones modular"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ]
+  },
+  {
+    "id": "usecase:multi-container-office",
+    "name": "Configuración multi-contenedor",
+    "description": "Proyecto especial con varios módulos para ganar superficie o incorporar una distribución específica. Requiere evaluación y diseño a medida.",
+    "serviceIds": [
+      "service:modular-projects"
+    ],
+    "industryIds": [
+      "industry:construction",
+      "industry:infrastructure",
+      "industry:industrial",
+      "industry:services"
+    ],
+    "canonicalPath": "/contenedores-one-trip-para-proyectos-corporativos-cdmx",
+    "transactionStage": "validation",
+    "exampleExpressions": [
+      "oficina corporativa multi-contenedor",
+      "unir contenedores para construir oficinas"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ]
   }
 ]

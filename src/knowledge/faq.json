@@ -56,32 +56,44 @@
   {
     "id": "faq:office-electrical",
     "question": "¿Las oficinas incluyen instalaciones eléctricas?",
-    "answer": "Sí, nuestras oficinas reubicables se entregan con instalaciones eléctricas base, iluminación y preparación para servicios, de acuerdo con el alcance técnico contratado.",
+    "answer": "Las fichas indican contactos y luminarias. El voltaje, los circuitos y la acometida requerida se confirman según el modelo y el sitio.",
     "category": "oficinas",
     "serviceIds": [
       "service:relocatable-offices"
     ],
-    "status": "published"
+    "status": "published",
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ]
   },
   {
     "id": "faq:office-relocation",
-    "question": "¿Se pueden reubicar las oficinas?",
-    "answer": "Están diseñadas específicamente para ser reubicables. Su estructura modular permite el traslado a nuevos frentes de obra o ubicaciones operativas cuando el proyecto lo requiera.",
+    "question": "¿Se pueden reubicar?",
+    "answer": "Sí. Cada traslado requiere validar transporte, maniobra y preparación del nuevo sitio.",
     "category": "oficinas",
     "serviceIds": [
       "service:relocatable-offices"
     ],
-    "status": "published"
+    "status": "published",
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ]
   },
   {
     "id": "faq:office-insulation",
-    "question": "¿Cuentan con aislamiento térmico?",
-    "answer": "Sí, incorporamos soluciones de aislamiento y climatización para garantizar un entorno de trabajo confortable y productivo en distintos climas.",
+    "question": "¿Las oficinas tienen aislamiento térmico?",
+    "answer": "El catálogo describe aislamiento térmico en el techo. El alcance exacto en el resto del módulo se confirma según el modelo.",
     "category": "oficinas",
     "serviceIds": [
       "service:relocatable-offices"
     ],
-    "status": "published"
+    "status": "published",
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ]
   },
   {
     "id": "faq:proyectos-what-is-special",
@@ -288,22 +300,30 @@
   {
     "id": "faq:oficina-movil-what-is",
     "question": "¿Qué es una oficina móvil en contenedor?",
-    "answer": "Es un espacio de trabajo reubicable basado en la estructura de un contenedor marítimo, acondicionado con instalaciones y acabados para cumplir funciones administrativas u operativas.",
+    "answer": "Es un espacio de trabajo acondicionado sobre un contenedor marítimo para funciones administrativas u operativas. Su reubicación depende del acceso, el transporte y las maniobras.",
     "category": "oficina-movil",
     "serviceIds": [
       "service:relocatable-offices"
     ],
-    "status": "published"
+    "status": "published",
+    "sourceIds": [
+      "source:oficinas-moviles-cdmx",
+      "source:oficinas-page"
+    ]
   },
   {
     "id": "faq:oficina-movil-buy-or-rent",
     "question": "¿Puede comprarse o rentarse?",
-    "answer": "Sí, disponemos de ambas modalidades. La renta es ideal para proyectos temporales, mientras que la compra se recomienda para operaciones de largo plazo.",
+    "answer": "Creativos Espacios atiende solicitudes de venta y renta. La renta puede convenir para necesidades temporales y la compra para uso recurrente. La disponibilidad y el alcance se confirman al cotizar.",
     "category": "oficina-movil",
     "serviceIds": [
       "service:relocatable-offices"
     ],
-    "status": "published"
+    "status": "published",
+    "sourceIds": [
+      "source:oficinas-moviles-cdmx",
+      "source:oficinas-page"
+    ]
   },
   {
     "id": "faq:oficina-movil-acondicionamiento",
@@ -313,7 +333,11 @@
     "serviceIds": [
       "service:relocatable-offices"
     ],
-    "status": "published"
+    "status": "published",
+    "sourceIds": [
+      "source:oficinas-moviles-cdmx",
+      "source:oficinas-page"
+    ]
   },
   {
     "id": "faq:oficina-movil-obra-use",
@@ -323,17 +347,25 @@
     "serviceIds": [
       "service:relocatable-offices"
     ],
-    "status": "published"
+    "status": "published",
+    "sourceIds": [
+      "source:oficinas-moviles-cdmx",
+      "source:oficinas-page"
+    ]
   },
   {
     "id": "faq:oficina-movil-sizes",
     "question": "¿Qué tamaño puede utilizarse?",
-    "answer": "Se pueden utilizar unidades de 20 pies para oficinas compactas o 40 pies (estándar o High Cube) cuando se requiere mayor superficie de trabajo.",
+    "answer": "El catálogo incluye modelos de 20 y 40 pies. Consulta sus fichas para comparar capacidad, superficie y equipamiento.",
     "category": "oficina-movil",
     "serviceIds": [
       "service:relocatable-offices"
     ],
-    "status": "published"
+    "status": "published",
+    "sourceIds": [
+      "source:oficinas-moviles-cdmx",
+      "source:oficinas-page"
+    ]
   },
   {
     "id": "faq:20ft-when-to-choose",
@@ -950,6 +982,312 @@
     "category": "one-trip-corporate",
     "serviceIds": [
       "service:container-sale"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "faq:office-models",
+    "question": "¿Qué modelos de oficina ofrece Creativos Espacios?",
+    "answer": "Consulta los seis modelos de 20 y 40 pies en el catálogo.",
+    "category": "oficinas",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published",
+    "officeFacts": "models"
+  },
+  {
+    "id": "faq:office-sizes",
+    "question": "¿Qué diferencia hay entre una oficina de 20 y 40 pies?",
+    "answer": "Los módulos de 20 FT tienen unos 6 m de largo; los de 40 FT, unos 12 m. Ambos miden 2.44 m de ancho. La superficie útil depende de la distribución de cada modelo.",
+    "category": "oficinas",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "faq:office-capacity",
+    "question": "¿Cuántas personas caben en cada modelo?",
+    "answer": "Consulta la capacidad indicada en cada ficha.",
+    "category": "oficinas",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published",
+    "officeFacts": "capacity"
+  },
+  {
+    "id": "faq:office-sanitary",
+    "question": "¿Qué modelos incluyen sanitario?",
+    "answer": "El equipamiento sanitario varía por modelo.",
+    "category": "oficinas",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published",
+    "officeFacts": "sanitary"
+  },
+  {
+    "id": "faq:office-climate",
+    "question": "¿Incluyen minisplit?",
+    "answer": "Las fichas del catálogo indican minisplit por modelo.",
+    "category": "oficinas",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published",
+    "officeFacts": "climate"
+  },
+  {
+    "id": "faq:office-supervision",
+    "question": "¿Qué modelos están pensados para supervisión de obra?",
+    "answer": "Los modelos compactos sirven para equipos pequeños de supervisión. Los de 40 FT ofrecen más espacio para equipos de coordinación. La elección depende de la capacidad y el equipamiento requeridos.",
+    "category": "oficinas",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "faq:office-furniture",
+    "question": "¿Incluyen mobiliario?",
+    "answer": "El catálogo general indica que el mobiliario se cotiza por separado. Las fichas de 40 FT describen elementos integrados como escritorios flotantes y, según el modelo, barras. Confirma su alcance en la cotización.",
+    "category": "oficinas",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "faq:office-price-logistics",
+    "question": "¿El precio incluye transporte y maniobras?",
+    "answer": "El precio de referencia incluye IVA. Transporte, maniobras, instalación en sitio, personalización y mobiliario se revisan por separado. La vigencia y el alcance final se confirman al cotizar.",
+    "category": "oficinas",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "faq:office-delivery",
+    "question": "¿Cuánto tarda la entrega?",
+    "answer": "El plazo depende de la disponibilidad, la configuración y la logística hacia tu ubicación. Se confirma al cotizar.",
+    "category": "oficinas",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "faq:office-site",
+    "question": "¿Qué preparación requiere el terreno?",
+    "answer": "El terreno debe estar nivelado y compactado. Se revisan el acceso para transporte y maniobras, la acometida eléctrica y, para modelos con sanitario o tarja, el agua y drenaje.",
+    "category": "oficinas",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "faq:office-multi-container",
+    "question": "¿Se pueden unir dos o más contenedores?",
+    "answer": "Sí. Para plantas más amplias o distribuciones especiales se evalúa un proyecto multi-contenedor a medida, fuera de los seis modelos estándar.",
+    "category": "oficinas",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "faq:office-permit",
+    "question": "¿Se necesita permiso de construcción?",
+    "answer": "Los requisitos dependen del uso, el predio y la normativa aplicable. Consúltalos con la autoridad local o el responsable del inmueble.",
+    "category": "oficinas",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "faq:office-quote",
+    "question": "¿Qué información necesitan para cotizar?",
+    "answer": "Indica la ubicación, el uso, el número de personas, la duración prevista, el acceso, las condiciones del terreno y los servicios requeridos.",
+    "category": "oficinas",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "faq:oficina-cdmx-rent",
+    "question": "¿Dónde rentar una oficina móvil en CDMX?",
+    "answer": "Creativos Espacios atiende solicitudes de renta de oficinas en contenedores marítimos en Ciudad de México para obras, patios logísticos y equipos administrativos temporales. Para revisar tu caso, indica la ubicación, el número de personas y la duración prevista. El modelo, la disponibilidad y la maniobra se confirman al cotizar.",
+    "category": "oficina-movil-geo",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-moviles-cdmx",
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "faq:oficina-cdmx-condition",
+    "question": "¿Qué diferencia hay entre una oficina móvil y un contenedor de almacenamiento?",
+    "answer": "Un contenedor de almacenamiento sirve para resguardar materiales, herramientas o inventario. Una oficina móvil parte de una unidad base que se acondiciona para trabajar. La distribución y el alcance pueden incorporar iluminación, contactos, ventanas, puertas, climatización, divisiones y, cuando el modelo lo contempla, servicios hidrosanitarios.",
+    "category": "oficina-movil-geo",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-moviles-cdmx",
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "faq:oficina-cdmx-insulation",
+    "question": "¿Qué aislamiento térmico tienen las oficinas móviles?",
+    "answer": "El catálogo de Creativos Espacios describe aislamiento térmico en el techo. Para elegir una oficina, revisa con el equipo qué partes del módulo llevarán aislamiento y qué climatización corresponde al uso. El material, espesor, desempeño y alcance en muros, techo y piso se especifican para cada cotización.",
+    "category": "oficina-movil-geo",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-moviles-cdmx",
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "faq:oficina-cdmx-delivery",
+    "question": "¿Cuánto tarda la entrega de una oficina móvil en CDMX?",
+    "answer": "El plazo depende de la disponibilidad de la unidad, el nivel de acondicionamiento, la ubicación y la maniobra de descarga. Creativos Espacios revisa esos factores con el cliente para confirmar la fecha de entrega y las condiciones de transporte, posicionamiento y preparación del terreno de cada proyecto.",
+    "category": "oficina-movil-geo",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-moviles-cdmx",
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "faq:oficina-cdmx-site",
+    "question": "¿Qué preparación requiere el terreno?",
+    "answer": "Revisa que la superficie de apoyo esté nivelada y compactada, e identifica el acceso de transporte y el espacio de descarga. Antes de confirmar la maniobra, comparte la ubicación y fotografías de los obstáculos. Según la oficina elegida, se revisan también la acometida eléctrica y las conexiones de agua y drenaje.",
+    "category": "oficina-movil-geo",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-moviles-cdmx",
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "faq:oficina-cdmx-multiple",
+    "question": "¿Se pueden unir dos o más contenedores?",
+    "answer": "Una configuración multi-contenedor puede ampliar la superficie o dar cabida a una distribución corporativa especial. Creativos Espacios evalúa estos proyectos a medida según la planta, las instalaciones y la logística del sitio. Las uniones, las intervenciones en la estructura y la distribución se definen durante la revisión técnica.",
+    "category": "oficina-movil-geo",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-moviles-cdmx",
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "faq:oficina-cdmx-price",
+    "question": "¿Cuánto cuesta rentar o comprar una oficina móvil en CDMX?",
+    "answer": "La inversión depende de la modalidad, el modelo, el tiempo de uso y el alcance de acondicionamiento. También cuentan el transporte, la descarga y las condiciones de instalación. El catálogo detallado muestra precios de referencia con IVA incluido. La cotización confirma el precio y los servicios incluidos para tu proyecto.",
+    "category": "oficina-movil-geo",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-moviles-cdmx",
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
+    ],
+    "status": "published"
+  },
+  {
+    "id": "faq:oficina-cdmx-adaptation",
+    "question": "¿Cuánto cuesta adaptar un contenedor como oficina?",
+    "answer": "Para calcular el costo de adaptación se revisan el tamaño y condición de la unidad base, los acabados, el aislamiento, las instalaciones, la climatización y la distribución. El acondicionamiento y la logística forman parte de la evaluación. Indica el uso, la ubicación y el equipamiento para que CE cotice el alcance completo.",
+    "category": "oficina-movil-geo",
+    "serviceIds": [
+      "service:relocatable-offices"
+    ],
+    "sourceIds": [
+      "source:oficinas-moviles-cdmx",
+      "source:oficinas-page",
+      "source:oficinas-modulares-pdf"
     ],
     "status": "published"
   }
