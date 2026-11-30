@@ -13,4 +13,6 @@ export function resolvePublishedDate(
   contentHtml: string,
 ): { trusted: boolean; date: string | null; conflicts: string[] };
 export function buildReviewPrompt(title: string, canonicalUrl: string): string;
-export const ASSISTANTS: { id: string; name: string; url: string }[];
+export interface Assistant { id: string; name: string; url: string; prefillParam: string | null }
+export const ASSISTANTS: Assistant[];
+export function assistantHref(assistant: Assistant, prompt: string): string;

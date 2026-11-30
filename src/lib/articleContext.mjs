@@ -191,9 +191,24 @@ export function buildReviewPrompt(title, canonicalUrl) {
   ].join('\n');
 }
 
-/** Destinos oficiales (solo el sitio del asistente; sin prompt en la URL). */
+/**
+ * Destinos oficiales. `prefillParam`: parámetro con el que el asistente escribe el prompt en su campo de chat
+ * para que la persona lo revise y lo envíe (excepción a la spec §5.1 autorizada por Raúl el 2026-11-30).
+ * - Claude: prellenado (documentado por Anthropic como «prefill para revisar y enviar»).
+ * - ChatGPT: sin prellenado. Con ?q= ChatGPT envía el mensaje en automático (verificado el 2026-11-30),
+ *   antes de que la persona escriba su necesidad; se abre limpio y el prompt queda en el portapapeles.
+ * - Gemini: sin parámetro documentado; se abre y el prompt queda en el portapapeles.
+ */
 export const ASSISTANTS = [
-  { id: 'chatgpt', name: 'ChatGPT', url: 'https://chatgpt.com/' },
-  { id: 'gemini', name: 'Gemini', url: 'https://gemini.google.com/app' },
-  { id: 'claude', name: 'Claude', url: 'https://claude.ai/new' },
+  { id: 'chatgpt', name: 'ChatGPT', url: 'https://chatgpt.com/', prefillParam: null },
+  { id: 'gemini', name: 'Gemini', url: 'https://gemini.google.com/app', prefillParam: null },
+  { id: 'claude', name: 'Claude', url: 'https://claude.ai/new', prefillParam: 'q' },
 ];
+
+/** URL de apertura del asistente: con el prompt prellenado si el asistente lo admite. */
+export function assistantHref(assistant, prompt) {
+  if (!assistant.prefillParam || !prompt) return assistant.url;
+  const u = new URL(assistant.url);
+  u.searchParams.set(assistant.prefillParam, prompt);
+  return u.toString();
+}

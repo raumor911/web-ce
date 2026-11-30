@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
-import { ASSISTANTS, buildReviewPrompt } from '../../lib/articleContext.mjs';
+import { ASSISTANTS, assistantHref, buildReviewPrompt } from '../../lib/articleContext.mjs';
 import { AssistantLogo } from './AssistantLogo';
 
 interface Props {
@@ -12,14 +12,16 @@ type CopyState = { state: 'idle' } | { state: 'copied' | 'failed'; who: string }
 
 /**
  * Franja «Revisar este post con una IA», bajo el hero del artículo.
- * Cada botón copia (tras el clic del usuario) una pregunta con el título y la URL pública y abre el asistente
- * en otra pestaña. No hay llamadas de red, claves, ni almacenamiento: el texto solo sale si la persona lo pega.
+ * Cada botón copia (tras el clic) una pregunta con el título y la URL pública del post y abre el asistente en otra
+ * pestaña; Claude la recibe ya escrita en su campo de chat (la persona decide si la envía).
+ * El sitio no hace llamadas de red, no usa claves ni guarda nada.
  */
 export const ArticleAiStrip: React.FC<Props> = ({ title, canonicalUrl }) => {
   const headingId = useId();
   const [copy, setCopy] = useState<CopyState>({ state: 'idle' });
 
   useEffect(() => setCopy({ state: 'idle' }), [canonicalUrl]);
+  const prompt = buildReviewPrompt(title, canonicalUrl);
 
   /**
    * Copia dentro del mismo clic, antes de que el navegador abra la pestaña del asistente
@@ -28,7 +30,7 @@ export const ArticleAiStrip: React.FC<Props> = ({ title, canonicalUrl }) => {
    * (puede estar bloqueada por política del navegador) y execCommand (síncrono).
    */
   const copyPrompt = (who: string) => {
-    const text = buildReviewPrompt(title, canonicalUrl);
+    const text = prompt;
     let asyncOk: Promise<boolean> = Promise.resolve(false);
     if (navigator.clipboard?.writeText && window.isSecureContext) {
       try {
@@ -70,7 +72,7 @@ export const ArticleAiStrip: React.FC<Props> = ({ title, canonicalUrl }) => {
         {ASSISTANTS.map((a) => (
           <li key={a.id}>
             <a
-              href={a.url}
+              href={assistantHref(a, prompt)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => copyPrompt(a.name)}

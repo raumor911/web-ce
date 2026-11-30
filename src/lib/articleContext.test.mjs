@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  buildArticleOutline, resolvePublishedDate, buildReviewPrompt, readingMinutes, slugify, decodeEntities, ASSISTANTS,
+  buildArticleOutline, resolvePublishedDate, buildReviewPrompt, readingMinutes, slugify, decodeEntities, ASSISTANTS, assistantHref,
 } from './articleContext.mjs';
 
 const wpPost = `<article class="blog-article"><header><h2>Título del post</h2><p>Intro</p></header>
@@ -82,14 +82,16 @@ test('prompt: título limpio y URL canónica del post, espacio para la necesidad
   assert.equal((p.match(/https?:\/\//g) || []).length, 1); // solo la URL del post
 });
 
-test('asistentes: solo HTTPS oficiales, sin parámetros ni prompt en la URL', () => {
+test('asistentes: destinos oficiales HTTPS; solo Claude con prompt prellenado (ChatGPT lo enviaría solo)', () => {
   assert.deepEqual(ASSISTANTS.map((a) => a.id), ['chatgpt', 'gemini', 'claude']);
-  for (const a of ASSISTANTS) {
-    const u = new URL(a.url);
-    assert.equal(u.protocol, 'https:');
-    assert.equal(u.search, '');
-    assert.equal(u.hash, '');
-  }
+  const prompt = buildReviewPrompt('Título', 'https://creativosespacios.mx/blog/x/');
+  for (const a of ASSISTANTS) assert.equal(new URL(a.url).protocol, 'https:');
+  const byId = Object.fromEntries(ASSISTANTS.map((a) => [a.id, new URL(assistantHref(a, prompt))]));
+  assert.equal(byId.chatgpt.toString(), 'https://chatgpt.com/'); // sin ?q=: ChatGPT lo envía en automático
+  assert.equal(byId.claude.origin + byId.claude.pathname, 'https://claude.ai/new');
+  assert.equal(byId.claude.searchParams.get('q'), prompt);
+  assert.equal(byId.gemini.toString(), 'https://gemini.google.com/app');
+  assert.equal([...byId.claude.searchParams.keys()].join(), 'q'); // solo el prompt; nada de datos del visitante
 });
 
 test('lectura aproximada y utilidades', () => {
