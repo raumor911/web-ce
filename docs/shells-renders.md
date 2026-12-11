@@ -19,7 +19,7 @@ Patrón `shell-data-center-<formato>-pies-<vista>.webp`, en minúsculas, sin ace
 El archivo `contenedor-20-pies-corte-isometrico.jpg` es la misma imagen que `03_47_34` y se omitió. Falta un render exterior del shell de 20 ft: se conserva el de la primera entrega (`20ft-exterior-*.webp`).
 
 ## Metadatos incrustados en cada WebP
-- **XMP**: título, descripción, autoría (Creativos Espacios), derechos, palabras clave, idioma `es-MX`, condiciones de uso («Render conceptual. Equipos ilustrativos a cargo del cliente.») y fecha de creación.
+- **XMP**: título, descripción, autoría (Creativos Espacios), derechos, palabras clave, idioma `es-MX`, condiciones de uso («Render conceptual. Equipos ilustrativos.») y fecha de creación.
 - **EXIF**: descripción, autor y derechos, en ASCII por compatibilidad.
 - **Origen del contenido (IPTC `DigitalSourceType`)**: `trainedAlgorithmicMedia`, porque los archivos de origen son imágenes generadas con IA. Si prefieres no declararlo, se retira del paso de metadatos y se regeneran los archivos.
 

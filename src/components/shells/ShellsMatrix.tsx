@@ -68,9 +68,6 @@ export const ShellsMatrix: React.FC<{ onConsult: (format: FormatId, location: st
         </tbody>
       </table>
     </div>
-    <p className="mt-3 text-sm text-slate-700">
-      Fuente de ingeniería, revisión, fecha y responsable de aprobación: pendientes. Los valores se publican desde la ficha aprobada de cada formato; mientras tanto, solicita la ficha técnica.
-    </p>
     <div className="mt-5"><ScopeNotice variant="matrix" /></div>
   </div>
 );

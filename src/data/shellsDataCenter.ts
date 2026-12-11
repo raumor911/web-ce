@@ -7,39 +7,77 @@ import type { ShellsFormState } from '../lib/shellsForm.mjs';
  */
 
 export const SHELLS_PATH = '/soluciones/data-center-shells';
-export const RENDER_CAPTION = 'Render conceptual. Equipos ilustrativos a cargo del cliente';
+export const RENDER_CAPTION = 'Render conceptual. Equipos ilustrativos';
 export const PENDING_LABEL = 'Pendiente de validación de Arquitectura e Ingeniería';
 
 export type FormatId = '10ft' | '20ft';
 
 export interface ShellImage {
-  key: string;
-  label: string;
+  id: string;
   alt: string;
   /** Los renders con equipos llevan el pie obligatorio; el exterior no muestra equipos. */
   showsEquipment: boolean;
+  kind: 'render' | 'esquema';
+  src: string;
+  srcSmall: string;
+  width: number;
+  height: number;
+  smallWidth: number;
 }
 
-export const IMAGE_W = 1467;
-export const IMAGE_H = 667;
-export const shellImageSrc = (format: FormatId, key: string, width: 800 | 1467) => `/images/shells/${format}-${key}-${width}.webp`;
+export const imageCaption = (image: ShellImage) => (image.showsEquipment ? RENDER_CAPTION : 'Render conceptual');
 
-export const formatImages: Record<FormatId, ShellImage[]> = {
-  '10ft': [
-    { key: 'isometrico', label: 'Isométrico', showsEquipment: true, alt: 'Render isométrico del shell de 10 ft con el espacio interior visible: gabinetes, una unidad de climatización y un extintor, ilustrativos.' },
-    { key: 'planta', label: 'Planta', showsEquipment: true, alt: 'Vista en planta del shell de 10 ft sin cotas, con la distribución ilustrativa de equipos.' },
-    { key: 'exterior', label: 'Exterior', showsEquipment: false, alt: 'Render exterior del shell de 10 ft sobre base contenedor.' },
-    { key: 'interior', label: 'Interior', showsEquipment: true, alt: 'Render interior del shell de 10 ft con equipos ilustrativos.' },
-  ],
-  '20ft': [
-    { key: 'isometrico', label: 'Isométrico', showsEquipment: true, alt: 'Render isométrico del shell de 20 ft con el espacio interior visible: dos filas de gabinetes, unidades de climatización y un extintor, ilustrativos.' },
-    { key: 'planta', label: 'Planta', showsEquipment: true, alt: 'Vista en planta del shell de 20 ft sin cotas, con dos filas ilustrativas de gabinetes y un pasillo central.' },
-    { key: 'exterior', label: 'Exterior', showsEquipment: false, alt: 'Render exterior del shell de 20 ft sobre base contenedor, con puerta de acceso lateral.' },
-    { key: 'interior', label: 'Interior', showsEquipment: true, alt: 'Render interior del shell de 20 ft con gabinetes y una unidad de climatización ilustrativos.' },
-  ],
+/** Renders generados (WebP optimizados, nombres y metadatos para SEO). Detalle en docs/shells-renders.md. */
+const render = (slug: string, alt: string, showsEquipment: boolean, width = 1600, height = 728): ShellImage => ({
+  id: slug, alt, showsEquipment, kind: 'render',
+  src: `/images/shells/${slug}.webp`, srcSmall: `/images/shells/${slug}-800.webp`, width, height, smallWidth: 800,
+});
+
+/** Esquemas de línea (isométrico y planta) de la primera entrega. */
+const sketch = (format: FormatId, key: string, alt: string): ShellImage => ({
+  id: `${format}-${key}`, alt, showsEquipment: true, kind: 'esquema',
+  src: `/images/shells/${format}-${key}-1467.webp`, srcSmall: `/images/shells/${format}-${key}-800.webp`, width: 1467, height: 667, smallWidth: 800,
+});
+
+export interface FormatGallery {
+  featured: ShellImage;
+  renders: ShellImage[];
+  sketches: ShellImage[];
+}
+
+export const formatGallery: Record<FormatId, FormatGallery> = {
+  '10ft': {
+    featured: render('shell-data-center-10-pies-perspectiva-corte', 'Render conceptual en perspectiva aérea, con la cubierta retirada, de un shell de 10 pies: climatización en muros, gabinetes ilustrativos, extintor y puerta con barra antipánico.', true, 1536, 1024),
+    renders: [
+      render('shell-data-center-10-pies-exterior', 'Render conceptual del exterior de un shell metálico de 10 pies sobre base contenedor, con puertas de doble hoja y puerta de acceso lateral.', false),
+      render('shell-data-center-10-pies-interior-climatizacion', 'Render conceptual del interior de un shell de 10 pies: unidad de climatización de pared, gabinetes ilustrativos, luminaria y puerta con barra antipánico.', true),
+      render('shell-data-center-10-pies-vista-aerea-interior', 'Render conceptual en vista cenital, con la cubierta retirada, de un shell de 10 pies: gabinetes ilustrativos, luminarias, extintor y puerta de salida.', true),
+    ],
+    sketches: [
+      sketch('10ft', 'isometrico', 'Esquema isométrico del shell de 10 ft con el espacio interior visible: gabinetes, una unidad de climatización y un extintor, ilustrativos.'),
+      sketch('10ft', 'planta', 'Planta del shell de 10 ft sin cotas, con la distribución ilustrativa de equipos.'),
+    ],
+  },
+  '20ft': {
+    featured: render('shell-data-center-20-pies-vista-aerea-interior', 'Render conceptual en vista aérea de un shell de 20 pies con la cubierta retirada: dos filas de gabinetes ilustrativos, pasillo central y luminarias.', true),
+    renders: [
+      render('shell-data-center-20-pies-isometrico-corte', 'Render conceptual isométrico con corte de un shell de 20 pies: dos filas de gabinetes ilustrativos, unidades de climatización, luminarias y extintor.', true),
+      render('shell-data-center-20-pies-interior-gabinetes', 'Render conceptual del interior de un shell de 20 pies: unidad de climatización de pared, hilera de gabinetes ilustrativos y luminaria lineal.', true),
+      render('shell-data-center-20-pies-pasillo-gabinetes', 'Render conceptual del pasillo central de un shell de 20 pies, con gabinetes ilustrativos a ambos lados, luminaria y unidades de climatización.', true),
+    ],
+    sketches: [
+      sketch('20ft', 'isometrico', 'Esquema isométrico del shell de 20 ft con el espacio interior visible: dos filas de gabinetes, unidades de climatización y un extintor, ilustrativos.'),
+      sketch('20ft', 'planta', 'Planta del shell de 20 ft sin cotas, con dos filas ilustrativas de gabinetes y un pasillo central.'),
+    ],
+  },
 };
 
-export const heroImage = { format: '20ft' as FormatId, key: 'isometrico' };
+export const galleryImages = (format: FormatId): ShellImage[] => {
+  const g = formatGallery[format];
+  return [g.featured, ...g.renders, ...g.sketches];
+};
+
+export const heroImage: ShellImage = formatGallery['20ft'].renders[0];
 
 export interface MatrixRow {
   id: string;
@@ -62,8 +100,8 @@ export const matrixRows: MatrixRow[] = [
 ];
 
 export const formatConfig: Record<FormatId, { title: string; configuration: string }> = {
-  '10ft': { title: 'Shell de 10 ft', configuration: 'Módulo compacto. Render disponible.' },
-  '20ft': { title: 'Shell de 20 ft', configuration: 'Módulo longitudinal. Render disponible.' },
+  '10ft': { title: 'Shell de 10 ft', configuration: 'Módulo compacto.' },
+  '20ft': { title: 'Shell de 20 ft', configuration: 'Módulo longitudinal.' },
 };
 
 /** Fichas PDF aprobadas por formato. `null` = en revisión: se ofrece «Solicitar ficha técnica». */
@@ -176,17 +214,18 @@ export const stages: Stage[] = [
 ];
 
 export const references = [
-  { name: 'ANSI/TIA-942', href: 'https://tiaonline.org/our-work/certifications/tia-942-certification/' },
-  { name: 'ICREA-Std-131', href: 'https://icrea-international.org/somos/' },
-  { name: 'Uptime Institute', href: 'https://uptimeinstitute.com/tier-certification/' },
+  { name: 'ANSI/TIA-942', href: 'https://tiaonline.org/our-work/certifications/tia-942-certification/', note: 'Describe esquemas específicos de certificación, incluido Ready para centros de datos modulares prefabricados.' },
+  { name: 'ICREA-Std-131', href: 'https://icrea-international.org/somos/', note: 'Distingue alcances para ambientes y para productos.' },
+  { name: 'Uptime Institute', href: 'https://uptimeinstitute.com/tier-certification/', note: 'Distingue evaluaciones de diseño, de instalación y de operación.' },
 ];
-
-export const corridors = ['Querétaro', 'CDMX / Estado de México', 'Monterrey', 'Guadalajara', 'Bajío'];
 
 export const faqs = [
   {
-    q: '¿Qué es un shell para data center en contenedor y qué incluye?',
-    a: 'Es una envolvente metálica prefabricada para alojar equipo técnico. La ficha y la cotización definen la estructura, los acabados y las preparaciones contratadas. El cliente suministra los racks, equipos TI, climatización, UPS y demás sistemas, incluidos detección y supresión si aplican. El cliente o su EPC se encarga de instalarlos, integrarlos y ponerlos en marcha.',
+    q: '¿En qué casos me conviene un shell de 10 o 20 pies y qué incluye?',
+    a: [
+      'Si vas a abrir una sede, ampliar una planta o equipar un patio logístico y necesitas un cuarto para tus equipos de red, videovigilancia o cómputo local, un shell puede servirte. Por ejemplo, puedes alojar los switches y grabadores que dan servicio a las cámaras de un patio, o los equipos que conectan y monitorean una línea de producción.',
+      'Creativos Espacios fabrica el módulo con la estructura, los acabados y las preparaciones que se acuerden en la ficha y la cotización. Tú aportas los racks, los equipos de TI, la climatización, el respaldo eléctrico y los sistemas de detección o supresión que requiera tu proyecto. Tú o tu integrador se encargan de instalarlos y ponerlos en marcha.',
+    ].join('\n\n'),
   },
   {
     q: '¿Cómo elijo entre un shell de 10 ft y uno de 20 ft?',
@@ -219,7 +258,7 @@ export const seo = {
 export const sectionIntro = {
   formatos: 'Creativos Espacios fabrica en México shells sobre base contenedor de 10 y 20 pies para alojar equipos técnicos. El cliente aporta e integra los equipos, directamente o mediante su EPC. Las cargas de piso, el aislamiento y las preparaciones se definen con los requisitos del proyecto.',
   aplicaciones: 'Los shells en contenedor de 10 y 20 pies pueden formar parte de proyectos de integración EPC, relocalización corporativa o ampliación en una planta activa. Cada aplicación parte del equipo que alojará, los accesos disponibles y las conexiones que debe coordinar el responsable de la instalación.',
-  homologacion: 'La revisión de un shell comienza con el Documento de Bases de Diseño. Allí se acuerdan interfaces, trazabilidad de materiales y pruebas de aceptación en fábrica. Creativos Espacios evalúa la logística para Querétaro, CDMX y Estado de México, Monterrey, Guadalajara y el Bajío según destino y maniobra.',
+  homologacion: 'La revisión de un shell comienza con el Documento de Bases de Diseño. Allí se acuerdan interfaces, trazabilidad de materiales y pruebas de aceptación en fábrica.',
   faq: 'La selección de un shell para data center depende de las dimensiones y cargas de los equipos, de sus necesidades de enfriamiento y de las condiciones de acceso al sitio. La ficha y la cotización documentan la envolvente y las preparaciones. Los equipos y su integración corresponden al cliente.',
   solicitud: 'Creativos Espacios recibe solicitudes de ficha técnica, cotización y colaboración para shells en contenedor de 10 y 20 pies. Para revisar el proyecto, indica el uso, la ubicación, la etapa y los datos de contacto. El formato puede definirse durante la revisión con el equipo responsable.',
 };

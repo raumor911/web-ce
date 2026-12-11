@@ -5,10 +5,10 @@ import { Lightbox, type LightboxState } from '../components/Lightbox';
 import { ShellsForm, type PresetEvent } from '../components/shells/ShellsForm';
 import { ShellsMatrix } from '../components/shells/ShellsMatrix';
 import { ScopeNotice } from '../components/shells/ScopeNotice';
-import { CorridorsDiagram, EpcDiagram, PlantDiagram, RelocationDiagram } from '../components/shells/ShellsDiagrams';
+import { EpcDiagram, PlantDiagram, RelocationDiagram } from '../components/shells/ShellsDiagrams';
 import {
-  IMAGE_H, IMAGE_W, RENDER_CAPTION, SHELLS_PATH, corridors, faqs, formatConfig, formatImages, heroImage,
-  references, sectionIntro, seo, shellImageSrc, stages, useCases, type FormatId, type UseCase,
+  RENDER_CAPTION, SHELLS_PATH, faqs, formatConfig, formatGallery, galleryImages, heroImage, imageCaption,
+  references, sectionIntro, seo, stages, useCases, type FormatId, type ShellImage, type UseCase,
 } from '../data/shellsDataCenter';
 import { getCanonicalUrl, getEntityId, getWebPageId, ORG_ID, WEBSITE_ID } from '../lib/canonical';
 import { trackShellsEvent } from '../lib/shellsAnalytics';
@@ -32,31 +32,30 @@ const btnSecondaryLight =
   'inline-flex min-h-[44px] items-center justify-center rounded-sm border-2 border-[#111827] px-5 text-base font-bold text-[#111827] hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]';
 const link = 'font-semibold text-[#1D4ED8] underline underline-offset-2 hover:text-[#1e40af]';
 const h2 = 'text-[26px] font-bold leading-tight text-[#111827] sm:text-[30px] md:text-[36px]';
-const lead = 'mt-4 max-w-3xl text-base leading-relaxed text-[#334155] md:text-lg';
+const lead = 'mt-4 text-base leading-relaxed text-[#334155] md:text-lg';
 
-const Render: React.FC<{ format: FormatId; k: string; alt: string; caption: string; eager?: boolean; onOpen?: () => void; sizes: string; dark?: boolean }> = ({ format, k, alt, caption, eager, onOpen, sizes, dark }) => {
+const Render: React.FC<{ image: ShellImage; onOpen?: () => void; sizes: string; fit?: string; caption?: boolean }> = ({ image, onOpen, sizes, fit = '', caption = true }) => {
   const img = (
     <img
-      src={shellImageSrc(format, k, 1467)}
-      srcSet={`${shellImageSrc(format, k, 800)} 800w, ${shellImageSrc(format, k, 1467)} 1467w`}
+      src={image.src}
+      srcSet={`${image.srcSmall} ${image.smallWidth}w, ${image.src} ${image.width}w`}
       sizes={sizes}
-      width={IMAGE_W}
-      height={IMAGE_H}
-      alt={alt}
-      loading={eager ? 'eager' : 'lazy'}
-      decoding={eager ? 'sync' : 'async'}
-      {...(eager ? ({ fetchpriority: 'high' } as Record<string, string>) : {})}
-      className="h-auto w-full bg-slate-200"
+      width={image.width}
+      height={image.height}
+      alt={image.alt}
+      loading="lazy"
+      decoding="async"
+      className={`h-auto w-full bg-slate-200 ${fit}`}
     />
   );
   return (
     <figure>
       {onOpen ? (
-        <button type="button" onClick={onOpen} aria-label={`Ampliar: ${alt}`} className="block w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]">
+        <button type="button" onClick={onOpen} aria-label={`Ampliar: ${image.alt}`} className="block w-full cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D4ED8]">
           {img}
         </button>
       ) : img}
-      <figcaption className={`mt-1.5 text-sm ${dark ? 'text-slate-300' : 'text-slate-700'}`}>{caption}</figcaption>
+      {caption && <figcaption className="mt-1.5 text-left text-sm text-slate-700 [hyphens:manual]">{imageCaption(image)}</figcaption>}
     </figure>
   );
 };
@@ -93,9 +92,8 @@ const DataCenterShells: React.FC = () => {
 
   const openGallery = (format: FormatId, index: number, trigger: HTMLElement) => {
     opener.current = trigger;
-    const images = formatImages[format].map((im) => ({
-      src: shellImageSrc(format, im.key, 1467), alt: im.alt, width: IMAGE_W, height: IMAGE_H,
-      caption: im.showsEquipment ? RENDER_CAPTION : 'Render conceptual',
+    const images = galleryImages(format).map((im) => ({
+      src: im.src, alt: im.alt, width: im.width, height: im.height, caption: imageCaption(im),
     }));
     setLightbox({ title: formatConfig[format].title, images, index });
   };
@@ -120,7 +118,6 @@ const DataCenterShells: React.FC = () => {
         serviceType: 'Manufactura de envolventes metálicas sobre base contenedor de 10 y 20 pies',
         description: sectionIntro.formatos, url: pageUrl, provider: { '@id': ORG_ID },
         audience: { '@type': 'BusinessAudience', audienceType: 'Integradores EPC, infraestructura TI, operaciones y plantas industriales' },
-        areaServed: corridors.map((name) => ({ '@type': 'Place', name })),
       },
       {
         '@type': 'FAQPage', '@id': faqId, url: pageUrl, inLanguage: 'es-MX',
@@ -142,19 +139,36 @@ const DataCenterShells: React.FC = () => {
     <div className="bg-white text-[#334155]">
       <SEO title="Shells para data center en contenedor" fullTitle={seo.title} description={seo.description} jsonLd={jsonLd} />
 
-      {/* 1. Hero */}
-      <header className="bg-[#111827] pb-12 pt-28 text-white md:pb-16 md:pt-36">
-        <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-2 lg:items-center lg:gap-14 lg:px-12">
-          <div>
-            <p className="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-[#fdba74]">Línea 2027 · Manufactura en México</p>
-            <h1 className="font-serif text-[30px] leading-[1.12] text-white sm:text-[36px] lg:text-[48px] xl:text-[52px]">{seo.h1}</h1>
-            <p className="mt-5 text-base leading-relaxed text-slate-100 md:text-lg">
+      {/* 1. Hero: el render de fondo ocupa todo el ancho; el degradado protege la lectura del texto */}
+      <header className="relative isolate overflow-hidden bg-[#111827] text-white">
+        <img
+          src={heroImage.src}
+          srcSet={`${heroImage.srcSmall} ${heroImage.smallWidth}w, ${heroImage.src} ${heroImage.width}w`}
+          sizes="100vw"
+          width={heroImage.width}
+          height={heroImage.height}
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          decoding="sync"
+          {...({ fetchpriority: 'high' } as Record<string, string>)}
+          className="absolute inset-0 -z-20 h-full w-full object-cover object-[72%_center] brightness-[.85] contrast-110"
+        />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[#111827]/80 lg:hidden" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-[#111827] from-35% via-[#111827]/70 to-[#111827]/5 lg:block" />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-[#111827]/80 to-transparent" />
+
+        <div className="mx-auto max-w-7xl px-6 pb-14 pt-32 md:pb-20 md:pt-44 lg:px-12">
+          <div className="max-w-3xl">
+            <p className="section-subtitle">Línea 2027 · Manufactura en México</p>
+            <h1 className="font-serif text-[32px] leading-[1.1] text-white sm:text-[38px] lg:text-[50px] xl:text-[56px]">{seo.h1}</h1>
+            <p className="mt-6 text-base leading-relaxed text-slate-100 md:text-lg">
               Fabricamos el cascarón metálico de 10 o 20 ft y lo preparamos según los requerimientos del proyecto. Tu equipo aporta e integra los equipos de TI, monitoreo o producción.
             </p>
             <p className="mt-3 text-base leading-relaxed text-slate-200 md:text-lg">
-              Coordina la fabricación del shell en paralelo con la preparación del sitio. Revisa los puntos de conexión en fábrica y acuerda el calendario de entrega con base en tu proyecto.
+              Coordina la fabricación del shell en paralelo con la preparación del sitio.
             </p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a href="#solicitud" onClick={(e) => { e.preventDefault(); goToForm({ caso: 'hero' }, 'hero-principal', '#shells-motivo input'); }} className={btnPrimary}>
                 Solicitar Ficha Técnica / Cotizar
               </a>
@@ -162,11 +176,7 @@ const DataCenterShells: React.FC = () => {
                 Alianzas Integradores EPC
               </a>
             </div>
-            <div className="mt-6"><ScopeNotice variant="hero" /></div>
-          </div>
-          <div>
-            <Render format={heroImage.format} k={heroImage.key} eager dark sizes="(min-width: 1024px) 560px, 100vw"
-              alt={formatImages[heroImage.format][0].alt} caption={RENDER_CAPTION} />
+            <div className="mt-8"><ScopeNotice variant="hero" /></div>
           </div>
         </div>
       </header>
@@ -184,23 +194,32 @@ const DataCenterShells: React.FC = () => {
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <h2 id="h-formatos" className={h2}>Formatos de shell de 10 y 20 ft</h2>
           <p className={lead}>{sectionIntro.formatos}</p>
-          <p className="mt-3 max-w-3xl text-base leading-relaxed text-[#334155]">
+          <p className="mt-3 text-base leading-relaxed text-[#334155]">
             El shell es la envolvente prefabricada. Las preparaciones de HVAC, eléctrica y tierras se definen en la ficha y en el alcance de cada proyecto. Los equipos mostrados son ilustrativos y corresponden al alcance del cliente o de su integrador.
           </p>
 
           <div className="mt-10 grid gap-10 lg:grid-cols-2">
             {(['10ft', '20ft'] as FormatId[]).map((format) => (
-              <article key={format} aria-labelledby={`h-${format}`} className="rounded-sm border border-slate-300 bg-[#F6F8FA] p-4 md:p-5">
+              <article key={format} aria-labelledby={`h-${format}`} className="flex h-full flex-col rounded-sm border border-slate-300 bg-[#F6F8FA] p-4 md:p-5 text-justify [hyphens:auto]">
                 <h3 id={`h-${format}`} className="text-xl font-bold text-[#111827] md:text-2xl">{formatConfig[format].title}</h3>
                 <p className="mt-1 text-base text-slate-800">{formatConfig[format].configuration}</p>
-                <div className="mt-4 grid grid-cols-2 gap-3">
-                  {formatImages[format].map((im, i) => (
-                    <Render key={im.key} format={format} k={im.key} alt={im.alt} sizes="(min-width: 1024px) 280px, 45vw"
-                      caption={im.showsEquipment ? RENDER_CAPTION : 'Render conceptual'}
-                      onOpen={() => openGallery(format, i, document.activeElement as HTMLElement)} />
-                  ))}
+                <div className="mt-4 flex-1 space-y-3">
+                  <Render image={formatGallery[format].featured} caption={false} fit="aspect-[3/2] object-cover" sizes="(min-width: 1024px) 560px, 100vw" onOpen={() => openGallery(format, 0, document.activeElement as HTMLElement)} />
+                  <div className="grid grid-cols-3 gap-3">
+                    {formatGallery[format].renders.map((im, i) => (
+                      <Render key={im.id} image={im} caption={false} fit="aspect-[16/10] object-cover" sizes="(min-width: 1024px) 180px, 30vw" onOpen={() => openGallery(format, 1 + i, document.activeElement as HTMLElement)} />
+                    ))}
+                  </div>
+                  <p className="text-left text-sm text-slate-700 [hyphens:manual]">{RENDER_CAPTION}</p>
+                  <p className="pt-3 text-sm font-bold uppercase tracking-[0.1em] text-slate-700">Esquemas de referencia</p>
+                  <div className="grid grid-cols-2 gap-3">
+                    {formatGallery[format].sketches.map((im, i) => (
+                      <Render key={im.id} image={im} caption={false} sizes="(min-width: 1024px) 270px, 45vw" onOpen={() => openGallery(format, 1 + formatGallery[format].renders.length + i, document.activeElement as HTMLElement)} />
+                    ))}
+                  </div>
+                  <p className="text-left text-sm text-slate-700 [hyphens:manual]">{RENDER_CAPTION}</p>
                 </div>
-                <button type="button" onClick={() => goToForm({ formato: format, caso: 'formato' }, `formato-${format}`)} className={`${btnSecondaryLight} mt-5`}>
+                <button type="button" onClick={() => goToForm({ formato: format, caso: 'formato' }, `formato-${format}`)} className={`${btnSecondaryLight} mt-5 self-start`}>
                   Consultar este formato
                 </button>
               </article>
@@ -212,8 +231,8 @@ const DataCenterShells: React.FC = () => {
           </div>
 
           <aside className="mt-10 rounded-sm border-l-4 border-[#F97316] bg-[#F6F8FA] p-5">
-            <p className="text-sm font-bold uppercase tracking-[0.12em] text-slate-700">Gerencia o Dirección de Infraestructura TI</p>
-            <p className="mt-2 max-w-3xl text-base leading-relaxed text-[#111827]">
+            <p className="text-lg font-bold text-[#111827]">¿Te interesa un espacio de este tipo?</p>
+            <p className="mt-2 text-base leading-relaxed text-[#111827]">
               Revisa espacio útil, cargas, accesos y preparaciones para energía y enfriamiento antes de comprometer el layout del equipo.
             </p>
             <button type="button" onClick={() => goToForm({ motivo: 'ficha', caso: 'ti' }, 'formatos-ti')} className={`${btnSecondaryLight} mt-4`}>Solicitar ficha técnica</button>
@@ -228,7 +247,7 @@ const DataCenterShells: React.FC = () => {
           <p className={lead}>{sectionIntro.aplicaciones}</p>
           <div className="mt-10 grid gap-8 lg:grid-cols-3">
             {useCases.map((c) => (
-              <article key={c.id} aria-labelledby={`h-${c.id}`} className="flex flex-col rounded-sm border border-slate-300 bg-white p-5">
+              <article key={c.id} aria-labelledby={`h-${c.id}`} className="flex flex-col rounded-sm border border-slate-300 bg-white p-5 text-justify [hyphens:auto]">
                 <h3 id={`h-${c.id}`} className="text-xl font-bold leading-snug text-[#111827]">{c.title}</h3>
                 <p className="mt-1 text-sm font-semibold text-slate-700">{c.audience}</p>
                 <div className="mt-4">{caseDiagram(c)}</div>
@@ -260,34 +279,25 @@ const DataCenterShells: React.FC = () => {
           <ol start={4} className="mt-4 grid gap-4 md:grid-cols-2">
             {stages.slice(3).map((s) => <StageCard key={s.n} stage={s} />)}
           </ol>
-          <p className="mt-6 max-w-4xl text-base leading-relaxed">
+          <p className="mt-6 text-base leading-relaxed">
             En la matriz de responsabilidad, Creativos Espacios responde por la envolvente y las preparaciones contratadas. El cliente aporta el equipo y se encarga de su instalación, integración y puesta en marcha, directamente o mediante su EPC. También aporta criterios operativos, condiciones de sitio y responsables de aceptación. Para alta de proveedor o revisión de DBD, se activa el flujo EPC y se acuerda un canal privado y un NDA cuando corresponda.
           </p>
 
-          <h3 className="mt-12 text-xl font-bold text-[#111827] md:text-2xl">Referencias normativas y corredores</h3>
-          <div className="mt-4 grid gap-10 lg:grid-cols-2">
-            <div>
-              <p className="text-base leading-relaxed">
-                {references.map((r, i) => (
-                  <React.Fragment key={r.name}>
-                    <a href={r.href} target="_blank" rel="noopener noreferrer" className={link}>{r.name}</a>
-                    {i < references.length - 2 ? ', ' : i === references.length - 2 ? ' y ' : ''}
-                  </React.Fragment>
-                ))}{' '}
-                son referencias de proyecto. Se mapean en el DBD con su edición, cláusula aplicable, responsable, evidencia y exclusiones.
-              </p>
-              <p className="mt-3 text-base leading-relaxed">
-                TIA describe esquemas específicos de certificación, incluido Ready para centros de datos modulares prefabricados. ICREA distingue alcances para ambientes y productos. Uptime distingue evaluaciones de diseño, instalación y operación.
-              </p>
-              <p className="mt-3 text-base leading-relaxed">
-                Cualquier reclamo de certificación exige documento vigente, emisor, alcance y configuración acreditada. Un acta FAT registra las pruebas contratadas del módulo.
-              </p>
-              <p className="mt-3 text-base leading-relaxed">
-                Los corredores {corridors.slice(0, -1).join(', ')} y {corridors[corridors.length - 1]} son zonas de evaluación logística. La cobertura efectiva, los tiempos, el flete, el acceso, la descarga y el izaje se validan por municipio, ruta y sitio.
-              </p>
-            </div>
-            <CorridorsDiagram />
-          </div>
+          <h3 className="mt-12 text-xl font-bold text-[#111827] md:text-2xl">Referencias normativas</h3>
+          <p className="mt-4 text-base leading-relaxed">
+            El cliente o su integrador puede incorporar al Documento de Bases de Diseño (DBD) los marcos de referencia que su proyecto requiera. Para cada uno se acuerdan la edición aplicable, la cláusula, el responsable, la evidencia y las exclusiones.
+          </p>
+          <ul className="mt-5 grid gap-4 md:grid-cols-3">
+            {references.map((r) => (
+              <li key={r.name} className="rounded-sm border border-slate-300 bg-[#F6F8FA] p-4 text-justify [hyphens:auto]">
+                <a href={r.href} target="_blank" rel="noopener noreferrer" className={`${link} text-lg`}>{r.name}</a>
+                <p className="mt-2 text-base leading-relaxed">{r.note}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-base leading-relaxed">
+            Una referencia normativa no equivale a una certificación del shell. Cualquier certificación se confirma con el documento vigente, su emisor, su alcance y la configuración acreditada. El acta FAT registra únicamente las pruebas contratadas del módulo.
+          </p>
         </div>
       </section>
 
@@ -304,7 +314,9 @@ const DataCenterShells: React.FC = () => {
                   <span aria-hidden="true" className="flex h-8 w-8 flex-none items-center justify-center rounded-full border-2 border-[#111827] text-xl font-bold text-[#111827] group-open:hidden">+</span>
                   <span aria-hidden="true" className="hidden h-8 w-8 flex-none items-center justify-center rounded-full border-2 border-[#111827] text-xl font-bold text-[#111827] group-open:flex">−</span>
                 </summary>
-                <p className="pb-5 text-base leading-relaxed text-[#334155]">{f.a}</p>
+                <div className="space-y-3 pb-5 text-base leading-relaxed text-[#334155]">
+                  {f.a.split('\n\n').map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
               </details>
             ))}
           </div>
@@ -343,7 +355,7 @@ const DataCenterShells: React.FC = () => {
 };
 
 const StageCard: React.FC<{ stage: (typeof stages)[number] }> = ({ stage }) => (
-  <li className="rounded-sm border border-slate-300 bg-[#F6F8FA] p-4">
+  <li className="rounded-sm border border-slate-300 bg-[#F6F8FA] p-4 text-justify [hyphens:auto]">
     <p className="text-sm font-bold uppercase tracking-[0.1em] text-slate-700">Etapa {stage.n}</p>
     <p className="mt-1 text-lg font-bold text-[#111827]">{stage.title}</p>
     <dl className="mt-3 space-y-2 text-base leading-relaxed">

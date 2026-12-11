@@ -6,7 +6,7 @@ Rama `feat/ce-shells-data-center`, sobre `a2b5b77`. Especificación v0.2 (11 de 
 - Ruta nueva `/soluciones/data-center-shells/` en el manifiesto (prerender y sitemap), registro de componentes y entrada «Shells para data center en contenedor» en el menú Soluciones.
 - Secciones en el orden de la especificación: hero con dos CTA, formatos con matriz 10/20 ft, tres casos de uso con esquema, homologación y FAT, seis preguntas frecuentes (H3, respuesta siempre en el documento) y formulario de dos pasos.
 - SEO: título, descripción, H1, cinco H2 y canonical exactos de la especificación; JSON-LD `WebPage`, `Service`, `FAQPage` y `BreadcrumbList`. Sin `Product`, `Offer`, precios ni reseñas.
-- Frontera comercial visible en hero, matriz, preguntas frecuentes y formulario. Los renders con equipos llevan «Render conceptual. Equipos ilustrativos a cargo del cliente».
+- Frontera comercial visible en hero, matriz, preguntas frecuentes y formulario. Los renders con equipos llevan «Render conceptual. Equipos ilustrativos».
 - Los datos técnicos viven en `src/data/shellsDataCenter.ts`. Cada celda de la matriz muestra «Pendiente de validación de Arquitectura e Ingeniería» hasta que se cargue el valor aprobado; el PDF por formato muestra «Solicitar ficha técnica» hasta que exista una ficha aprobada.
 - Lógica del formulario aislada y probada: `src/lib/shellsForm.mjs`.
 
@@ -38,12 +38,11 @@ Contraste: todos los pares de color de la página cumplen 4.5:1.
 | Aviso de privacidad: confirmar si el control de aceptación es el aprobado (se guarda la versión «última actualización 2026-10-02») | Raúl y Legal |
 | Fotos reales de taller, plan FAT y ejemplo de trazabilidad | Calidad |
 | Medición: la página escribe eventos en `window.dataLayer` si existe; el sitio no tiene analítica instalada | Marketing |
-| Decidir si se integran los renders nuevos (`docs/shells-renders.md`) y si se retira el letrero en inglés | Raúl |
-| Corredores: esquema no geográfico; validar la lista | Operaciones y Logística |
+| Renders integrados (hero y tarjetas de formato; detalle en `docs/shells-renders.md`). Decidir si se conservan los letreros en inglés que muestran («FIRE EXIT / PUSH BAR TO OPEN») | Raúl |
 | El menú compartido desborda 31 px a 768 px en todo el sitio (ya ocurre en producción) | Tecnología |
 
 ## Datos no incluidos a propósito
-La especificación pide no afirmar certificaciones, plazos ni valores sin evidencia. Por eso no hay medidas, cargas, aislamiento ni tiempos; ninguna entidad `Product`; ninguna afirmación de certificación TIA, ICREA o Uptime; y el mapa de corredores no representa plantas ni sucursales.
+La especificación pide no afirmar certificaciones, plazos ni valores sin evidencia. Por eso no hay medidas, cargas, aislamiento ni tiempos; ninguna entidad `Product`; ninguna afirmación de certificación TIA, ICREA o Uptime; y la página ya no menciona corredores ni cobertura por ciudad.
 
 ## Cruce con otra página existente
 Ya existe `/contenedores-para-data-center-cdmx/` (contenedores para data center, venta). La nueva página se diferencia por «shell fabricado en México, 10 y 20 ft». No se enlazan entre sí; conviene decidir si deben referenciarse para evitar canibalización.

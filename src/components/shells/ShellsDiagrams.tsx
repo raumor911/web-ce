@@ -1,5 +1,4 @@
 import React, { useId } from 'react';
-import { corridors } from '../../data/shellsDataCenter';
 
 /**
  * Esquemas conceptuales (no a escala). Cada uno lleva <title>/<desc>, etiquetas visibles y una lista
@@ -113,46 +112,3 @@ export const PlantDiagram: React.FC = () => (
     <figcaption className="mt-2 text-xs text-slate-600">Esquema conceptual, no a escala.</figcaption>
   </figure>
 );
-
-export const CorridorsDiagram: React.FC = () => {
-  const hub = { x: 160, y: 96 };
-  const nodes = [
-    { label: 'Querétaro', x: 160, y: 28 },
-    { label: 'Bajío', x: 262, y: 70 },
-    { label: 'Monterrey', x: 262, y: 150 },
-    { label: 'Guadalajara', x: 58, y: 150 },
-  ];
-  return (
-    <figure>
-      <Svg
-        title="Corredores para evaluación logística"
-        desc="Esquema no geográfico con CDMX y Estado de México al centro y cuatro corredores: Querétaro, Bajío, Monterrey y Guadalajara."
-        height={190}
-      >
-        {nodes.map((n) => (
-          <path key={n.label} d={`M${hub.x} ${hub.y} L${n.x} ${n.y}`} stroke={STEEL} strokeWidth="1.5" />
-        ))}
-        <rect x="100" y="78" width="120" height="36" fill="#fff" stroke={ORANGE} strokeWidth="2" />
-        <text x="160" y="94" textAnchor="middle" fontSize="12" fontWeight="700" fill={INK}>CDMX / Estado</text>
-        <text x="160" y="108" textAnchor="middle" fontSize="12" fontWeight="700" fill={INK}>de México</text>
-        {nodes.map((n) => (
-          <g key={`n-${n.label}`}>
-            <rect x={n.x - 44} y={n.y - 14} width="88" height="28" fill="#fff" stroke={INK} strokeWidth="1.5" />
-            <text x={n.x} y={n.y + 5} textAnchor="middle" fontSize="12" fill={INK}>{n.label}</text>
-          </g>
-        ))}
-      </Svg>
-      <ul className="mt-3 grid grid-cols-1 gap-1 text-sm text-slate-700 sm:grid-cols-2">
-        {corridors.map((c) => (
-          <li key={c} className="flex gap-2">
-            <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[#F97316]" />
-            <span>{c}</span>
-          </li>
-        ))}
-      </ul>
-      <figcaption className="mt-2 text-xs text-slate-600">
-        Esquema no geográfico de corredores para evaluación logística. No representa plantas, sucursales ni despliegues.
-      </figcaption>
-    </figure>
-  );
-};
