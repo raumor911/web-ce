@@ -119,3 +119,28 @@ test('rechaza una alterna Markdown que no existe en dist', t => {
     .replace('</head>','<link rel="alternate" type="text/markdown" href="/ai/no-existe.md" /></head>'));
   const r=run(root); assert.equal(r.status,1); assert.match(r.stderr,/Alterna Markdown ausente/);
 });
+
+const aiIndex = (links = ['/llms.txt', '/llms-full.txt', '/ai/README.md', '/ai/content-manifest.json']) =>
+  '<html lang="es-MX"><head><title>Recursos</title><link rel="canonical" href="' + domain + '/ai/" /></head><body><h1>Recursos</h1>' +
+  links.map(href => '<a href="' + href + '">r</a>').join('') + '</body></html>';
+function aiFixture(t, indexHtml) {
+  const root = fixture(t);
+  write(root, 'public/ai/README.md', '# r');
+  for (const name of ['llms.txt', 'llms-full.txt', 'ai/README.md', 'ai/content-manifest.json']) write(root, 'dist/' + name, 'x');
+  if (indexHtml) write(root, 'dist/ai/index.html', indexHtml);
+  return root;
+}
+test('acepta el índice /ai/ con sus destinos', t => {
+  const r = run(aiFixture(t, aiIndex())); assert.equal(r.status, 0, r.stderr);
+});
+for (const [name, indexHtml, evidence] of [
+  ['índice /ai/ ausente', null, /Falta dist\/ai\/index\.html/],
+  ['índice /ai/ con enlace roto', aiIndex(['/llms.txt', '/llms-full.txt', '/ai/README.md', '/ai/content-manifest.json', '/ai/no-existe.md']), /enlace sin destino en dist: \/ai\/no-existe\.md/],
+  ['índice /ai/ sin enlace obligatorio', aiIndex(['/llms.txt']), /falta el enlace a \/llms-full\.txt/],
+  ['índice /ai/ con JavaScript', aiIndex() + '<script>1</script>', /no debe depender de JavaScript/],
+  ['índice /ai/ con canonical equivocado', aiIndex().replace(domain + '/ai/', domain + '/'), /canonical incorrecto/]
+]) {
+  test('rechaza ' + name, t => {
+    const r = run(aiFixture(t, indexHtml)); assert.equal(r.status, 1); assert.match(r.stderr, evidence);
+  });
+}

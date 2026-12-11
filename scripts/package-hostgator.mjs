@@ -72,6 +72,9 @@ export function createRelease({ root = ROOT, stamp = new Date(), commit = 'unver
   const dist = path.join(root, 'dist');
   const out = path.join(root, 'release-artifacts');
   const { selected, excluded } = enumerateRelease(dist);
+  if (fs.existsSync(path.join(root, 'public/ai')) && !selected.includes('ai/index.html')) {
+    throw Error('Required frontend file missing: ai/index.html');
+  }
   fs.mkdirSync(out, { recursive: true });
   const name = `ce-hostgator-${stamp.toISOString().replace(/[:.]/g, '-').replace('Z','Z')}-${commit.slice(0,8)}`;
   const archive = path.join(out, name + '.zip');

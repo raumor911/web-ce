@@ -100,3 +100,11 @@ test('CLI invoked through a symlink still enforces prerequisites',t=>{
   assert.equal(r.status,1);assert.match(r.stderr,/Cannot package before merging prerequisite/);
   assert.equal(fs.existsSync(path.join(root,'release-artifacts')),false);
 });
+test('exige ai/index.html cuando el proyecto publica recursos en /ai/',t=>{
+  const root=fixture(t);write(root,'public/ai/README.md','# r');
+  assert.throws(()=>createRelease({root,stamp,commit}),/ai\/index\.html/);
+  write(root,'dist/ai/index.html','<h1>Recursos</h1>');
+  const r=createRelease({root,stamp,commit});
+  assert.ok(entries(r.archive).includes('ai/index.html'));
+  assert.ok(r.manifest.files.some(f=>f.path==='ai/index.html'));
+});
