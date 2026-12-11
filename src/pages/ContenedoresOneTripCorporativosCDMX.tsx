@@ -32,14 +32,14 @@ const ContenedoresOneTripCorporativosCDMX: React.FC = () => (
       noxTitle: 'Qué se confirma antes de convertir la intención en compra',
       noxIntro: 'El objetivo es evitar que el comprador confunda una unidad One Trip con una solución corporativa terminada o con un stock inmediato garantizado.',
       noxItems: [
-        { label: 'Formato disponible', text: 'CE ofrece One Trip únicamente en 20 FT Standard y 40 FT High Cube.' },
+        { label: 'Formato disponible', text: 'Creativos Espacios ofrece One Trip únicamente en 20 FT Standard y 40 FT High Cube.' },
         { label: 'Disponibilidad real', text: 'Se confirma al cotizar; no se publica una existencia ficticia.' },
         { label: 'Alcance corporativo', text: 'Acondicionamiento, acabados y branding deben definirse como parte del proyecto, no asumirse incluidos en la unidad.' },
         { label: 'Modalidad', text: 'One Trip se comercializa sólo para venta. La renta corresponde a unidades usadas.' }
       ],
       finalEyebrow: 'COTIZACIÓN CORPORATIVA',
       finalTitle: '¿El proyecto requiere una unidad One Trip como base?',
-      finalText: 'Comparta el uso previsto, ubicación y formato de interés. CE confirmará suministro y podrá evaluar el alcance requerido para el proyecto.',
+      finalText: 'Comparta el uso previsto, ubicación y formato de interés. Creativos Espacios confirmará suministro y podrá evaluar el alcance requerido para el proyecto.',
       relatedLinks: [
         { title: '20 FT Standard One Trip', text: 'Formato compacto para módulos de menor huella.', href: '/contenedor-one-trip-20-pies-cdmx/' },
         { title: '40 FT High Cube One Trip', text: 'Mayor volumen y altura para configuraciones corporativas más amplias.', href: '/contenedor-one-trip-40-high-cube-cdmx/' },

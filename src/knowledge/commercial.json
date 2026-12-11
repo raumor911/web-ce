@@ -5,7 +5,8 @@
     "description": "Venta de contenedores y oficinas modulares como activos permanentes.",
     "rules": [
       "Sujeto a disponibilidad de inventario.",
-      "Venta aplicable a unidades estándar y proyectos a la medida."
+      "Venta aplicable a unidades estándar y proyectos a la medida.",
+      "Precios de venta de contenedores usados en dólares estadounidenses (USD), sin IVA ni logística."
     ],
     "originType": "derived",
     "sourceIds": [
@@ -18,12 +19,17 @@
     "description": "Arrendamiento temporal de contenedores y oficinas.",
     "rules": [
       "Sujeto a disponibilidad de inventario.",
-      "Ideal para proyectos temporales o almacenamiento estacional."
+      "Ideal para proyectos temporales o almacenamiento estacional.",
+      "La renta se realiza con contenedores usados.",
+      "Precios de renta en pesos mexicanos (MXN) por mes, más IVA.",
+      "Se puede rentar por 15 días o menos. El pago se calcula por meses completos y cada fracción cuenta como un mes: 15 días se cobran como un mes y 45 días como dos meses."
     ],
-    "originType": "derived",
+    "originType": "explicit",
     "sourceIds": [
-      "source:solutions-renta"
-    ]
+      "source:solutions-renta",
+      "source:ce-renta-2026-12-02"
+    ],
+    "billingNote": "Se puede rentar por 15 días o menos. El pago se calcula por meses completos y cada fracción cuenta como un mes: 15 días se cobran como un mes y 45 días como dos meses."
   },
   {
     "id": "commercial:logistics",

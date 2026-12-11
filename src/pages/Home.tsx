@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { Helmet } from 'react-helmet-async';
 import { ArrowRight, Box, Zap, Truck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SEO } from '../components/SEO';
@@ -27,8 +27,9 @@ const Home: React.FC = () => {
   return (
     <div className="bg-brand-white">
       <SEO 
-      title="Capacidad Operativa Inmediata"
-      description={org.description}
+      title="Contenedores y oficinas móviles"
+      fullTitle="Contenedores y oficinas móviles | Creativos Espacios"
+      description="Venta y renta de contenedores marítimos, oficinas móviles y proyectos modulares para empresas, industria y obra. Cotiza con Creativos Espacios."
       jsonLd={{
         "@context": "https://schema.org",
         "@graph": [
@@ -65,28 +66,23 @@ const Home: React.FC = () => {
             "name": org.name,
             "publisher": { "@id": ORG_ID },
             "inLanguage": org.language
-          },
-          {
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              {
-                "@type": "ListItem",
-                "position": 1,
-                "name": "Inicio",
-                "item": getCanonicalUrl('')
-              }
-            ]
           }
         ]
       }}
       />
 
+      <Helmet>
+        <link rel="preload" as="image" type="image/webp" href="/images/home-hero-modular-infra.webp" />
+      </Helmet>
+
       {/* Hero Section - Executive focus with High Legibility */}
       <section className="relative min-h-[80vh] md:min-h-[90vh] flex items-center overflow-hidden bg-brand-gray/20">
         <div className="absolute inset-0 z-0 opacity-20 grayscale mix-blend-multiply pointer-events-none">
           <img 
-            src="/images/home-hero-modular-infra.png" 
+            src="/images/home-hero-modular-infra.webp" 
             alt="Infraestructura Modular" 
+            width={1600}
+            height={1201}
             loading="eager"
             {...({ fetchpriority: "high" } as Record<string, string>)}
             onError={(event) => {
@@ -98,12 +94,7 @@ const Home: React.FC = () => {
         </div>
         
         <div className="container relative z-10 mx-auto px-6 lg:px-12">
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="max-w-5xl"
-          >
+          <div className="max-w-5xl">
             <span className="section-subtitle !text-brand-graphite">Infraestructura Modular</span>
             <h1 className="text-brand-graphite leading-[1.1] mb-6 md:mb-8">
               {org.coreProposition}
@@ -119,7 +110,7 @@ const Home: React.FC = () => {
                 Ver Soluciones
               </Link>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -142,7 +133,7 @@ const Home: React.FC = () => {
                 { title: "Flexibilidad Total", desc: "Renta por proyecto o adquisición permanente." }
               ].map((item, i) => (
                 <div key={i} className="p-6 md:p-8 border-l-4 border-brand-orange bg-brand-gray/30">
-                  <h4 className="font-bold text-sm md:text-base uppercase tracking-wider mb-2 md:mb-3 text-brand-petroleum">{item.title}</h4>
+                  <h3 className="font-serif font-bold text-sm md:text-base uppercase tracking-wider mb-2 md:mb-3 text-brand-petroleum">{item.title}</h3>
                   <p className="text-xs md:text-sm text-brand-graphite font-sans leading-relaxed">{item.desc}</p>
                 </div>
               ))}
@@ -163,23 +154,29 @@ const Home: React.FC = () => {
             {[
               {
                 title: "Venta y Renta de Contenedores",
-                desc: "Unidades estándar de 20 y 40 pies para almacenamiento y logística.",
+                desc: "Renta y venta de contenedores en CDMX: 20 y 40 pies para almacenamiento y logística.",
                 href: "/soluciones/venta-renta/",
-                img: "/images/home-solution-containers.png",
+                img: "/images/home-solution-containers.webp",
+                width: 1200,
+                height: 1200,
                 fallbackImg: "/images/home-solution-containers.svg"
               },
               {
                 title: "Oficinas Reubicables",
                 desc: "Módulos administrativos equipados para uso inmediato en campo.",
                 href: "/soluciones/oficinas/",
-                img: "/images/home-solution-offices.png",
+                img: "/images/home-solution-offices.webp",
+                width: 1024,
+                height: 1024,
                 fallbackImg: "/images/home-solution-offices.svg"
               },
               {
                 title: "Soluciones a la medida",
                 desc: "Ingeniería modular para necesidades técnicas, operativas y funcionales específicas.",
                 href: "/proyectos/",
-                img: "/images/home-solution-projects.png",
+                img: "/images/home-solution-projects.webp",
+                width: 1080,
+                height: 804,
                 fallbackImg: "/images/home-solution-projects.svg"
               }
             ].map((sol, i) => (
@@ -192,6 +189,10 @@ const Home: React.FC = () => {
                   <img
                     src={sol.img}
                     alt={sol.title}
+                    width={sol.width}
+                    height={sol.height}
+                    loading="lazy"
+                    decoding="async"
                     onError={(event) => {
                       event.currentTarget.onerror = null;
                       event.currentTarget.src = sol.fallbackImg;
@@ -236,7 +237,7 @@ const Home: React.FC = () => {
                 <div key={i} className="flex gap-6 md:gap-8">
                   <span className="font-serif text-4xl md:text-6xl text-brand-orange/20 leading-none">{step.num}</span>
                   <div>
-                    <h4 className="font-bold text-[10px] md:text-xs uppercase tracking-widest mb-3 md:mb-4 text-brand-petroleum">{step.title}</h4>
+                    <h3 className="font-serif font-bold text-[10px] md:text-xs uppercase tracking-widest mb-3 md:mb-4 text-brand-petroleum">{step.title}</h3>
                     <p className="text-sm md:text-base text-brand-graphite leading-relaxed font-sans">{step.desc}</p>
                   </div>
                 </div>
@@ -258,15 +259,15 @@ const Home: React.FC = () => {
         <div className="container mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
           <div className="flex flex-col items-center text-center gap-4 md:gap-6">
             <Zap className="w-10 h-10 md:w-12 md:h-12 text-brand-orange" />
-            <h5 className="font-bold text-[10px] uppercase tracking-[0.2em] text-brand-petroleum">Disponibilidad sujeta a inventario y ubicación</h5>
+            <p className="font-bold text-[10px] uppercase tracking-[0.2em] text-brand-petroleum">Disponibilidad sujeta a inventario y ubicación</p>
           </div>
           <div className="flex flex-col items-center text-center gap-4 md:gap-6">
             <Truck className="w-10 h-10 md:w-12 md:h-12 text-brand-orange" />
-            <h5 className="font-bold text-[10px] uppercase tracking-[0.2em] text-brand-petroleum">Coordinación de transporte y posicionamiento</h5>
+            <p className="font-bold text-[10px] uppercase tracking-[0.2em] text-brand-petroleum">Coordinación de transporte y posicionamiento</p>
           </div>
           <div className="flex flex-col items-center text-center gap-4 md:gap-6">
             <Box className="w-10 h-10 md:w-12 md:h-12 text-brand-orange" />
-            <h5 className="font-bold text-[10px] uppercase tracking-[0.2em] text-brand-petroleum">Calidad Estructural</h5>
+            <p className="font-bold text-[10px] uppercase tracking-[0.2em] text-brand-petroleum">Calidad Estructural</p>
           </div>
         </div>
       </Reveal>
@@ -281,7 +282,10 @@ const Home: React.FC = () => {
           <button onClick={handleGeneralQuote} className="btn-primary">
             Solicitar Cotización
           </button>
-          <div className="mt-12">
+          <div className="mt-12 flex flex-col items-center gap-4">
+            <Link to="/renta-contenedores-cdmx/" className="text-brand-orange font-bold text-[10px] uppercase tracking-[0.2em] hover:underline">
+              Renta de contenedores en CDMX
+            </Link>
             <Link to="/proveedor-de-contenedores-cdmx/" className="text-brand-orange font-bold text-[10px] uppercase tracking-[0.2em] hover:underline">
               Contenedores para empresas y proyectos en CDMX
             </Link>

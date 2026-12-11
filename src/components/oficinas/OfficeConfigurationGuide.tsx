@@ -152,7 +152,7 @@ export function OfficeConfigurationGuide({ models }: { models: readonly OfficeMo
                   </ul>
                 )}
                 <p className="my-5 text-sm leading-relaxed text-slate-700">
-                  Resultado orientativo. El dimensionamiento de ingeniería y la cotización requieren revisar el sitio, la distribución y las áreas adicionales. CE confirma disponibilidad, precio y plazos al cotizar.
+                  Resultado orientativo. El dimensionamiento de ingeniería y la cotización requieren revisar el sitio, la distribución y las áreas adicionales.
                 </p>
                 <a href={getWhatsAppUrl(quoteMessage || undefined)} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex max-w-full items-center justify-center gap-3 text-brand-petroleum hover:text-white">
                   Cotizar esta configuración <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />

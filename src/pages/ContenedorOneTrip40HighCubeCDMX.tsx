@@ -20,7 +20,7 @@ const ContenedorOneTrip40HighCubeCDMX: React.FC = () => (
         { title: 'Mayor altura interior', text: 'El formato High Cube aporta altura adicional respecto de un 40 FT Standard, útil cuando la configuración interior requiere más margen vertical.' },
         { title: 'Mayor volumen', text: 'Su longitud de 40 pies permite considerar proyectos donde la capacidad y distribución interior tienen mayor peso.' },
         { title: 'Mínimo uso', text: 'One Trip reduce el desgaste acumulado frente a unidades usadas, sin prometer ausencia total de marcas de transporte.' },
-        { title: 'Venta únicamente', text: 'CE comercializa este formato One Trip sólo para venta; no existe una oferta de renta One Trip.' }
+        { title: 'Venta únicamente', text: 'Creativos Espacios comercializa este formato One Trip sólo para venta; no existe una oferta de renta One Trip.' }
       ],
       decisionTitle: 'Qué debe justificar elegir 40 FT High Cube One Trip',
       decisionIntro: 'La decisión debe partir del espacio que requiere el proyecto y del valor que aporta comenzar con una unidad de mínimo uso.',
@@ -28,7 +28,7 @@ const ContenedorOneTrip40HighCubeCDMX: React.FC = () => (
         { label: 'Volumen', text: 'El proyecto requiere más superficie útil que un 20 FT y necesita un formato de mayor capacidad.' },
         { label: 'Altura', text: 'La configuración prevista se beneficia de la altura adicional del High Cube.' },
         { label: 'Acabado', text: 'La condición superficial de la unidad importa porque permanecerá visible o recibirá una intervención posterior.' },
-        { label: 'Compra', text: 'El requerimiento corresponde a adquisición. La renta de CE se realiza con contenedores usados.' }
+        { label: 'Compra', text: 'El requerimiento corresponde a adquisición. La renta de Creativos Espacios se realiza con contenedores usados.' }
       ],
       noxTitle: 'Qué se confirma antes de cerrar la compra',
       noxIntro: 'El formato está definido, pero la transacción requiere confirmar variables comerciales y logísticas del proyecto.',
@@ -40,11 +40,11 @@ const ContenedorOneTrip40HighCubeCDMX: React.FC = () => (
       ],
       finalEyebrow: 'COTIZACIÓN 40 FT HIGH CUBE ONE TRIP',
       finalTitle: '¿Necesita un 40 FT High Cube One Trip?',
-      finalText: 'Comparta ubicación, uso previsto y requerimientos del proyecto. CE confirmará disponibilidad, precio y condiciones de suministro.',
+      finalText: 'Comparta ubicación, uso previsto y requerimientos del proyecto. Creativos Espacios confirmará disponibilidad, precio y condiciones de suministro.',
       relatedLinks: [
         { title: '20 FT Standard One Trip', text: 'Alternativa compacta para proyectos con menor huella física.', href: '/contenedor-one-trip-20-pies-cdmx/' },
         { title: 'Proyectos corporativos', text: 'Explore la aplicación de One Trip en espacios visibles y de representación.', href: '/contenedores-one-trip-para-proyectos-corporativos-cdmx/' },
-        { title: 'Hub One Trip', text: 'Regrese a la oferta general de contenedores One Trip de CE.', href: '/contenedores-nuevos-one-trip-cdmx/' }
+        { title: 'Hub One Trip', text: 'Regrese a la oferta general de contenedores One Trip de Creativos Espacios.', href: '/contenedores-nuevos-one-trip-cdmx/' }
       ]
     }}
   />

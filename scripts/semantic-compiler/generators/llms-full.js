@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { priceTaxLabel, priceUnitLabel, rentalBillingNote } from './prices.js';
 import { canonicalPath, canonicalUrl } from '../../../src/lib/canonicalUrl.mjs';
 import { contactLines } from './contact.js';
 import { usagePolicySection } from './usage-policy.js';
@@ -93,8 +94,9 @@ export function generateLLMSFull(knowledge, outDir) {
     knowledge.pricebook.filter(p => p.status === 'active').forEach(p => {
       const product = knowledge.products.find(pr => pr.id === p.productId);
       const service = knowledge.services.find(s => s.id === p.serviceId);
-      content += `- **${product?.name || p.productId}** (${p.condition}, ${service?.name || p.serviceId}): ${p.currency} ${p.amount} por ${p.unit}. Vigente desde ${p.effectiveFrom}.\n`;
+      content += `- **${product?.name || p.productId}** (${p.condition}, ${service?.name || p.serviceId}): ${p.currency} ${p.amount} ${priceUnitLabel(p)}, ${priceTaxLabel(p)}. Vigente desde ${p.effectiveFrom}.\n`;
     });
+    content += `\nRenta: ${rentalBillingNote(knowledge)} Venta en USD; renta en MXN.\n`;
     content += `\n*Los montos son referenciales y pueden variar.*\n\n`;
   }
   

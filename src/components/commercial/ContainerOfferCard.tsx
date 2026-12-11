@@ -2,6 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Maximize2, ShieldCheck } from 'lucide-react';
 import { PublicContainerOffer } from '../../types/semantic';
+import { formatStockDate } from '../../lib/stockDate';
+import { SemanticSelectors } from '../../semantic/selectors';
 import { InventoryStatus } from './InventoryStatus';
 import { OfferPrice } from './OfferPrice';
 import { DeliveryCostNotice } from './DeliveryCostNotice';
@@ -27,11 +29,16 @@ export const ContainerOfferCard: React.FC<ContainerOfferCardProps> = ({ offer, o
       className="bg-white border border-slate-200 overflow-hidden flex flex-col h-full group hover:shadow-2xl transition-all duration-500"
     >
       {/* Header / Status */}
-      <div className="p-4 flex items-center justify-between border-b border-slate-100">
+      <div className="p-4 flex flex-wrap items-center justify-between gap-y-2 border-b border-slate-100">
         <InventoryStatus status={inventory?.stockStatus} hint={inventory?.quantityHint} />
         <span className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">
           Ref: {product.isoSizeTypeCode || 'STD'}
         </span>
+        {inventory?.lastVerifiedAt && (
+          <p className="w-full text-[11px] text-brand-graphite font-sans">
+            Stock actualizado: <time dateTime={inventory.lastVerifiedAt}>{formatStockDate(inventory.lastVerifiedAt)}</time>
+          </p>
+        )}
       </div>
 
       {/* Media */}
@@ -69,7 +76,10 @@ export const ContainerOfferCard: React.FC<ContainerOfferCardProps> = ({ offer, o
           <OfferPrice price={price} />
         </div>
 
-        <DeliveryCostNotice locationName={location?.name} />
+        <DeliveryCostNotice
+          locationName={location && SemanticSelectors.getLocationLabel(location.id)}
+          soldOut={inventory?.stockStatus === 'out_of_stock'}
+        />
       </div>
 
       {/* Footer / CTA */}
@@ -78,7 +88,7 @@ export const ContainerOfferCard: React.FC<ContainerOfferCardProps> = ({ offer, o
           onClick={() => onQuote(offer)}
           className="w-full flex items-center justify-center gap-3 px-6 py-4 bg-brand-orange text-white font-bold text-xs uppercase tracking-[0.2em] hover:bg-brand-orange-dark transition-all group"
         >
-          Solicitar Cotización
+          {inventory?.stockStatus === 'out_of_stock' ? 'Consultar disponibilidad' : 'Solicitar Cotización'}
           <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1.5" />
         </button>
       </div>

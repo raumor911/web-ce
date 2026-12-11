@@ -148,5 +148,29 @@
     ],
     "verifiedAt": "2026-11-30",
     "reviewAfter": "2027-02-28"
+  },
+  {
+    "id": "claim:container-rental-prices",
+    "subjectId": "service:container-rental",
+    "statement": "Precios de renta mensual, más IVA: 20 FT DC (Standard), $4,500 MXN; 40 FT DC (Standard), $5,000 MXN; y 40 FT High Cube, $5,500 MXN.",
+    "status": "verified",
+    "visibility": "public",
+    "volatility": "periodic",
+    "sourceIds": [
+      "source:ce-renta-2026-12-02"
+    ],
+    "verifiedAt": "2026-12-02"
+  },
+  {
+    "id": "claim:container-rental-billing",
+    "subjectId": "service:container-rental",
+    "statement": "Se puede rentar por 15 días o menos. El pago se calcula por meses completos y cada fracción cuenta como un mes: 15 días se cobran como un mes y 45 días como dos meses.",
+    "status": "verified",
+    "visibility": "public",
+    "volatility": "periodic",
+    "sourceIds": [
+      "source:ce-renta-2026-12-02"
+    ],
+    "verifiedAt": "2026-12-02"
   }
 ]

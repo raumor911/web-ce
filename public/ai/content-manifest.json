@@ -3,182 +3,182 @@
   "version": "2.0.0",
   "language": "es-MX",
   "canonicalDomain": "https://creativosespacios.mx",
-  "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5",
-  "generatedAt": "2026-11-30T23:48:51.994Z",
+  "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b",
+  "generatedAt": "2026-12-04T23:50:07.090Z",
   "resources": [
     {
       "path": "/ai/canonical-answers.md",
       "mediaType": "text/markdown",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/cases.json",
       "mediaType": "application/json",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/cases.md",
       "mediaType": "text/markdown",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/claims-register.json",
       "mediaType": "application/json",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/company.json",
       "mediaType": "application/json",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/company.md",
       "mediaType": "text/markdown",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/faq.md",
       "mediaType": "text/markdown",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/glossary.md",
       "mediaType": "text/markdown",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/industries.md",
       "mediaType": "text/markdown",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/intents.json",
       "mediaType": "application/json",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/intents.md",
       "mediaType": "text/markdown",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/knowledge-graph.json",
       "mediaType": "application/json",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/office-models.json",
       "mediaType": "application/json",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/office-models.md",
       "mediaType": "text/markdown",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/one-trip.json",
       "mediaType": "application/json",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/one-trip.md",
       "mediaType": "text/markdown",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/pricebook.json",
       "mediaType": "application/json",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/pricebook.md",
       "mediaType": "text/markdown",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/schema/office-models.jsonld",
       "mediaType": "application/ld+json",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/schema/organization.jsonld",
       "mediaType": "application/ld+json",
-      "generated": "2026-11-30T23:48:51.993Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/schema/services.jsonld",
       "mediaType": "application/ld+json",
-      "generated": "2026-11-30T23:48:51.994Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/schema/website.jsonld",
       "mediaType": "application/ld+json",
-      "generated": "2026-11-30T23:48:51.994Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/services.json",
       "mediaType": "application/json",
-      "generated": "2026-11-30T23:48:51.994Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/services.md",
       "mediaType": "text/markdown",
-      "generated": "2026-11-30T23:48:51.994Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/sources.json",
       "mediaType": "application/json",
-      "generated": "2026-11-30T23:48:51.994Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/terminology.md",
       "mediaType": "text/markdown",
-      "generated": "2026-11-30T23:48:51.994Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/ai/use-cases.md",
       "mediaType": "text/markdown",
-      "generated": "2026-11-30T23:48:51.994Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/llms-full.txt",
       "mediaType": "text/plain",
-      "generated": "2026-11-30T23:48:51.994Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     },
     {
       "path": "/llms.txt",
       "mediaType": "text/plain",
-      "generated": "2026-11-30T23:48:51.994Z",
-      "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5"
+      "generated": "2026-12-04T23:50:07.090Z",
+      "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b"
     }
   ]
 }

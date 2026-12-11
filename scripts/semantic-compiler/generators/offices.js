@@ -31,7 +31,7 @@ export function renderOfficeModels(models) {
       ...(model.doors ? [`- Puertas: ${model.doors}`] : []),
       `- Características: ${model.features.join(', ')}`,
       `- Precio de referencia: ${formatOfficePrice(model.price)}. Confirmación comercial pendiente.`,
-      `- [Sketch](${model.images.sketch}) y [ficha](${model.images.sheet}) (catálogo CE, págs. ${model.pdfPages.join(' y ')})`,
+      `- [Sketch](${model.images.sketch}) y [ficha](${model.images.sheet}) (catálogo de Creativos Espacios, págs. ${model.pdfPages.join(' y ')})`,
       `- [Modelo en la página detallada](${officeModelPath(model)}) · [Consulta local en CDMX](${canonicalPath(model.localIntentPath)})`,
     ].join('\n')),
   ].join('\n\n') + '\n';

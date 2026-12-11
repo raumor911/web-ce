@@ -3,9 +3,8 @@ import { BrowserRouter as Router, Navigate, Routes, Route } from 'react-router-d
 import { HelmetProvider } from 'react-helmet-async';
 import { Layout } from './components/Layout';
 import { ScrollToTop } from './components/ScrollToTop';
-import BlogPost from './pages/BlogPost';
 import routesConfig from './config/routes.json';
-import { componentRegistry } from './config/routeRegistry';
+import { BlogPost, componentRegistry } from './config/routeRegistry';
 
 const App: React.FC = () => {
   return (

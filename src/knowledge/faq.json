@@ -471,9 +471,19 @@
     "status": "published"
   },
   {
+    "id": "faq:renta-precio",
+    "question": "¿Cuánto cuesta rentar un contenedor?",
+    "answer": "La renta mensual de contenedores usados, en pesos mexicanos y más IVA, es: 20 FT DC (Standard), $4,500 MXN; 40 FT DC (Standard), $5,000 MXN; y 40 FT High Cube, $5,500 MXN. Se puede rentar por 15 días o menos. El pago se calcula por meses completos y cada fracción cuenta como un mes: 15 días se cobran como un mes y 45 días como dos meses. El transporte y las maniobras se cotizan por separado.",
+    "category": "container-rental",
+    "serviceIds": [
+      "service:container-rental"
+    ],
+    "status": "published"
+  },
+  {
     "id": "faq:renta-time",
     "question": "¿Por cuánto tiempo puedo rentar un contenedor?",
-    "answer": "La duración de la renta es flexible y se adapta a la etapa o periodo operativo de tu proyecto. Evaluamos cada caso para ofrecerte una solución que cubra tu necesidad temporal de almacenamiento.",
+    "answer": "Puedes rentarlo por el periodo que requiera tu proyecto, incluso 15 días o menos. El pago se calcula por meses completos y cada fracción cuenta como un mes: por ejemplo, 15 días se cobran como un mes y 45 días como dos meses. La disponibilidad se confirma al cotizar.",
     "category": "container-rental",
     "serviceIds": [
       "service:container-rental"
@@ -483,7 +493,7 @@
   {
     "id": "faq:renta-size",
     "question": "¿Qué tamaño puedo rentar?",
-    "answer": "Contamos con unidades de 20 y 40 pies disponibles para renta. La elección depende del volumen de materiales o inventario que necesites resguardar y del espacio disponible en tu ubicación.",
+    "answer": "Rentamos contenedores de 20 y 40 pies según el stock disponible, que se muestra en cada opción con su fecha de actualización. La elección depende del volumen de materiales o inventario que necesites resguardar y del espacio disponible en tu ubicación.",
     "category": "container-rental",
     "serviceIds": [
       "service:container-rental"
@@ -957,7 +967,7 @@
   },
   {
     "id": "faq:one-trip-corporate-format",
-    "question": "¿Qué formato One Trip ofrece CE para proyectos corporativos?",
+    "question": "¿Qué formato One Trip ofrece Creativos Espacios para proyectos corporativos?",
     "answer": "Creativos Espacios ofrece 20 FT Standard y 40 FT High Cube One Trip para venta. La selección depende del espacio, capacidad y configuración prevista.",
     "category": "one-trip-corporate",
     "serviceIds": [
@@ -1204,7 +1214,7 @@
   {
     "id": "faq:oficina-cdmx-insulation",
     "question": "¿Qué aislamiento térmico tienen las oficinas móviles?",
-    "answer": "El catálogo de Creativos Espacios describe aislamiento térmico en el techo. Para elegir una oficina, revisa con el equipo qué partes del módulo llevarán aislamiento y qué climatización corresponde al uso. El material, espesor, desempeño y alcance en muros, techo y piso se especifican para cada cotización.",
+    "answer": "Para elegir una oficina, revisa con el equipo qué partes del módulo llevarán aislamiento y qué climatización corresponde al uso. El material, espesor, desempeño y alcance en muros, techo y piso se especifican para cada cotización.",
     "category": "oficina-movil-geo",
     "serviceIds": [
       "service:relocatable-offices"
@@ -1219,7 +1229,7 @@
   {
     "id": "faq:oficina-cdmx-delivery",
     "question": "¿Cuánto tarda la entrega de una oficina móvil en CDMX?",
-    "answer": "El plazo depende de la disponibilidad de la unidad, el nivel de acondicionamiento, la ubicación y la maniobra de descarga. Creativos Espacios revisa esos factores con el cliente para confirmar la fecha de entrega y las condiciones de transporte, posicionamiento y preparación del terreno de cada proyecto.",
+    "answer": "El plazo depende de la disponibilidad de la unidad, el nivel de acondicionamiento, la ubicación y la maniobra de descarga.",
     "category": "oficina-movil-geo",
     "serviceIds": [
       "service:relocatable-offices"
@@ -1279,7 +1289,7 @@
   {
     "id": "faq:oficina-cdmx-adaptation",
     "question": "¿Cuánto cuesta adaptar un contenedor como oficina?",
-    "answer": "Para calcular el costo de adaptación se revisan el tamaño y condición de la unidad base, los acabados, el aislamiento, las instalaciones, la climatización y la distribución. El acondicionamiento y la logística forman parte de la evaluación. Indica el uso, la ubicación y el equipamiento para que CE cotice el alcance completo.",
+    "answer": "Para calcular el costo de adaptación se revisan el tamaño y condición de la unidad base, los acabados, el aislamiento, las instalaciones, la climatización y la distribución. El acondicionamiento y la logística forman parte de la evaluación. Indica el uso, la ubicación y el equipamiento para que Creativos Espacios cotice el alcance completo.",
     "category": "oficina-movil-geo",
     "serviceIds": [
       "service:relocatable-offices"

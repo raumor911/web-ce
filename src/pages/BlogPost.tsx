@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { SEO } from '../components/SEO';
 import { SemanticSelectors } from '../semantic/selectors';
 import { Calendar, ArrowLeft, Clock, Share2, Facebook, Linkedin } from 'lucide-react';
-import { formatArticleHtml } from '../lib/formatArticle';
+import { expandArticleBrandHtml, expandArticleBrandText, formatArticleHtml, formatArticleTitle } from '../lib/formatArticle';
 import { buildArticleOutline, decodeEntities } from '../lib/articleContext.mjs';
 import { ArticleAside } from '../components/blog/ArticleAside';
 import { ArticleAiStrip } from '../components/blog/ArticleAiStrip';
@@ -65,17 +65,18 @@ const BlogPost: React.FC = () => {
 
   const getMetaDescription = (post: WordPressPost) => {
     // 1. Prioritize clean excerpt
-    const excerpt = cleanExcerpt(post.excerpt.rendered);
+    const excerpt = expandArticleBrandText(cleanExcerpt(post.excerpt.rendered), post.slug);
     if (excerpt && excerpt.length > 50) return excerpt.slice(0, 160);
     
     // 2. Fallback to content
-    const content = cleanExcerpt(post.content.rendered);
+    const content = expandArticleBrandText(cleanExcerpt(post.content.rendered), post.slug);
     return content.slice(0, 160);
   };
 
   const generateJsonLd = (post: WordPressPost) => {
     const featuredMedia = post._embedded?.['wp:featuredmedia']?.[0];
     const description = getMetaDescription(post);
+    const headline = decodeEntities(formatArticleTitle(post.title.rendered).content);
     const siteUrl = 'https://creativosespacios.mx';
     const postUrl = getCanonicalUrl(`/blog/${post.slug}`);
 
@@ -88,7 +89,7 @@ const BlogPost: React.FC = () => {
             "@type": "WebPage",
             "@id": postUrl
           },
-          "headline": post.title.rendered,
+          "headline": headline,
           "description": description,
           "image": featuredMedia ? [featuredMedia.source_url] : [],
           "datePublished": post.date,
@@ -120,7 +121,7 @@ const BlogPost: React.FC = () => {
             {
               "@type": "ListItem",
               "position": 3,
-              "name": post.title.rendered,
+              "name": headline,
               "item": postUrl
             }
           ]
@@ -186,15 +187,18 @@ const BlogPost: React.FC = () => {
   }
 
   const featuredMedia = post._embedded?.['wp:featuredmedia']?.[0];
+  const title = formatArticleTitle(post.title.rendered);
   const articleHtml = formatArticleHtml(post.content.rendered);
   const outline = buildArticleOutline(articleHtml, { title: decodeEntities(post.title.rendered) });
+  const bodyHtml = expandArticleBrandHtml(outline.html, post.slug);
+  const outlineItems = outline.items.map(item => ({ ...item, text: expandArticleBrandText(item.text, post.slug) }));
   const postTags = (post._embedded?.['wp:term']?.flat() || []).filter((t) => t.taxonomy === 'post_tag');
   const localOfficeLink = localOfficeLinks.get(post.slug);
 
   return (
     <div className="bg-white pb-24">
       <SEO 
-        title={post.title.rendered}
+        title={title.seo}
         description={getMetaDescription(post)}
         type="article"
         ogImage={featuredMedia?.source_url}
@@ -231,13 +235,10 @@ const BlogPost: React.FC = () => {
             <h1 
               itemProp="headline"
               className="!text-3xl md:!text-5xl lg:!text-6xl text-slate-900 leading-[1.1] tracking-tight mb-8"
-              dangerouslySetInnerHTML={{ __html: post.title.rendered }}
+              dangerouslySetInnerHTML={{ __html: title.content }}
             />
             
             <div className="flex items-center gap-3 py-6 border-y border-slate-100" itemProp="author" itemScope itemType="https://schema.org/Organization">
-              <div className="w-10 h-10 rounded-full bg-slate-900 flex items-center justify-center text-white text-xs font-bold">
-                CE
-              </div>
               <div>
                 <span className="block text-xs text-slate-400 uppercase tracking-widest font-bold">Autor</span>
                 <span className="text-sm font-medium text-slate-900" itemProp="name">
@@ -260,7 +261,7 @@ const BlogPost: React.FC = () => {
               <img 
                 itemProp="image"
                 src={featuredMedia.source_url} 
-                alt={featuredMedia.alt_text || post.title.rendered}
+                alt={featuredMedia.alt_text || decodeEntities(title.content)}
                 className="w-full h-full object-cover"
               />
             </motion.div>
@@ -268,14 +269,14 @@ const BlogPost: React.FC = () => {
         )}
 
         <div className="max-w-6xl mx-auto px-6 lg:px-12 mb-12">
-          <ArticleAiStrip title={decodeEntities(post.title.rendered)} canonicalUrl={getCanonicalUrl(`/blog/${post.slug}`)} />
+          <ArticleAiStrip title={decodeEntities(title.content)} canonicalUrl={getCanonicalUrl(`/blog/${post.slug}`)} />
         </div>
 
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
           <div className="flex flex-col gap-8 xl:grid xl:grid-cols-[minmax(0,48rem)_16rem] xl:justify-center xl:gap-12">
           {outline.showToc && (
             <div className="xl:order-2">
-              <ArticleAside outline={outline.items} showToc={outline.showToc} />
+              <ArticleAside outline={outlineItems} showToc={outline.showToc} />
             </div>
           )}
           <div className="min-w-0 xl:order-1">
@@ -285,7 +286,7 @@ const BlogPost: React.FC = () => {
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="article-body"
-            dangerouslySetInnerHTML={{ __html: outline.html }}
+            dangerouslySetInnerHTML={{ __html: bodyHtml }}
           />
 
           {localOfficeLink && (

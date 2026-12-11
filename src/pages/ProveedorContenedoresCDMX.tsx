@@ -133,7 +133,8 @@ const ProveedorContenedoresCDMX: React.FC = () => {
   return (
     <div className="bg-brand-white min-h-screen">
       <SEO 
-        title="Proveedor de Contenedores en CDMX | Venta y Renta | Creativos Espacios"
+        title="Proveedor de Contenedores en CDMX"
+        fullTitle="Proveedor de Contenedores en CDMX | Venta y Renta | Creativos Espacios"
         description="Venta y renta de contenedores para almacenamiento, obra, inventario, operación y proyectos en Ciudad de México. Encuentra la alternativa adecuada según lo que necesita tu empresa."
         jsonLd={jsonLd}
       />

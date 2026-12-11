@@ -67,5 +67,11 @@
     "name": "OFICINAS MODULARES.pdf — catálogo de Creativos Espacios",
     "status": "reference",
     "description": "Medidas y condiciones generales en págs. 2 y 4–9. Fichas y sketches en págs. 12–23."
+  },
+  {
+    "id": "source:ce-renta-2026-12-02",
+    "type": "document",
+    "name": "Actualización comercial de renta proporcionada por Creativos Espacios (2026-12-02)",
+    "status": "reference"
   }
 ]

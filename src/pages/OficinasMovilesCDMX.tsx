@@ -209,7 +209,7 @@ export default function OficinasMovilesCDMX() {
           />
           <div className="mt-7 max-w-3xl">
             <h3 className="mb-3 text-brand-petroleum">Casetas de oficina con baño y aire acondicionado</h3>
-            <p className="text-slate-700">El catálogo incluye modelos con sanitario o instalación de WC y lavabo, además de minisplit. Revisa en cada ficha el equipamiento y confirma con CE las conexiones de agua, drenaje y electricidad que requiere el sitio.</p>
+            <p className="text-slate-700">Hay modelos con sanitario o instalación de WC y lavabo, además de minisplit. Revisa en cada ficha el equipamiento y confirma las conexiones de agua, drenaje y electricidad que requiere el sitio.</p>
             <Link to={catalogPath} className={`${textLink} mt-3`}>Ver modelos, planos, características y precios de oficinas modulares <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
           </div>
         </div>
@@ -220,7 +220,7 @@ export default function OficinasMovilesCDMX() {
       <section id="usos" className={section}>
         <div className={container}>
           <h2 className="section-title mb-4">Oficinas móviles para obra y construcción en CDMX</h2>
-          <p className="max-w-3xl text-slate-700">Organiza reuniones, documentación y supervisión cerca del frente de trabajo. Si la operación cambia de sitio, CE puede evaluar el traslado y las condiciones de la nueva ubicación.</p>
+          <p className="max-w-3xl text-slate-700">Organiza reuniones, documentación y supervisión cerca del frente de trabajo. Si la operación cambia de sitio, Creativos Espacios puede evaluar el traslado y las condiciones de la nueva ubicación.</p>
           <Link to={supervisionPath} className={`${textLink} mt-3`}>Ver solución para supervisión de obra <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
           <ul className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {applications.map(([name, detail]) => (
@@ -286,7 +286,7 @@ export default function OficinasMovilesCDMX() {
             <div>
               <h2 className="section-title mb-4">Oficinas en contenedores ya realizadas</h2>
               <p className="max-w-3xl text-slate-700">Revisa los casos de Creativos Espacios para ver cómo cambian la distribución, el equipamiento y los accesos según el uso de cada oficina.</p>
-              <Link to={projectsPath} className={`${textLink} mt-3`}>Ver oficinas y espacios modulares realizados por CE <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
+              <Link to={projectsPath} className={`${textLink} mt-3`}>Ver oficinas y espacios modulares realizados por Creativos Espacios <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" /></Link>
             </div>
             <div><Answer topic="multiple" /></div>
             <p className="text-slate-700">Nuestro centro operativo está en {baseLocation}, Ciudad de México. <Link to="/contacto/" className={textLink}>Ver dirección y horario de atención</Link></p>
@@ -331,7 +331,7 @@ export default function OficinasMovilesCDMX() {
       <section className={`${section} bg-brand-petroleum text-white`}>
         <div className={container}>
           <h2 className="mb-4 text-white">¿Dónde necesitas instalar tu oficina?</h2>
-          <p className="mb-6 max-w-2xl text-white/85">Comparte la ubicación, cuántas personas trabajarán ahí, el uso del espacio y el tiempo que lo necesitas. CE revisará el modelo, el equipamiento y la entrega contigo.</p>
+          <p className="mb-6 max-w-2xl text-white/85">Comparte la ubicación, cuántas personas trabajarán ahí, el uso del espacio y el tiempo que lo necesitas. Creativos Espacios revisará el modelo, el equipamiento y la entrega contigo.</p>
           <a {...whatsappProps} href={quoteUrl} className="btn-primary text-brand-petroleum hover:text-white">Cotizar una oficina móvil</a>
         </div>
       </section>

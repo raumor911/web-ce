@@ -19,7 +19,7 @@ const ContenedoresOneTripEscuelasCDMX: React.FC = () => (
         { title: 'Aulas y apoyo', text: 'Puede evaluarse como base para aulas, espacios de apoyo o ampliaciones sujetas al proyecto y acondicionamiento correspondientes.' },
         { title: 'Administración', text: 'Puede utilizarse como punto de partida para módulos administrativos o de atención institucional.' },
         { title: 'Presentación', text: 'Cuando la unidad permanecerá visible para alumnos, personal o visitantes, la condición inicial cobra mayor relevancia.' },
-        { title: 'Venta', text: 'One Trip se ofrece exclusivamente para compra. Si el proyecto requiere renta, CE trabaja con contenedores usados.' }
+        { title: 'Venta', text: 'One Trip se ofrece exclusivamente para compra. Si el proyecto requiere renta, Creativos Espacios trabaja con contenedores usados.' }
       ],
       decisionTitle: 'Qué debe aclararse antes de elegir el formato',
       decisionIntro: 'La elección debe responder al uso educativo real, número de usuarios, sitio y nivel de acondicionamiento previsto.',
@@ -32,14 +32,14 @@ const ContenedoresOneTripEscuelasCDMX: React.FC = () => (
       noxTitle: 'Qué debe saber una institución antes de cotizar',
       noxIntro: 'La principal fuente de incertidumbre es confundir el contenedor base con el espacio educativo terminado. Esta página separa ambos niveles.',
       noxItems: [
-        { label: 'La unidad', text: 'CE puede cotizar 20 FT Standard y 40 FT High Cube en condición One Trip.' },
+        { label: 'La unidad', text: 'Creativos Espacios puede cotizar 20 FT Standard y 40 FT High Cube en condición One Trip.' },
         { label: 'El proyecto', text: 'La adecuación para uso educativo requiere definir alcance, acabados, instalaciones y criterios aplicables al sitio.' },
-        { label: 'La renta', text: 'No existe renta One Trip. La renta de CE se realiza con unidades usadas.' },
+        { label: 'La renta', text: 'No existe renta One Trip. La renta de Creativos Espacios se realiza con unidades usadas.' },
         { label: 'La logística', text: 'Transporte y maniobras dependen de la ubicación y condiciones de acceso del plantel.' }
       ],
       finalEyebrow: 'COTIZACIÓN PARA ESCUELAS',
       finalTitle: '¿Su institución necesita una base One Trip para un nuevo espacio?',
-      finalText: 'Comparta el uso previsto y la ubicación del proyecto. CE podrá orientar el formato y confirmar condiciones de suministro.',
+      finalText: 'Comparta el uso previsto y la ubicación del proyecto. Creativos Espacios podrá orientar el formato y confirmar condiciones de suministro.',
       relatedLinks: [
         { title: '20 FT Standard One Trip', text: 'Formato compacto para funciones de menor huella.', href: '/contenedor-one-trip-20-pies-cdmx/' },
         { title: '40 FT High Cube One Trip', text: 'Mayor volumen y altura interior para proyectos de mayor escala.', href: '/contenedor-one-trip-40-high-cube-cdmx/' },

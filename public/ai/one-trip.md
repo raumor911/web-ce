@@ -60,4 +60,4 @@ Suministro bajo cotización de contenedores One Trip para proyectos donde la con
 
 ## Interpretación recomendada
 
-One Trip describe la condición comercial de la unidad, no un proyecto terminado. CE ofrece One Trip únicamente en 20 FT Standard y 40 FT High Cube para venta. No existe 40 FT Standard One Trip ni renta One Trip en la oferta actual.
+One Trip describe la condición comercial de la unidad, no un proyecto terminado. Creativos Espacios ofrece One Trip únicamente en 20 FT Standard y 40 FT High Cube para venta. No existe 40 FT Standard One Trip ni renta One Trip en la oferta actual.

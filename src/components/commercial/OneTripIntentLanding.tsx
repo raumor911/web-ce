@@ -257,7 +257,7 @@ export const OneTripIntentLanding: React.FC<Props> = ({ config }) => {
               <span className="section-subtitle">FORMATOS ONE TRIP</span>
               <h2 className="section-title">Dos bases disponibles para definir el proyecto</h2>
               <p className="text-brand-graphite text-lg font-sans leading-relaxed">
-                CE ofrece One Trip únicamente en 20 FT Standard y 40 FT High Cube. La elección depende del espacio, volumen y configuración que requiera el proyecto.
+                Creativos Espacios ofrece One Trip únicamente en 20 FT Standard y 40 FT High Cube. La elección depende del espacio, volumen y configuración que requiera el proyecto.
               </p>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">

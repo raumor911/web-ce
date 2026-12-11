@@ -9,7 +9,7 @@ https://creativosespacios.mx/
 ## Soluciones principales
 
 - [Venta de contenedores](/soluciones/venta-renta/): Suministro de contenedores de diferentes tamaños y configuraciones para proyectos que requieren activos permanentes.
-- [Renta de contenedores](/soluciones/venta-renta/): Arrendamiento de unidades modulares para almacenamiento o proyectos temporales, con flexibilidad de plazos.
+- [Renta de contenedores](/soluciones/venta-renta/): Arrendamiento de contenedores usados de 20 y 40 pies para almacenamiento o proyectos temporales, con precios mensuales en MXN más IVA. Se puede rentar por 15 días o menos; el pago se calcula por meses completos y cada fracción cuenta como un mes.
 - [Oficinas móviles y oficinas modulares](/soluciones/oficinas/): Oficinas acondicionadas sobre contenedores marítimos de 20 y 40 pies para obra, logística, industria y proyectos temporales. Creativos Espacios atiende solicitudes de venta y renta; condiciones, disponibilidad, acondicionamiento final y logística se confirman al cotizar.
 - [Proyectos modulares](/proyectos/): Soluciones a la medida que integran múltiples módulos o especificaciones especiales según los requerimientos técnicos del cliente.
 
@@ -53,6 +53,15 @@ El contenedor base es la unidad que se acondiciona. Una oficina terminada incorp
 - [Proyectos corporativos a medida](/contenedores-one-trip-para-proyectos-corporativos-cdmx/): integran varios módulos o distribuciones especiales y requieren evaluación propia.
 
 Precio de catálogo de referencia con IVA incluido. Vigencia, alcance final y logística se confirman en la cotización.
+
+## Renta de contenedores
+
+- Contenedor marítimo 20 FT Standard: MXN 4500 por mes, más IVA
+- Contenedor marítimo 40 FT Standard: MXN 5000 por mes, más IVA
+- Contenedor marítimo 40 FT High Cube: MXN 5500 por mes, más IVA
+
+Se puede rentar por 15 días o menos. El pago se calcula por meses completos y cada fracción cuenta como un mes: 15 días se cobran como un mes y 45 días como dos meses.
+Los precios de venta se expresan en USD.
 
 ## Contenedores One Trip
 

@@ -1,8 +1,8 @@
 {
   "name": "Creativos Espacios Knowledge Graph",
   "version": "2.1.0",
-  "knowledgeFingerprint": "ec2597d646a49cd104c1e87b0885d57fdf53953f374043e81035683b5cc037f5",
-  "generatedAt": "2026-11-30T23:48:51.962Z",
+  "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b",
+  "generatedAt": "2026-12-04T23:50:07.047Z",
   "nodes": [
     {
       "id": "org:creativos-espacios",
@@ -185,7 +185,7 @@
       "type": "Service",
       "name": "Renta de contenedores",
       "category": "Infraestructura modular",
-      "description": "Arrendamiento de unidades modulares para almacenamiento o proyectos temporales, con flexibilidad de plazos.",
+      "description": "Arrendamiento de contenedores usados de 20 y 40 pies para almacenamiento o proyectos temporales, con precios mensuales en MXN más IVA. Se puede rentar por 15 días o menos; el pago se calcula por meses completos y cada fracción cuenta como un mes.",
       "transactionType": "rental",
       "canonicalPath": "/soluciones/venta-renta/",
       "availability": "subject-to-confirmation",
@@ -212,6 +212,13 @@
         "coverage:national-mx",
         "coverage:zmvm",
         "coverage:edomex"
+      ],
+      "claimIds": [
+        "claim:container-rental-prices",
+        "claim:container-rental-billing"
+      ],
+      "sourceIds": [
+        "source:ce-renta-2026-12-02"
       ]
     },
     {
@@ -2717,11 +2724,23 @@
       "status": "published"
     },
     {
+      "id": "faq:renta-precio",
+      "type": "FAQ",
+      "name": "¿Cuánto cuesta rentar un contenedor?",
+      "question": "¿Cuánto cuesta rentar un contenedor?",
+      "answer": "La renta mensual de contenedores usados, en pesos mexicanos y más IVA, es: 20 FT DC (Standard), $4,500 MXN; 40 FT DC (Standard), $5,000 MXN; y 40 FT High Cube, $5,500 MXN. Se puede rentar por 15 días o menos. El pago se calcula por meses completos y cada fracción cuenta como un mes: 15 días se cobran como un mes y 45 días como dos meses. El transporte y las maniobras se cotizan por separado.",
+      "category": "container-rental",
+      "serviceIds": [
+        "service:container-rental"
+      ],
+      "status": "published"
+    },
+    {
       "id": "faq:renta-time",
       "type": "FAQ",
       "name": "¿Por cuánto tiempo puedo rentar un contenedor?",
       "question": "¿Por cuánto tiempo puedo rentar un contenedor?",
-      "answer": "La duración de la renta es flexible y se adapta a la etapa o periodo operativo de tu proyecto. Evaluamos cada caso para ofrecerte una solución que cubra tu necesidad temporal de almacenamiento.",
+      "answer": "Puedes rentarlo por el periodo que requiera tu proyecto, incluso 15 días o menos. El pago se calcula por meses completos y cada fracción cuenta como un mes: por ejemplo, 15 días se cobran como un mes y 45 días como dos meses. La disponibilidad se confirma al cotizar.",
       "category": "container-rental",
       "serviceIds": [
         "service:container-rental"
@@ -2733,7 +2752,7 @@
       "type": "FAQ",
       "name": "¿Qué tamaño puedo rentar?",
       "question": "¿Qué tamaño puedo rentar?",
-      "answer": "Contamos con unidades de 20 y 40 pies disponibles para renta. La elección depende del volumen de materiales o inventario que necesites resguardar y del espacio disponible en tu ubicación.",
+      "answer": "Rentamos contenedores de 20 y 40 pies según el stock disponible, que se muestra en cada opción con su fecha de actualización. La elección depende del volumen de materiales o inventario que necesites resguardar y del espacio disponible en tu ubicación.",
       "category": "container-rental",
       "serviceIds": [
         "service:container-rental"
@@ -3302,8 +3321,8 @@
     {
       "id": "faq:one-trip-corporate-format",
       "type": "FAQ",
-      "name": "¿Qué formato One Trip ofrece CE para proyectos corporativos?",
-      "question": "¿Qué formato One Trip ofrece CE para proyectos corporativos?",
+      "name": "¿Qué formato One Trip ofrece Creativos Espacios para proyectos corporativos?",
+      "question": "¿Qué formato One Trip ofrece Creativos Espacios para proyectos corporativos?",
       "answer": "Creativos Espacios ofrece 20 FT Standard y 40 FT High Cube One Trip para venta. La selección depende del espacio, capacidad y configuración prevista.",
       "category": "one-trip-corporate",
       "serviceIds": [
@@ -3586,7 +3605,7 @@
       "type": "FAQ",
       "name": "¿Qué aislamiento térmico tienen las oficinas móviles?",
       "question": "¿Qué aislamiento térmico tienen las oficinas móviles?",
-      "answer": "El catálogo de Creativos Espacios describe aislamiento térmico en el techo. Para elegir una oficina, revisa con el equipo qué partes del módulo llevarán aislamiento y qué climatización corresponde al uso. El material, espesor, desempeño y alcance en muros, techo y piso se especifican para cada cotización.",
+      "answer": "Para elegir una oficina, revisa con el equipo qué partes del módulo llevarán aislamiento y qué climatización corresponde al uso. El material, espesor, desempeño y alcance en muros, techo y piso se especifican para cada cotización.",
       "category": "oficina-movil-geo",
       "serviceIds": [
         "service:relocatable-offices"
@@ -3603,7 +3622,7 @@
       "type": "FAQ",
       "name": "¿Cuánto tarda la entrega de una oficina móvil en CDMX?",
       "question": "¿Cuánto tarda la entrega de una oficina móvil en CDMX?",
-      "answer": "El plazo depende de la disponibilidad de la unidad, el nivel de acondicionamiento, la ubicación y la maniobra de descarga. Creativos Espacios revisa esos factores con el cliente para confirmar la fecha de entrega y las condiciones de transporte, posicionamiento y preparación del terreno de cada proyecto.",
+      "answer": "El plazo depende de la disponibilidad de la unidad, el nivel de acondicionamiento, la ubicación y la maniobra de descarga.",
       "category": "oficina-movil-geo",
       "serviceIds": [
         "service:relocatable-offices"
@@ -3671,7 +3690,7 @@
       "type": "FAQ",
       "name": "¿Cuánto cuesta adaptar un contenedor como oficina?",
       "question": "¿Cuánto cuesta adaptar un contenedor como oficina?",
-      "answer": "Para calcular el costo de adaptación se revisan el tamaño y condición de la unidad base, los acabados, el aislamiento, las instalaciones, la climatización y la distribución. El acondicionamiento y la logística forman parte de la evaluación. Indica el uso, la ubicación y el equipamiento para que CE cotice el alcance completo.",
+      "answer": "Para calcular el costo de adaptación se revisan el tamaño y condición de la unidad base, los acabados, el aislamiento, las instalaciones, la climatización y la distribución. El acondicionamiento y la logística forman parte de la evaluación. Indica el uso, la ubicación y el equipamiento para que Creativos Espacios cotice el alcance completo.",
       "category": "oficina-movil-geo",
       "serviceIds": [
         "service:relocatable-offices"
@@ -3844,6 +3863,34 @@
       "reviewAfter": "2027-02-28"
     },
     {
+      "id": "claim:container-rental-prices",
+      "type": "Claim",
+      "name": "Precios de renta mensual, más IVA: 20 FT DC (Standard), $4,500 MXN; 40 FT DC (Standard), $5,000 MXN; y 40 FT High Cube, $5,500 MXN.",
+      "subjectId": "service:container-rental",
+      "statement": "Precios de renta mensual, más IVA: 20 FT DC (Standard), $4,500 MXN; 40 FT DC (Standard), $5,000 MXN; y 40 FT High Cube, $5,500 MXN.",
+      "status": "verified",
+      "visibility": "public",
+      "volatility": "periodic",
+      "sourceIds": [
+        "source:ce-renta-2026-12-02"
+      ],
+      "verifiedAt": "2026-12-02"
+    },
+    {
+      "id": "claim:container-rental-billing",
+      "type": "Claim",
+      "name": "Se puede rentar por 15 días o menos. El pago se calcula por meses completos y cada fracción cuenta como un mes: 15 días se cobran como un mes y 45 días como dos meses.",
+      "subjectId": "service:container-rental",
+      "statement": "Se puede rentar por 15 días o menos. El pago se calcula por meses completos y cada fracción cuenta como un mes: 15 días se cobran como un mes y 45 días como dos meses.",
+      "status": "verified",
+      "visibility": "public",
+      "volatility": "periodic",
+      "sourceIds": [
+        "source:ce-renta-2026-12-02"
+      ],
+      "verifiedAt": "2026-12-02"
+    },
+    {
       "id": "source:homepage",
       "type": "webpage",
       "name": "Creativos Espacios - Homepage",
@@ -3907,13 +3954,20 @@
       "description": "Medidas y condiciones generales en págs. 2 y 4–9. Fichas y sketches en págs. 12–23."
     },
     {
+      "id": "source:ce-renta-2026-12-02",
+      "type": "document",
+      "name": "Actualización comercial de renta proporcionada por Creativos Espacios (2026-12-02)",
+      "status": "reference"
+    },
+    {
       "id": "commercial:sales",
       "type": "CommercialPolicy",
       "name": "Venta de Equipos",
       "description": "Venta de contenedores y oficinas modulares como activos permanentes.",
       "rules": [
         "Sujeto a disponibilidad de inventario.",
-        "Venta aplicable a unidades estándar y proyectos a la medida."
+        "Venta aplicable a unidades estándar y proyectos a la medida.",
+        "Precios de venta de contenedores usados en dólares estadounidenses (USD), sin IVA ni logística."
       ],
       "originType": "derived",
       "sourceIds": [
@@ -3927,12 +3981,17 @@
       "description": "Arrendamiento temporal de contenedores y oficinas.",
       "rules": [
         "Sujeto a disponibilidad de inventario.",
-        "Ideal para proyectos temporales o almacenamiento estacional."
+        "Ideal para proyectos temporales o almacenamiento estacional.",
+        "La renta se realiza con contenedores usados.",
+        "Precios de renta en pesos mexicanos (MXN) por mes, más IVA.",
+        "Se puede rentar por 15 días o menos. El pago se calcula por meses completos y cada fracción cuenta como un mes: 15 días se cobran como un mes y 45 días como dos meses."
       ],
-      "originType": "derived",
+      "originType": "explicit",
       "sourceIds": [
-        "source:solutions-renta"
-      ]
+        "source:solutions-renta",
+        "source:ce-renta-2026-12-02"
+      ],
+      "billingNote": "Se puede rentar por 15 días o menos. El pago se calcula por meses completos y cada fracción cuenta como un mes: 15 días se cobran como un mes y 45 días como dos meses."
     },
     {
       "id": "commercial:logistics",
@@ -4664,6 +4723,7 @@
       "amount": 2600,
       "priceType": "current",
       "unit": "unit",
+      "taxIncluded": false,
       "effectiveFrom": "2026-10-09",
       "effectiveTo": null,
       "lastReviewedAt": "2026-10-09",
@@ -4680,6 +4740,7 @@
       "amount": 3100,
       "priceType": "current",
       "unit": "unit",
+      "taxIncluded": false,
       "effectiveFrom": "2026-10-09",
       "effectiveTo": null,
       "lastReviewedAt": "2026-10-09",
@@ -4696,9 +4757,64 @@
       "amount": 3600,
       "priceType": "current",
       "unit": "unit",
+      "taxIncluded": false,
       "effectiveFrom": "2026-10-09",
       "effectiveTo": null,
       "lastReviewedAt": "2026-10-09",
+      "status": "active"
+    },
+    {
+      "id": "price:container-20ft-used-rental",
+      "type": "Price",
+      "name": "price:container-20ft-used-rental",
+      "productId": "product:container-20ft",
+      "serviceId": "service:container-rental",
+      "condition": "used",
+      "currency": "MXN",
+      "amount": 4500,
+      "priceType": "current",
+      "unit": "month",
+      "taxIncluded": false,
+      "minimumBillingUnits": 1,
+      "effectiveFrom": "2026-12-02",
+      "effectiveTo": null,
+      "lastReviewedAt": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "price:container-40ft-used-rental",
+      "type": "Price",
+      "name": "price:container-40ft-used-rental",
+      "productId": "product:container-40ft",
+      "serviceId": "service:container-rental",
+      "condition": "used",
+      "currency": "MXN",
+      "amount": 5000,
+      "priceType": "current",
+      "unit": "month",
+      "taxIncluded": false,
+      "minimumBillingUnits": 1,
+      "effectiveFrom": "2026-12-02",
+      "effectiveTo": null,
+      "lastReviewedAt": "2026-12-02",
+      "status": "active"
+    },
+    {
+      "id": "price:container-40hc-used-rental",
+      "type": "Price",
+      "name": "price:container-40hc-used-rental",
+      "productId": "product:container-40hc",
+      "serviceId": "service:container-rental",
+      "condition": "used",
+      "currency": "MXN",
+      "amount": 5500,
+      "priceType": "current",
+      "unit": "month",
+      "taxIncluded": false,
+      "minimumBillingUnits": 1,
+      "effectiveFrom": "2026-12-02",
+      "effectiveTo": null,
+      "lastReviewedAt": "2026-12-02",
       "status": "active"
     }
   ],
@@ -6864,6 +6980,11 @@
       "relation": "about"
     },
     {
+      "source": "faq:renta-precio",
+      "target": "service:container-rental",
+      "relation": "about"
+    },
+    {
       "source": "faq:renta-time",
       "target": "service:container-rental",
       "relation": "about"
@@ -7296,6 +7417,26 @@
     {
       "source": "claim:office-coverage",
       "target": "source:contact",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "claim:container-rental-prices",
+      "target": "service:container-rental",
+      "relation": "about"
+    },
+    {
+      "source": "claim:container-rental-prices",
+      "target": "source:ce-renta-2026-12-02",
+      "relation": "supportedBy"
+    },
+    {
+      "source": "claim:container-rental-billing",
+      "target": "service:container-rental",
+      "relation": "about"
+    },
+    {
+      "source": "claim:container-rental-billing",
+      "target": "source:ce-renta-2026-12-02",
       "relation": "supportedBy"
     },
     {
@@ -8121,6 +8262,36 @@
     {
       "source": "price:container-40hc-used-sale",
       "target": "service:container-sale",
+      "relation": "appliesToService"
+    },
+    {
+      "source": "price:container-20ft-used-rental",
+      "target": "product:container-20ft",
+      "relation": "appliesToProduct"
+    },
+    {
+      "source": "price:container-20ft-used-rental",
+      "target": "service:container-rental",
+      "relation": "appliesToService"
+    },
+    {
+      "source": "price:container-40ft-used-rental",
+      "target": "product:container-40ft",
+      "relation": "appliesToProduct"
+    },
+    {
+      "source": "price:container-40ft-used-rental",
+      "target": "service:container-rental",
+      "relation": "appliesToService"
+    },
+    {
+      "source": "price:container-40hc-used-rental",
+      "target": "product:container-40hc",
+      "relation": "appliesToProduct"
+    },
+    {
+      "source": "price:container-40hc-used-rental",
+      "target": "service:container-rental",
       "relation": "appliesToService"
     }
   ]

@@ -5,6 +5,8 @@ import { motion } from 'framer-motion';
 import { SEO } from '../components/SEO';
 import { ArrowRight, Calendar } from 'lucide-react';
 import { getPosts, getTags, WordPressPost, WordPressTag } from '../services/wordpress';
+import { expandArticleBrandHtml, formatArticleTitle } from '../lib/formatArticle';
+import { decodeEntities } from '../lib/articleContext.mjs';
 
 const PAGE_SIZE = 12;
 const PRIMARY_TAGS = 8;
@@ -294,7 +296,7 @@ const Blog: React.FC = () => {
                     {post._embedded?.['wp:featuredmedia']?.[0]?.source_url ? (
                       <img 
                         src={post._embedded['wp:featuredmedia'][0].source_url} 
-                        alt={post._embedded['wp:featuredmedia'][0].alt_text || post.title.rendered}
+                        alt={post._embedded['wp:featuredmedia'][0].alt_text || decodeEntities(formatArticleTitle(post.title.rendered).content)}
                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                     ) : (
@@ -314,12 +316,12 @@ const Blog: React.FC = () => {
 
                   <h2 
                     className="text-2xl font-serif text-slate-900 mb-4 group-hover:text-orange-500 transition-colors leading-tight"
-                    dangerouslySetInnerHTML={{ __html: post.title.rendered }}
+                    dangerouslySetInnerHTML={{ __html: formatArticleTitle(post.title.rendered).content }}
                   />
 
                   <div 
                     className="text-slate-600 text-sm leading-relaxed mb-6 line-clamp-3 text-justify"
-                    dangerouslySetInnerHTML={{ __html: post.excerpt.rendered }}
+                    dangerouslySetInnerHTML={{ __html: expandArticleBrandHtml(post.excerpt.rendered, post.slug) }}
                   />
 
                   <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-900 group-hover:text-orange-500 transition-colors">

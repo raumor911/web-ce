@@ -22,6 +22,16 @@ const RentaContenedoresCDMX: React.FC = () => {
     condition: 'used' 
   });
 
+  // El "desde" solo considera tamaños con stock, para no anunciar un precio que hoy no se puede rentar.
+  const lowestPrice = rentalOffers
+    .filter(offer => offer.inventory?.stockStatus !== 'out_of_stock')
+    .flatMap(offer => (offer.price ? [offer.price.amount] : []))
+    .sort((a, b) => a - b)[0];
+  const fromPrice = lowestPrice ? `$${lowestPrice.toLocaleString('en-US')}` : '';
+  const seoTitle = `Renta de contenedores en CDMX${fromPrice ? ` desde ${fromPrice} + IVA al mes` : ''}`;
+  const seoDescription = `Renta de contenedores marítimos de 20 y 40 pies en CDMX${fromPrice ? ` desde ${fromPrice} MXN al mes más IVA` : ''}. Patio en Iztapalapa. Consulta stock y cotiza.`;
+  const meters = (mm: number) => `${(mm / 1000).toFixed(2)} m`;
+
   const [selectedOffer, setSelectedOffer] = useState<PublicContainerOffer | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
@@ -43,9 +53,9 @@ const RentaContenedoresCDMX: React.FC = () => {
         "@type": "WebPage",
         "@id": webpageId,
         "url": pageUrl,
-        "name": `Renta de contenedores en ${location?.name || 'CDMX'} | Creativos Espacios`,
+        "name": seoTitle,
         "isPartOf": { "@id": WEBSITE_ID },
-        "description": `Renta contenedores para almacenamiento, obra y necesidades temporales en ${location?.name || 'Ciudad de México'}. Soluciones de 20 y 40 pies según el alcance del proyecto.`
+        "description": seoDescription
       },
       {
         "@type": "BreadcrumbList",
@@ -85,8 +95,9 @@ const RentaContenedoresCDMX: React.FC = () => {
   return (
     <div className="bg-brand-white min-h-screen">
       <SEO 
-        title={`Renta de contenedores en ${location?.name || 'CDMX'}`}
-        description={`Renta contenedores para almacenamiento, obra y necesidades temporales en ${location?.name || 'Ciudad de México'}. Soluciones de 20 y 40 pies según el alcance del proyecto.`}
+        title={seoTitle}
+        fullTitle={seoTitle}
+        description={seoDescription}
         jsonLd={jsonLd}
       />
       
@@ -115,7 +126,7 @@ const RentaContenedoresCDMX: React.FC = () => {
             ALMACENAMIENTO TEMPORAL EN {location?.name.toUpperCase() || 'CDMX'}
           </motion.span>
           <motion.h1 variants={heroMotion.title} className="mb-8 leading-tight text-white max-w-4xl">
-            Renta contenedores en {location?.name || 'CDMX'}
+            Renta de contenedores marítimos en CDMX
           </motion.h1>
           <motion.p variants={heroMotion.body} className="mb-10 max-w-2xl text-lg leading-relaxed text-white md:text-xl font-sans">
             Obtén espacio adicional para materiales, inventario, herramientas o proyectos sin convertir una necesidad temporal en infraestructura permanente.
@@ -169,7 +180,10 @@ const RentaContenedoresCDMX: React.FC = () => {
           <div className="mb-16 md:mb-24 text-center max-w-3xl mx-auto">
             <h2 className="text-3xl md:text-5xl font-serif text-brand-petroleum mb-6">Opciones de Renta</h2>
             <p className="text-brand-graphite text-lg font-sans">
-              Contenedores estándar de 20 y 40 pies disponibles para alquiler mensual o por proyecto.
+              Contenedores usados de 20 y 40 pies con precio mensual en pesos mexicanos (MXN), más IVA.
+            </p>
+            <p className="mt-4 border-l-4 border-brand-orange bg-white px-5 py-4 text-left text-base font-sans text-brand-petroleum">
+              {SemanticSelectors.getRentalBillingNote()}
             </p>
           </div>
           
@@ -209,6 +223,44 @@ const RentaContenedoresCDMX: React.FC = () => {
               </button>
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* MEDIDAS INTERIORES Y PUERTA */}
+      <section className="py-20 md:py-28 container mx-auto px-6 lg:px-12">
+        <div className="mb-10 max-w-3xl">
+          <h2 className="text-3xl md:text-4xl font-serif text-brand-petroleum mb-4">Medidas de los contenedores en renta</h2>
+          <p className="text-brand-graphite font-sans leading-relaxed">
+            Compara el espacio interior y la abertura de puerta para confirmar que tu mercancía o equipo entra. Son medidas de referencia y pueden variar según fabricante y unidad.
+          </p>
+        </div>
+        <div className="overflow-x-auto border border-brand-gray bg-white" tabIndex={0} role="region" aria-label="Tabla de medidas de contenedores en renta">
+          <table className="w-full min-w-[640px] text-left text-sm font-sans text-brand-graphite">
+            <thead className="bg-brand-petroleum text-white">
+              <tr>
+                {['Contenedor', 'Exterior (largo × ancho × alto)', 'Interior (largo × ancho × alto)', 'Puerta (ancho × alto)'].map(label => (
+                  <th key={label} scope="col" className="px-5 py-4 font-bold">{label}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rentalOffers.map(({ product }) => (
+                <tr key={product.id} className="border-t border-brand-gray">
+                  <th scope="row" className="px-5 py-4 font-bold text-brand-petroleum">{product.name}</th>
+                  {[product.externalDimensions, product.referenceInternalDimensions].map((size, index) => (
+                    <td key={index} className="px-5 py-4 whitespace-nowrap">
+                      {size ? `${meters(size.lengthMm)} × ${meters(size.widthMm)} × ${meters(size.heightMm)}` : 'Por confirmar'}
+                    </td>
+                  ))}
+                  <td className="px-5 py-4 whitespace-nowrap">
+                    {product.referenceDoorOpening
+                      ? `${meters(product.referenceDoorOpening.widthMm)} × ${meters(product.referenceDoorOpening.heightMm)}`
+                      : 'Por confirmar'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 

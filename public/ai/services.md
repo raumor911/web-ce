@@ -9,7 +9,7 @@ Suministro de contenedores de diferentes tamaños y configuraciones para proyect
 - **Contenedor marítimo 40 FT High Cube** (40 ft × 8 ft × 9 ft 6 in): Configuración de 40 pies con mayor altura (High Cube) que aporta capacidad vertical adicional para proyectos de almacenamiento y acondicionamiento.
 
 ## Renta de contenedores
-Arrendamiento de unidades modulares para almacenamiento o proyectos temporales, con flexibilidad de plazos.
+Arrendamiento de contenedores usados de 20 y 40 pies para almacenamiento o proyectos temporales, con precios mensuales en MXN más IVA. Se puede rentar por 15 días o menos; el pago se calcula por meses completos y cada fracción cuenta como un mes.
 
 ### Unidades estándar
 - **Contenedor marítimo 20 FT Standard** (20 ft × 8 ft × 8 ft 6 in): Solución para almacenamiento temporal, logística, operaciones y proyectos que requieren incorporar capacidad sin construir desde cero.

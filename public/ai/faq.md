@@ -129,11 +129,14 @@ Sí, podemos transformar contenedores en oficinas, talleres o áreas operativas 
 ## ¿La entrega está incluida?
 El transporte, las maniobras y las condiciones de entrega dependen de la complejidad de cada proyecto y la ubicación exacta. Realizamos una evaluación para preparar una propuesta que incluya la logística necesaria hasta tu sitio en CDMX o zona metropolitana.
 
+## ¿Cuánto cuesta rentar un contenedor?
+La renta mensual de contenedores usados, en pesos mexicanos y más IVA, es: 20 FT DC (Standard), $4,500 MXN; 40 FT DC (Standard), $5,000 MXN; y 40 FT High Cube, $5,500 MXN. Se puede rentar por 15 días o menos. El pago se calcula por meses completos y cada fracción cuenta como un mes: 15 días se cobran como un mes y 45 días como dos meses. El transporte y las maniobras se cotizan por separado.
+
 ## ¿Por cuánto tiempo puedo rentar un contenedor?
-La duración de la renta es flexible y se adapta a la etapa o periodo operativo de tu proyecto. Evaluamos cada caso para ofrecerte una solución que cubra tu necesidad temporal de almacenamiento.
+Puedes rentarlo por el periodo que requiera tu proyecto, incluso 15 días o menos. El pago se calcula por meses completos y cada fracción cuenta como un mes: por ejemplo, 15 días se cobran como un mes y 45 días como dos meses. La disponibilidad se confirma al cotizar.
 
 ## ¿Qué tamaño puedo rentar?
-Contamos con unidades de 20 y 40 pies disponibles para renta. La elección depende del volumen de materiales o inventario que necesites resguardar y del espacio disponible en tu ubicación.
+Rentamos contenedores de 20 y 40 pies según el stock disponible, que se muestra en cada opción con su fecha de actualización. La elección depende del volumen de materiales o inventario que necesites resguardar y del espacio disponible en tu ubicación.
 
 ## ¿Puedo utilizarlo como bodega temporal?
 Sí, es una de las aplicaciones principales para resguardo seguro de activos en sitios sin infraestructura permanente.
@@ -276,7 +279,7 @@ No. Creativos Espacios comercializa One Trip únicamente para venta. Para necesi
 ## ¿Para qué proyectos corporativos puede evaluarse un One Trip?
 Puede evaluarse como base para oficinas, recepciones, showrooms, centros de ventas, módulos de atención y otros espacios visibles donde la condición inicial de la unidad tenga relevancia.
 
-## ¿Qué formato One Trip ofrece CE para proyectos corporativos?
+## ¿Qué formato One Trip ofrece Creativos Espacios para proyectos corporativos?
 Creativos Espacios ofrece 20 FT Standard y 40 FT High Cube One Trip para venta. La selección depende del espacio, capacidad y configuración prevista.
 
 ## ¿One Trip incluye pintura, branding o acabados corporativos?
@@ -331,10 +334,10 @@ Creativos Espacios atiende solicitudes de renta de oficinas en contenedores mar�
 Un contenedor de almacenamiento sirve para resguardar materiales, herramientas o inventario. Una oficina móvil parte de una unidad base que se acondiciona para trabajar. La distribución y el alcance pueden incorporar iluminación, contactos, ventanas, puertas, climatización, divisiones y, cuando el modelo lo contempla, servicios hidrosanitarios.
 
 ## ¿Qué aislamiento térmico tienen las oficinas móviles?
-El catálogo de Creativos Espacios describe aislamiento térmico en el techo. Para elegir una oficina, revisa con el equipo qué partes del módulo llevarán aislamiento y qué climatización corresponde al uso. El material, espesor, desempeño y alcance en muros, techo y piso se especifican para cada cotización.
+Para elegir una oficina, revisa con el equipo qué partes del módulo llevarán aislamiento y qué climatización corresponde al uso. El material, espesor, desempeño y alcance en muros, techo y piso se especifican para cada cotización.
 
 ## ¿Cuánto tarda la entrega de una oficina móvil en CDMX?
-El plazo depende de la disponibilidad de la unidad, el nivel de acondicionamiento, la ubicación y la maniobra de descarga. Creativos Espacios revisa esos factores con el cliente para confirmar la fecha de entrega y las condiciones de transporte, posicionamiento y preparación del terreno de cada proyecto.
+El plazo depende de la disponibilidad de la unidad, el nivel de acondicionamiento, la ubicación y la maniobra de descarga.
 
 ## ¿Qué preparación requiere el terreno?
 Revisa que la superficie de apoyo esté nivelada y compactada, e identifica el acceso de transporte y el espacio de descarga. Antes de confirmar la maniobra, comparte la ubicación y fotografías de los obstáculos. Según la oficina elegida, se revisan también la acometida eléctrica y las conexiones de agua y drenaje.
@@ -346,5 +349,5 @@ Una configuración multi-contenedor puede ampliar la superficie o dar cabida a u
 La inversión depende de la modalidad, el modelo, el tiempo de uso y el alcance de acondicionamiento. También cuentan el transporte, la descarga y las condiciones de instalación. El catálogo detallado muestra precios de referencia con IVA incluido. La cotización confirma el precio y los servicios incluidos para tu proyecto.
 
 ## ¿Cuánto cuesta adaptar un contenedor como oficina?
-Para calcular el costo de adaptación se revisan el tamaño y condición de la unidad base, los acabados, el aislamiento, las instalaciones, la climatización y la distribución. El acondicionamiento y la logística forman parte de la evaluación. Indica el uso, la ubicación y el equipamiento para que CE cotice el alcance completo.
+Para calcular el costo de adaptación se revisan el tamaño y condición de la unidad base, los acabados, el aislamiento, las instalaciones, la climatización y la distribución. El acondicionamiento y la logística forman parte de la evaluación. Indica el uso, la ubicación y el equipamiento para que Creativos Espacios cotice el alcance completo.
 

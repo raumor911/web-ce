@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { Navbar } from './Navbar';
-import logoCreativosEspacios from '../assets/images/logo-creativos-espacios.png';
 import { Helmet } from 'react-helmet-async';
 import { Facebook, Instagram, Linkedin, MapPin as GoogleIcon } from 'lucide-react';
 import { SemanticSelectors } from '../semantic/selectors';
@@ -14,7 +13,7 @@ export const Layout: React.FC = () => {
   const org = SemanticSelectors.getOrganization();
   const { pathname } = useLocation();
   const isLocalOfficeLanding = getCanonicalPath(pathname) === '/oficinas-moviles-cdmx/';
-  const logoSrc = isLocalOfficeLanding ? '/images/oficinas-modulares/logo-ce-440.webp' : logoCreativosEspacios;
+  const logoSrc = '/images/oficinas-modulares/logo-ce-440.webp';
   const footerHeadingColor = isLocalOfficeLanding ? 'text-orange-800' : 'text-brand-orange';
   const footerMutedColor = isLocalOfficeLanding ? 'text-brand-graphite' : 'text-brand-graphite/40';
   useScrollReveal(pathname);
@@ -112,8 +111,10 @@ export const Layout: React.FC = () => {
       <Navbar showFloatingWhatsApp={!isLocalOfficeLanding} logoSrc={logoSrc} />
       <main className="flex-grow overflow-x-clip">
         <div key={pathname} className={isLocalOfficeLanding ? undefined : 'page-enter'}>
-          <Outlet />
-          <AutoProjectsBridge pathname={pathname} />
+          <Suspense fallback={<div className="min-h-screen" />}>
+            <Outlet />
+            <AutoProjectsBridge pathname={pathname} />
+          </Suspense>
         </div>
       </main>
       <footer className="bg-brand-gray/20 text-brand-graphite py-20 md:py-24 border-t border-brand-gray">
@@ -161,6 +162,11 @@ export const Layout: React.FC = () => {
                 </Link>
               </li>
               <li>
+                <Link to="/renta-contenedores-cdmx/" className="hover:text-brand-orange transition-colors">
+                  Renta de contenedores en CDMX
+                </Link>
+              </li>
+              <li>
                 <Link to="/soluciones/oficinas/" className="hover:text-brand-orange transition-colors">
                   Oficinas Reubicables
                 </Link>
@@ -168,6 +174,11 @@ export const Layout: React.FC = () => {
               <li>
                 <Link to="/proyectos/" className="hover:text-brand-orange transition-colors">
                   Proyectos
+                </Link>
+              </li>
+              <li>
+                <Link to="/nosotros/" className="hover:text-brand-orange transition-colors">
+                  Sobre nosotros
                 </Link>
               </li>
               <li>
@@ -185,6 +196,7 @@ export const Layout: React.FC = () => {
             <p className="mt-2 text-brand-graphite text-sm md:text-base leading-relaxed font-sans">
               {org.contact.telephone}
             </p>
+            <address className="not-italic">
             <a
               href="https://google.com/maps/place/Creativos+Espacios+%7C+Venta,+renta+y+adaptaci%C3%B3n+de+contenedores+mar%C3%ADtimos/data=!4m2!3m1!1s0x0:0xcf94e14da72b42e9?sa=X&ved=1t:2428&ictx=111"
               target="_blank"
@@ -193,6 +205,7 @@ export const Layout: React.FC = () => {
             >
               {org.contact.address.formattedAddress}
             </a>
+            </address>
           </div>
         </div>
         <div className="max-w-7xl mx-auto px-6 lg:px-12 mt-16 md:mt-24 pt-8 md:pt-10 border-t border-brand-gray flex flex-col md:flex-row justify-between items-center gap-6">

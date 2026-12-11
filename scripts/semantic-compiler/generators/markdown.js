@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { priceTaxLabel, priceUnitLabel, rentalBillingNote } from './prices.js';
 import { canonicalPath, canonicalUrl, CANONICAL_ORIGIN } from '../../../src/lib/canonicalUrl.mjs';
 import { contactLines } from './contact.js';
 import { OFFICE_PRICE_NOTE } from '../../../src/lib/officeCatalog.mjs';
@@ -193,7 +194,7 @@ export function generateMarkdown(knowledge, outDir) {
     });
 
     oneTrip += `## Interpretación recomendada\n\n`;
-    oneTrip += `One Trip describe la condición comercial de la unidad, no un proyecto terminado. CE ofrece One Trip únicamente en 20 FT Standard y 40 FT High Cube para venta. No existe 40 FT Standard One Trip ni renta One Trip en la oferta actual.\n`;
+    oneTrip += `One Trip describe la condición comercial de la unidad, no un proyecto terminado. Creativos Espacios ofrece One Trip únicamente en 20 FT Standard y 40 FT High Cube para venta. No existe 40 FT Standard One Trip ni renta One Trip en la oferta actual.\n`;
 
     fs.writeFileSync(path.join(aiDir, 'one-trip.md'), oneTrip);
   }
@@ -201,15 +202,16 @@ export function generateMarkdown(knowledge, outDir) {
   // pricebook.md
   if (knowledge.pricebook && knowledge.pricebook.length > 0) {
     let pricesMd = `# Guía de Precios Comerciales (Referencia)\n\n`;
-    pricesMd += `| Producto | Condición | Servicio | Precio | Moneda | Vigencia |\n`;
-    pricesMd += `| :--- | :--- | :--- | :--- | :--- | :--- |\n`;
+    pricesMd += `| Producto | Condición | Servicio | Precio | Moneda | Unidad | IVA | Vigencia |\n`;
+    pricesMd += `| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n`;
     
     knowledge.pricebook.filter(p => p.status === 'active').forEach(p => {
       const product = knowledge.products.find(pr => pr.id === p.productId);
       const service = knowledge.services.find(s => s.id === p.serviceId);
-      pricesMd += `| ${product?.name || p.productId} | ${p.condition} | ${service?.name || p.serviceId} | ${p.amount} | ${p.currency} | Desde ${p.effectiveFrom} |\n`;
+      pricesMd += `| ${product?.name || p.productId} | ${p.condition} | ${service?.name || p.serviceId} | ${p.amount} | ${p.currency} | ${priceUnitLabel(p)} | ${priceTaxLabel(p)} | Desde ${p.effectiveFrom} |\n`;
     });
     
+    pricesMd += `\n**Condición de cobro en renta:** ${rentalBillingNote(knowledge)}\n`;
     pricesMd += `\n*Nota: Los precios son referenciales y pueden variar según disponibilidad y ubicación.*\n`;
     fs.writeFileSync(path.join(aiDir, 'pricebook.md'), pricesMd);
   }

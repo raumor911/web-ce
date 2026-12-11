@@ -17,15 +17,41 @@
     "id": "service:container-rental",
     "name": "Renta de contenedores",
     "category": "Infraestructura modular",
-    "description": "Arrendamiento de unidades modulares para almacenamiento o proyectos temporales, con flexibilidad de plazos.",
+    "description": "Arrendamiento de contenedores usados de 20 y 40 pies para almacenamiento o proyectos temporales, con precios mensuales en MXN más IVA. Se puede rentar por 15 días o menos; el pago se calcula por meses completos y cada fracción cuenta como un mes.",
     "transactionType": "rental",
     "canonicalPath": "/soluciones/venta-renta",
     "availability": "subject-to-confirmation",
     "requiresAssessment": true,
-    "productIds": ["product:container-20ft", "product:container-40ft", "product:container-40hc"],
-    "useCaseIds": ["usecase:b2b-temporary-storage", "usecase:material-storage", "usecase:inventory-storage"],
-    "industryIds": ["industry:construction", "industry:logistics", "industry:manufacturing", "industry:industrial", "industry:commerce", "industry:temporary-projects"],
-    "coverageIds": ["coverage:national-mx", "coverage:zmvm", "coverage:edomex"]
+    "productIds": [
+      "product:container-20ft",
+      "product:container-40ft",
+      "product:container-40hc"
+    ],
+    "useCaseIds": [
+      "usecase:b2b-temporary-storage",
+      "usecase:material-storage",
+      "usecase:inventory-storage"
+    ],
+    "industryIds": [
+      "industry:construction",
+      "industry:logistics",
+      "industry:manufacturing",
+      "industry:industrial",
+      "industry:commerce",
+      "industry:temporary-projects"
+    ],
+    "coverageIds": [
+      "coverage:national-mx",
+      "coverage:zmvm",
+      "coverage:edomex"
+    ],
+    "claimIds": [
+      "claim:container-rental-prices",
+      "claim:container-rental-billing"
+    ],
+    "sourceIds": [
+      "source:ce-renta-2026-12-02"
+    ]
   },
   {
     "id": "service:relocatable-offices",

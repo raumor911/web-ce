@@ -23,6 +23,9 @@ const Contenedor20PiesCDMX: React.FC = () => {
     productId: 'product:container-20ft'
   });
 
+  const soldOut = purchaseOffers.length > 0
+    && purchaseOffers.every(offer => offer.inventory?.stockStatus === 'out_of_stock');
+
   const [selectedOffer, setSelectedOffer] = useState<PublicContainerOffer | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
@@ -161,9 +164,11 @@ const Contenedor20PiesCDMX: React.FC = () => {
       <section className="bg-brand-gray/20 py-20 md:py-32 border-y border-brand-gray">
         <div className="container mx-auto px-6 lg:px-12">
           <div className="text-center mb-16 max-w-3xl mx-auto">
-            <h2 className="text-3xl md:text-5xl font-serif text-brand-petroleum mb-6">Unidades de 20 pies disponibles</h2>
+            <h2 className="text-3xl md:text-5xl font-serif text-brand-petroleum mb-6">{soldOut ? 'Contenedores de 20 pies' : 'Unidades de 20 pies disponibles'}</h2>
             <p className="text-brand-graphite text-lg font-sans">
-              Contenedores marítimos de 20 pies usados, verificados estructuralmente y listos para entrega inmediata.
+              {soldOut
+                ? 'Por ahora no hay contenedores de 20 pies usados en stock. Solicita una cotización para consultar disponibilidad.'
+                : 'Contenedores marítimos de 20 pies usados, verificados estructuralmente y listos para entrega inmediata.'}
             </p>
           </div>
           

@@ -192,6 +192,13 @@ function validateKnowledge() {
         reportError(`effectiveTo must be after effectiveFrom in ${price.id}`);
       }
 
+      // Regla comercial: renta en MXN por mes; venta en USD. Ambas sin IVA.
+      const isRental = price.serviceId === 'service:container-rental';
+      if (price.currency !== (isRental ? 'MXN' : 'USD') || price.unit !== (isRental ? 'month' : 'unit') ||
+          price.taxIncluded !== false || (isRental && price.minimumBillingUnits !== 1)) {
+        reportError(`Invalid currency, unit, tax or minimum billing in ${price.id}`);
+      }
+
       // Check for duplicate active combos
       if (price.status === 'active') {
         const combo = `${price.productId}|${price.serviceId}|${price.condition}|${price.currency}`;

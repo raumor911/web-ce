@@ -161,6 +161,9 @@ export interface PriceBookEntry {
   amount: number;
   priceType: PriceType;
   unit: string;
+  taxIncluded?: boolean;
+  /** Unidades mínimas que se cobran (renta: 1 mes). */
+  minimumBillingUnits?: number;
   effectiveFrom: string; // YYYY-MM-DD
   effectiveTo: string | null; // YYYY-MM-DD or null
   lastReviewedAt: string; // YYYY-MM-DD
@@ -207,6 +210,7 @@ export interface Location {
 }
 
 export interface CommercialPolicy {
+  billingNote?: string;
   id: ID;
   name: string;
   description: string;

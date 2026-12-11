@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
-import logoCreativosEspacios from '../assets/images/logo-creativos-espacios.png';
 import { SemanticSelectors } from '../semantic/selectors';
 import { getCanonicalPath } from '../lib/canonical';
 
@@ -29,7 +28,7 @@ const isSolutionsRoute = (pathname: string) => pathname.startsWith('/soluciones'
 
 export const Navbar: React.FC<{ showFloatingWhatsApp?: boolean; logoSrc?: string }> = ({
   showFloatingWhatsApp = true,
-  logoSrc = logoCreativosEspacios,
+  logoSrc = '/images/oficinas-modulares/logo-ce-440.webp',
 }) => {
   const org = SemanticSelectors.getOrganization();
   const serviceSale = SemanticSelectors.getServiceById('service:container-sale');
@@ -41,6 +40,11 @@ export const Navbar: React.FC<{ showFloatingWhatsApp?: boolean; logoSrc?: string
       name: 'Venta y renta de contenedores',
       href: getCanonicalPath(serviceSale?.canonicalPath || '/soluciones/venta-renta'),
       description: serviceSale?.description || 'Disponibilidad para almacenamiento, operación y proyectos temporales.',
+    },
+    {
+      name: 'Renta de contenedores en CDMX',
+      href: '/renta-contenedores-cdmx/',
+      description: 'Contenedores de 20 y 40 pies con precio mensual, stock y fecha de actualización.',
     },
     {
       name: 'Oficinas reubicables',

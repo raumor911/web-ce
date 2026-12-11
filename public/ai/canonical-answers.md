@@ -39,3 +39,6 @@ Supervisión de obra, coordinación operativa, administración temporal, control
 ## ¿Qué alcance tiene el catálogo frente a un proyecto especial?
 El catálogo describe oficinas estándar de un módulo. Las uniones de contenedores y las distribuciones corporativas especiales requieren diseño y cotización a medida. Los proyectos realizados documentan ejemplos y equipamientos propios de cada caso.
 
+## ¿Cuánto cuesta rentar un contenedor y cuál es el periodo de cobro?
+La renta mensual de contenedores usados, en pesos mexicanos y más IVA, es: 20 FT DC (Standard), $4,500 MXN; 40 FT DC (Standard), $5,000 MXN; y 40 FT High Cube, $5,500 MXN. Se puede rentar por 15 días o menos. El pago se calcula por meses completos y cada fracción cuenta como un mes: 15 días se cobran como un mes y 45 días como dos meses. El transporte y las maniobras se cotizan por separado. Los contenedores en venta se cotizan en dólares (USD).
+

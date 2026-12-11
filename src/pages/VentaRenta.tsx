@@ -27,6 +27,10 @@ const VentaRenta: React.FC = () => {
     condition: 'used' 
   });
 
+  const lowestRent = SemanticSelectors.getPublicOffers({ serviceId: 'service:container-rental', condition: 'used' })
+    .flatMap(offer => offer.price ? [offer.price] : [])
+    .sort((a, b) => a.amount - b.amount)[0];
+
   const [selectedOffer, setSelectedOffer] = useState<PublicContainerOffer | null>(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
@@ -146,7 +150,7 @@ const VentaRenta: React.FC = () => {
         <div className="mb-16 md:mb-24 text-center max-w-3xl mx-auto">
           <h2 className="text-3xl md:text-5xl font-serif text-brand-petroleum mb-6">Equipamiento Disponible</h2>
           <p className="text-brand-graphite text-lg font-sans">
-            Contenedores marítimos de 20 y 40 pies en excelentes condiciones estructurales, listos para entrega inmediata.
+            Contenedores marítimos de 20 y 40 pies en excelentes condiciones estructurales. La entrega depende del stock disponible de cada tamaño.
           </p>
         </div>
 
@@ -165,7 +169,7 @@ const VentaRenta: React.FC = () => {
             <span className="text-brand-orange text-[10px] font-bold uppercase tracking-[0.2em]">VENTA · ONE TRIP</span>
             <h3 className="text-2xl md:text-3xl font-serif text-white mt-3 mb-4">Contenedores One Trip para proyectos de mayor exigencia superficial</h3>
             <p className="text-white/70 font-sans leading-relaxed">
-              CE ofrece 20 FT Standard y 40 FT High Cube One Trip para venta. Precio y disponibilidad se confirman al momento de cotizar.
+              Creativos Espacios ofrece 20 FT Standard y 40 FT High Cube One Trip para venta. Precio y disponibilidad se confirman al momento de cotizar.
             </p>
           </div>
           <a
@@ -180,12 +184,14 @@ const VentaRenta: React.FC = () => {
           <div className="max-w-xl">
             <h3 className="text-2xl font-serif text-brand-petroleum mb-4">¿Buscas una opción de renta?</h3>
             <p className="text-brand-graphite font-sans">
-              También contamos con esquemas de alquiler mensual para proyectos temporales o almacenamiento dinámico. La renta se realiza con unidades usadas; los contenedores One Trip están disponibles únicamente para venta.
+              También contamos con renta mensual para proyectos temporales o almacenamiento dinámico
+              {lowestRent && `, desde ${new Intl.NumberFormat('es-MX', { style: 'currency', currency: lowestRent.currency, maximumFractionDigits: 0 }).format(lowestRent.amount)} ${lowestRent.currency} al mes más IVA`}.
+              {' '}{SemanticSelectors.getRentalBillingNote()} La renta se realiza con unidades usadas; los contenedores One Trip están disponibles únicamente para venta.
             </p>
           </div>
           <div className="flex flex-wrap gap-4">
             <a href="/renta-contenedores-cdmx/" className="btn-primary uppercase tracking-widest text-xs font-bold px-10">
-              Ver opciones de renta
+              Renta de contenedores en CDMX
             </a>
             <a href="/compra-contenedores-cdmx/" className="btn-secondary uppercase tracking-widest text-xs font-bold px-10">
               Detalles de venta

@@ -4,6 +4,53 @@
  */
 import { canonicalPath } from './canonicalUrl.mjs';
 
+const companyName = 'Creativos Espacios';
+const companyTitleSuffix = /\s*\|\s*CE\s*$/;
+
+// Estas entradas de WordPress usan «CE» como abreviatura editorial de la marca.
+const postsWithCompanyInitials = new Set([
+  'como-se-entrega-un-contenedor',
+  'contenedor-nuevo-o-usado',
+  'contenedor-proteccion-lluvia-clima',
+  'cuanto-cuesta-rentar-un-contenedor',
+  'cuanto-tarda-entrega-reubicacion-retiro-contenedor',
+  'mantenimiento-vida-util-contenedor-usado',
+  'oficina-reubicable-numero-personas-uso',
+  'por-cuanto-tiempo-rentar-contenedor',
+  'que-debe-incluir-cotizacion-oficina-reubicable',
+  'que-necesita-sitio-instalar-oficina-reubicable',
+  'que-revisar-antes-recibir-contenedor',
+  'que-se-puede-modificar-en-un-contenedor',
+  'terreno-base-para-instalar-un-contenedor',
+]);
+
+export function formatArticleTitle(title: string) {
+  return {
+    content: title.replace(companyTitleSuffix, ` | ${companyName}`),
+    seo: title.replace(companyTitleSuffix, ''),
+  };
+}
+
+export function expandArticleBrandText(text: string, slug: string): string {
+  return postsWithCompanyInitials.has(slug)
+    ? text.replace(/(?<![\p{L}\p{N}_./-])CE(?![\p{L}\p{N}_/-])/gu, companyName)
+    : text;
+}
+
+export function expandArticleBrandHtml(html: string, slug: string): string {
+  if (!postsWithCompanyInitials.has(slug) || !/\bCE\b/.test(html)) return html;
+
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  const walker = document.createTreeWalker(template.content, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (!node.parentElement?.closest('pre, code, kbd, samp, script, style, svg')) {
+      node.textContent = expandArticleBrandText(node.textContent ?? '', slug);
+    }
+  }
+  return template.innerHTML;
+}
+
 /** Enlaces internos del CMS a páginas: ruta con barra final (regla de canonicalUrl.mjs). */
 function normalizeInternalHref(href: string): string {
   const m = href.match(/^(?:https?:\/\/(?:www\.)?creativosespacios\.mx)?(\/[^?#]*)([?#].*)?$/i);

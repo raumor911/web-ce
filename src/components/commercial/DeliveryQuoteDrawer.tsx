@@ -1,7 +1,9 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, MapPin, Package, Phone, User, MessageSquare, AlertCircle } from 'lucide-react';
+import { SemanticSelectors } from '../../semantic/selectors';
 import { PublicContainerOffer } from '../../types/semantic';
+import { formatStockDate } from '../../lib/stockDate';
 
 interface DeliveryQuoteDrawerProps {
   isOpen: boolean;
@@ -16,6 +18,17 @@ const conditionLabel = (offer: PublicContainerOffer) => {
   if (offer.condition === 'used') return 'Usado';
   if (offer.condition === 'one-trip') return 'One Trip';
   return 'Nuevo';
+};
+
+const isOutOfStock = (offer: PublicContainerOffer) => offer.inventory?.stockStatus === 'out_of_stock';
+
+const stockLine = (offer: PublicContainerOffer) => {
+  const updated = offer.inventory?.lastVerifiedAt
+    ? ` (stock actualizado el ${formatStockDate(offer.inventory.lastVerifiedAt)})`
+    : '';
+  return isOutOfStock(offer)
+    ? `⚠️ SIN STOCK por ahora${updated}. Solicito confirmar disponibilidad.`
+    : `📍 STOCK EN: ${SemanticSelectors.getLocationLabel(offer.location?.id || 'loc:iztapalapa')}${updated}`;
 };
 
 const serviceLabel = (offer: PublicContainerOffer) =>
@@ -94,12 +107,16 @@ Quedo atento a la cotización de envío y maniobras.`;
         ? new Intl.NumberFormat('es-MX', { style: 'currency', currency: price.currency }).format(price.amount)
         : 'Bajo cotización';
 
+      const isMonthly = price?.unit === 'month';
+      const priceLine = isMonthly ? `${amountStr} ${price.currency} por mes, más IVA` : amountStr;
+      const billingNote = isMonthly ? SemanticSelectors.getRentalBillingNote() : undefined;
+
       text = `Hola Creativos Espacios. Solicito cotización para ${quoteMode}, logística y maniobras para:
 
 📦 PRODUCTO: ${product.name}
-💰 PRECIO BASE: ${amountStr}
+💰 PRECIO BASE: ${priceLine}${billingNote ? `\n🗓️ COBRO: ${billingNote}` : ''}
 🏗️ CONDICIÓN: ${conditionLabel(selectedOffer)}
-📍 STOCK EN: ${selectedOffer.location?.name || 'Iztapalapa'}
+${stockLine(selectedOffer)}
 
 👤 DATOS DEL CLIENTE:
 - Nombre: ${formData.name}
@@ -179,6 +196,17 @@ Quedo atento a la cotización de envío y maniobras.`;
                       <p className="text-xs text-slate-500 font-sans mt-1">
                         {serviceLabel(selectedOffer)} · {conditionLabel(selectedOffer)}
                       </p>
+                      {selectedOffer.inventory && (
+                        <p className="text-xs text-brand-graphite font-sans mt-1">
+                          {isOutOfStock(selectedOffer) ? 'Sin stock' : `En stock: ${selectedOffer.inventory.quantityHint}`}
+                          {' · actualizado el '}{formatStockDate(selectedOffer.inventory.lastVerifiedAt)}
+                        </p>
+                      )}
+                      {selectedOffer.price?.unit === 'month' && (
+                        <p className="text-xs text-brand-graphite font-sans mt-1">
+                          {SemanticSelectors.getRentalBillingNote()}
+                        </p>
+                      )}
                     </div>
                   </div>
                 ) : (
@@ -218,7 +246,7 @@ Quedo atento a la cotización de envío y maniobras.`;
                             <optgroup label="VENTA · USADOS">
                               {groupedOffers.saleUsed.map(item => (
                                 <option key={item.id} value={item.id}>
-                                  {item.product.name} · Usado
+                                  {item.product.name} · Usado{isOutOfStock(item) ? ' · Sin stock' : ''}
                                 </option>
                               ))}
                             </optgroup>
@@ -227,7 +255,7 @@ Quedo atento a la cotización de envío y maniobras.`;
                             <optgroup label="RENTA · USADOS">
                               {groupedOffers.rentalUsed.map(item => (
                                 <option key={item.id} value={item.id}>
-                                  {item.product.name} · Usado
+                                  {item.product.name} · Usado{isOutOfStock(item) ? ' · Sin stock' : ''}
                                 </option>
                               ))}
                             </optgroup>

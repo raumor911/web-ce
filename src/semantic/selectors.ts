@@ -121,6 +121,16 @@ export const SemanticSelectors = {
     return hierarchy;
   },
 
+  /** "Iztapalapa, Ciudad de México (CDMX)": localidad más su entidad federativa, según la jerarquía. */
+  getLocationLabel: (locationId: ID): string | undefined => {
+    const [place, ...parents] = SemanticSelectors.getLocationHierarchy(locationId);
+    if (!place) return undefined;
+    const state = parents.find(item => item.type === 'federal_entity');
+    if (!state) return place.name;
+    const alias = state.id === 'loc:cdmx' ? ' (CDMX)' : '';
+    return `${place.name}, ${state.name}${alias}`;
+  },
+
   getOrganizationLocation: (): Location | undefined => {
     const org = Knowledge.organization;
     if (!org.locationId) return undefined;
@@ -154,6 +164,9 @@ export const SemanticSelectors = {
       (!p.effectiveTo || p.effectiveTo >= now)
     );
   },
+
+  getRentalBillingNote: (): string | undefined =>
+    Knowledge.commercial.find(policy => policy.id === 'commercial:rental')?.billingNote,
 
   // Inventory & Offers
   getInventory: (): InventoryEntry[] => Knowledge.inventory,

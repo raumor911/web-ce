@@ -29,7 +29,7 @@ const officeService = SemanticSelectors.getServiceById(OFFICE_SERVICE_ID)!;
 const officeCoverage = SemanticSelectors.getCoverageForService(OFFICE_SERVICE_ID);
 const PATH = officeService.canonicalPath;
 const SITE = 'https://creativosespacios.mx';
-const TITLE = 'Oficinas Móviles y Modulares en CDMX | Venta y Renta | CE';
+const TITLE = 'Oficinas Móviles y Modulares en CDMX | Venta y Renta | Creativos Espacios';
 const DESCRIPTION =
   'Diseñamos oficinas móviles en contenedores marítimos de 20 y 40 pies para obra, industria y proyectos temporales. Consulta modelos, precios y cotización.';
 
@@ -225,7 +225,7 @@ const Oficinas: React.FC = () => {
   const models20 = officeModels.filter((m) => m.size === '20 FT');
   const models40 = officeModels.filter((m) => m.size === '40 FT');
 
-  /* Schema.org derivado de la misma fuente que el HTML visible. Sin Offer/availability hasta que CE confirme vigencia. */
+  /* Schema.org derivado de la misma fuente que el HTML visible. Sin Offer/availability hasta que Creativos Espacios confirme vigencia. */
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -727,7 +727,7 @@ const Oficinas: React.FC = () => {
       <ProjectsBridge
         to="/proyectos-realizados-contenedores-modulares/#oficinas"
         title="¿Tu necesidad se parece a uno de estos proyectos?"
-        text="Revisa cómo CE ha resuelto espacios de trabajo, módulos técnicos y configuraciones especiales."
+        text="Revisa cómo Creativos Espacios ha resuelto espacios de trabajo, módulos técnicos y configuraciones especiales."
         linkLabel="Revisar proyectos realizados"
       />
 

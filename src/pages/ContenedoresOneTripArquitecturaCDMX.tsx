@@ -19,7 +19,7 @@ const ContenedoresOneTripArquitecturaCDMX: React.FC = () => (
         { title: 'Intervención visible', text: 'Adecuado cuando la unidad recibirá pintura, revestimientos, aperturas o acabados donde el estado inicial tiene peso.' },
         { title: 'Integración al diseño', text: 'La selección del formato debe responder a la composición, huella, altura y distribución previstas.' },
         { title: 'Base más predecible', text: 'Mínimo uso puede reducir la incertidumbre frente a deformaciones, reparaciones o desgaste acumulado propios de unidades usadas.' },
-        { title: 'Alcance por proyecto', text: 'CE evalúa el requerimiento antes de definir el alcance de modificación, acondicionamiento o suministro.' }
+        { title: 'Alcance por proyecto', text: 'Creativos Espacios evalúa el requerimiento antes de definir el alcance de modificación, acondicionamiento o suministro.' }
       ],
       decisionTitle: 'Qué debe definir el equipo de proyecto',
       decisionIntro: 'El objetivo no es elegir One Trip por apariencia, sino comprobar que esa condición agrega valor a la solución que se va a construir.',
@@ -34,12 +34,12 @@ const ContenedoresOneTripArquitecturaCDMX: React.FC = () => (
       noxItems: [
         { label: 'Sí: condición inicial', text: 'One Trip aporta una unidad de mínimo uso respecto de un contenedor usado.' },
         { label: 'No: proyecto terminado', text: 'La condición One Trip no incluye por sí sola diseño arquitectónico, instalaciones, acabados o certificaciones.' },
-        { label: 'Sí: formatos concretos', text: 'CE ofrece 20 FT Standard y 40 FT High Cube One Trip para venta.' },
+        { label: 'Sí: formatos concretos', text: 'Creativos Espacios ofrece 20 FT Standard y 40 FT High Cube One Trip para venta.' },
         { label: 'Por definir: alcance', text: 'El acondicionamiento y las modificaciones se evalúan según requerimientos específicos del proyecto.' }
       ],
       finalEyebrow: 'COTIZACIÓN PARA PROYECTO',
       finalTitle: '¿Ya tiene un concepto, plano o uso definido?',
-      finalText: 'Seleccione el formato One Trip que mejor se aproxima a su proyecto y comparta el uso previsto. CE podrá confirmar suministro y evaluar el siguiente alcance.',
+      finalText: 'Seleccione el formato One Trip que mejor se aproxima a su proyecto y comparta el uso previsto. Creativos Espacios podrá confirmar suministro y evaluar el siguiente alcance.',
       relatedLinks: [
         { title: '20 FT Standard One Trip', text: 'Formato compacto para proyectos con menor huella física.', href: '/contenedor-one-trip-20-pies-cdmx/' },
         { title: '40 FT High Cube One Trip', text: 'Formato de mayor volumen y altura interior para configuraciones más amplias.', href: '/contenedor-one-trip-40-high-cube-cdmx/' },
