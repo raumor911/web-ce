@@ -159,13 +159,13 @@ const DataCenterShells: React.FC = () => {
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-[#111827]/80 to-transparent" />
 
         <div className="mx-auto max-w-7xl px-6 pb-14 pt-32 md:pb-20 md:pt-44 lg:px-12">
-          <div className="max-w-3xl">
+          <div className="max-w-5xl">
             <p className="section-subtitle">Línea 2027 · Manufactura en México</p>
-            <h1 className="font-serif text-[32px] leading-[1.1] text-white sm:text-[38px] lg:text-[50px] xl:text-[56px]">{seo.h1}</h1>
-            <p className="mt-6 text-base leading-relaxed text-slate-100 md:text-lg">
+            <h1 className="max-w-5xl font-serif text-4xl leading-[1.08] text-white sm:text-5xl md:text-6xl xl:text-7xl">{seo.h1}</h1>
+            <p className="mt-7 max-w-4xl text-lg leading-relaxed text-slate-100 md:text-xl lg:text-2xl">
               Fabricamos el cascarón metálico de 10 o 20 ft y lo preparamos según los requerimientos del proyecto. Tu equipo aporta e integra los equipos de TI, monitoreo o producción.
             </p>
-            <p className="mt-3 text-base leading-relaxed text-slate-200 md:text-lg">
+            <p className="mt-4 max-w-4xl text-lg leading-relaxed text-slate-200 md:text-xl lg:text-2xl">
               Coordina la fabricación del shell en paralelo con la preparación del sitio.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
