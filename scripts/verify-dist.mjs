@@ -139,6 +139,30 @@ for (const route of expected) {
   for (const issue of issues) problems.push(route + ': ' + issue);
   results.push(row);
 }
+// Índice estático de recursos públicos (/ai/): HTML sin JavaScript y enlaces que existen en el mismo dist.
+if (fs.existsSync(path.join(root, 'public/ai'))) {
+  const indexFile = path.join(dist, 'ai/index.html');
+  if (!exists(indexFile)) problems.push('Falta dist/ai/index.html (índice de recursos públicos)');
+  else {
+    const html = read(indexFile);
+    const report = message => problems.push('/ai/: ' + message);
+    if (!/<html\b[^>]*\blang=['"]es-MX['"]/i.test(html)) report('falta lang="es-MX"');
+    if (!visibleText(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] || '')) report('falta título');
+    if ((html.match(/<h1\b/gi) || []).length !== 1) report('debe tener un solo H1');
+    if (/<script\b/i.test(html)) report('no debe depender de JavaScript');
+    const canonicalHref = [...html.matchAll(/<link\b[^>]*>/gi)].map(m => attrs(m[0]))
+      .find(a => a.rel === 'canonical')?.href;
+    if (canonicalHref !== origin + '/ai/') report('canonical incorrecto/ausente: ' + (canonicalHref || '(vacío)'));
+    const hrefs = [...html.matchAll(/<a\b[^>]*>/gi)].map(m => attrs(m[0]).href || '');
+    for (const required of ['/llms.txt', '/llms-full.txt', '/ai/README.md', '/ai/content-manifest.json']) {
+      if (!hrefs.includes(required)) report('falta el enlace a ' + required);
+    }
+    for (const href of hrefs) {
+      const target = path.resolve(dist, '.' + href.split(/[?#]/)[0] + (href.endsWith('/') ? 'index.html' : ''));
+      if (!href.startsWith('/') || !target.startsWith(dist + path.sep) || !exists(target)) report('enlace sin destino en dist: ' + href);
+    }
+  }
+}
 const failed = results.filter(r => r.status !== 'OK');
 console.log(`CE / dist — manifiesto ${config.filter(r => r && r.prerender).length}, sitemap ${locs.length}, artículos ${blogPaths.length}, páginas analizadas ${results.length}`);
 console.log('Ruta | Archivo | H1 | Título | Canonical | Estado');
