@@ -243,6 +243,15 @@
     "changefreq": "monthly"
   },
   {
+    "id": "data-center-shells",
+    "path": "/soluciones/data-center-shells",
+    "component": "DataCenterShells",
+    "prerender": true,
+    "sitemap": true,
+    "priority": "0.8",
+    "changefreq": "monthly"
+  },
+  {
     "id": "privacidad",
     "path": "/privacidad",
     "component": "Privacidad",

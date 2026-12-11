@@ -52,6 +52,11 @@ export const Navbar: React.FC<{ showFloatingWhatsApp?: boolean; logoSrc?: string
       description: serviceOffices?.description || 'Espacios para supervisión, administración y ampliaciones operativas.',
     },
     {
+      name: 'Shells para data center en contenedor',
+      href: '/soluciones/data-center-shells/',
+      description: 'Envolventes metálicas de 10 y 20 ft fabricadas en México para infraestructura crítica.',
+    },
+    {
       name: 'Proyectos modulares',
       href: getCanonicalPath(serviceProjects?.canonicalPath || '/proyectos'),
       description: serviceProjects?.description || 'Soluciones adaptadas a requerimientos técnicos y funcionales.',

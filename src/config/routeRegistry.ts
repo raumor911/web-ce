@@ -60,6 +60,7 @@ export const OficinasMovilesCDMX = lazyPage(() => import('../pages/OficinasMovil
 export const OficinaSupervisionObraCDMX = lazyPage(() => import('../pages/OficinaSupervisionObraCDMX'));
 export const ProveedorContenedoresCDMX = lazyPage(() => import('../pages/ProveedorContenedoresCDMX'));
 export const ContenedoresDataCenterCDMX = lazyPage(() => import('../pages/ContenedoresDataCenterCDMX'));
+export const DataCenterShells = lazyPage(() => import('../pages/DataCenterShells'));
 export const ContenedoresOneTripCDMX = lazyPage(() => import('../pages/ContenedoresOneTripCDMX'));
 export const ContenedorOneTrip20PiesCDMX = lazyPage(() => import('../pages/ContenedorOneTrip20PiesCDMX'));
 export const ContenedorOneTrip40HighCubeCDMX = lazyPage(() => import('../pages/ContenedorOneTrip40HighCubeCDMX'));
@@ -93,6 +94,7 @@ export const componentRegistry: Record<string, Page> = {
   OficinaSupervisionObraCDMX,
   ProveedorContenedoresCDMX,
   ContenedoresDataCenterCDMX,
+  DataCenterShells,
   ContenedoresOneTripCDMX,
   ContenedorOneTrip20PiesCDMX,
   ContenedorOneTrip40HighCubeCDMX,
