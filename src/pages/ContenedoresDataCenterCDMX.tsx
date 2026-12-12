@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { SEO } from '../components/SEO';
 import { FAQ } from '../components/FAQ';
 import { ArrowRight, Server, ShieldCheck, Zap, Wind, Database, Cpu, Lock, Activity, Settings } from 'lucide-react';
@@ -148,6 +149,13 @@ const ContenedoresDataCenterCDMX: React.FC = () => {
             >
               HABLAR CON UN ASESOR
             </button>
+            <Link
+              to="/soluciones/data-center-shells/"
+              className="group flex items-center gap-3 rounded-sm border border-white/30 bg-white/10 px-8 py-4 text-sm font-bold uppercase tracking-wider text-white backdrop-blur-sm transition-all hover:bg-white/20"
+            >
+              Ver shells para data center
+              <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
+            </Link>
           </motion.div>
           <motion.p variants={heroMotion.body} className="mt-8 text-sm text-white/60">
             Atención desde {baseLocation?.name || 'Iztapalapa'}, {location?.name || 'Ciudad de México'}.
