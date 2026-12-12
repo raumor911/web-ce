@@ -18,6 +18,9 @@ Patrón `shell-data-center-<formato>-pies-<vista>.webp`, en minúsculas, sin ace
 
 El archivo `contenedor-20-pies-corte-isometrico.jpg` es la misma imagen que `03_47_34` y se omitió. Falta un render exterior del shell de 20 ft: se conserva el de la primera entrega (`20ft-exterior-*.webp`).
 
+## Edición
+En `shell-data-center-10-pies-exterior` se reemplazó el cielo azul por un fondo gris continuo con el piso, para igualarlo al resto de los renders. El contenedor no se modificó.
+
 ## Metadatos incrustados en cada WebP
 - **XMP**: título, descripción, autoría (Creativos Espacios), derechos, palabras clave, idioma `es-MX`, condiciones de uso («Render conceptual. Equipos ilustrativos.») y fecha de creación.
 - **EXIF**: descripción, autor y derechos, en ASCII por compatibilidad.

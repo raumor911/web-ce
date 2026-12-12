@@ -245,6 +245,10 @@ const DataCenterShells: React.FC = () => {
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <h2 id="h-aplicaciones" className={h2}>Aplicaciones para infraestructura crítica</h2>
           <p className={lead}>{sectionIntro.aplicaciones}</p>
+          <p className={lead}>
+            Si tu proyecto está en la Ciudad de México, consulta las opciones de{' '}
+            <Link to="/contenedores-para-data-center-cdmx/" className={link}>contenedores para data center en CDMX</Link>.
+          </p>
           <div className="mt-10 grid gap-8 lg:grid-cols-3">
             {useCases.map((c) => (
               <article key={c.id} aria-labelledby={`h-${c.id}`} className="flex flex-col rounded-sm border border-slate-300 bg-white p-5 text-justify [hyphens:auto]">
