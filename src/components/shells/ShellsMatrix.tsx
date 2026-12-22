@@ -1,5 +1,5 @@
 import React from 'react';
-import { PENDING_LABEL, dataSheets, formatConfig, matrixRows, type FormatId } from '../../data/shellsDataCenter';
+import { dataSheets, formatConfig, matrixRows, type FormatId } from '../../data/shellsDataCenter';
 import { ScopeNotice } from './ScopeNotice';
 
 const FORMATS: FormatId[] = ['10ft', '20ft'];
@@ -27,12 +27,10 @@ export const ShellsMatrix: React.FC<{ onConsult: (format: FormatId, location: st
             <tr key={row.id} className="border-t border-slate-300">
               <th scope="row" className="sticky left-0 z-[1] bg-slate-50 px-4 py-3 align-top font-semibold md:static">
                 {row.attribute}
-                <span className="mt-1 block text-sm font-normal text-slate-700">{row.detail}</span>
+                <span className="mt-1 block text-sm font-normal text-slate-700">{row.group}</span>
               </th>
               {FORMATS.map((f) => (
-                <td key={f} className="px-4 py-3 align-top">
-                  {row.values[f] ?? <span className="text-slate-700">{PENDING_LABEL}</span>}
-                </td>
+                <td key={f} className="px-4 py-3 align-top">{row.values[f]}</td>
               ))}
             </tr>
           ))}

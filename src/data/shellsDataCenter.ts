@@ -2,13 +2,12 @@ import type { ShellsFormState } from '../lib/shellsForm.mjs';
 
 /**
  * Contenido de /soluciones/data-center-shells/. Fuente: especificación v0.2 (2026-12-11).
- * Los valores técnicos viven en `matrixRows[].values`; mientras una ficha esté pendiente
- * se muestra «Pendiente de validación de Arquitectura e Ingeniería» y se ofrece «Solicitar ficha técnica».
+ * Los valores técnicos viven en `matrixRows[].values`; el dato que no se tiene no se publica.
+ * Mientras no haya ficha PDF aprobada se ofrece «Solicitar ficha técnica».
  */
 
 export const SHELLS_PATH = '/soluciones/data-center-shells';
 export const RENDER_CAPTION = 'Render conceptual. Equipos ilustrativos';
-export const PENDING_LABEL = 'Pendiente de validación de Arquitectura e Ingeniería';
 
 export type FormatId = '10ft' | '20ft';
 
@@ -81,22 +80,26 @@ export const heroImage: ShellImage = formatGallery['20ft'].renders[0];
 
 export interface MatrixRow {
   id: string;
+  /** Grupo de la ficha al que pertenece el dato. */
+  group: string;
   attribute: string;
-  /** Dato exacto que la ficha aprobada debe aportar, con su unidad o condición. */
-  detail: string;
-  /** Mientras sea `undefined`, la celda muestra el estado pendiente. */
-  values: Partial<Record<FormatId, string>>;
+  values: Record<FormatId, string>;
 }
 
+/** Solo se publican datos entregados por Ingeniería; lo que no se tiene no aparece en la tabla. */
 export const matrixRows: MatrixRow[] = [
-  { id: 'dimensiones', attribute: 'Dimensiones y accesos', detail: 'Largo × ancho × alto exterior y útil (mm), área útil (m²), vano y paso libre (mm), puerta y recorrido.', values: {} },
-  { id: 'piso', attribute: 'Piso y anclaje', detail: 'Carga distribuida (kN/m²), puntual (kN) con huella (mm), cargas móviles si aplican, tolerancias y reacciones por apoyo.', values: {} },
-  { id: 'termico', attribute: 'Aislamiento térmico', detail: 'Material, espesor (mm) y U (W/m²·K) en muros, techo y piso, con condición de cálculo o ensayo.', values: {} },
-  { id: 'acustico', attribute: 'Aislamiento acústico', detail: 'Índice Rw o STC (dB), con método, ensamble y alcance medido.', values: {} },
-  { id: 'hermeticidad', attribute: 'Hermeticidad y agua', detail: 'Fuga de aire (m³/h a ΔPa definidos), método y criterio. Estanqueidad al agua como verificación separada.', values: {} },
-  { id: 'hvac', attribute: 'Preparación HVAC', detail: 'Pasos y soportes, drenajes, sellos, carga térmica de diseño (kW) y condiciones interiores y exteriores. Interfaces para el equipo aportado por el cliente.', values: {} },
-  { id: 'electrica', attribute: 'Preparación eléctrica y tierras', detail: 'Canalizaciones y acometida prevista (V, fases, A), punto de unión equipotencial y continuidad (Ω, método y límite).', values: {} },
-  { id: 'izaje', attribute: 'Izaje y traslado', detail: 'Tara, masa máxima de manipulación (kg), condición de carga, centro de gravedad, puntos de izaje y límites aprobados.', values: {} },
+  { id: 'dim-exteriores', group: 'Dimensiones y accesos', attribute: 'Dimensiones exteriores', values: { '10ft': 'Largo: 3029 mm. Ancho: 2438 mm. Alto: 2591 mm', '20ft': 'Largo: 6058 mm. Ancho: 2438 mm. Alto: 2591 mm' } },
+  { id: 'dim-interiores', group: 'Dimensiones y accesos', attribute: 'Dimensiones interiores', values: { '10ft': 'Largo: 2795.4 mm. Ancho: 2219.1 mm. Alto: 2343.1 mm', '20ft': 'Largo: 5841.8 mm. Ancho: 2219.1 mm. Alto: 2343.1 mm' } },
+  { id: 'area-util', group: 'Dimensiones y accesos', attribute: 'Área útil', values: { '10ft': '4.5552 m²', '20ft': '7.6069 m²' } },
+  { id: 'vano', group: 'Dimensiones y accesos', attribute: 'Vano y paso libre', values: { '10ft': 'Vano: 2100 mm × 900 mm. Paso libre: 2026.2 mm × 759.2 mm', '20ft': 'Vano: 2100 mm × 900 mm. Paso libre: 2026.2 mm × 759.2 mm' } },
+  { id: 'puerta', group: 'Dimensiones y accesos', attribute: 'Puerta y recorrido', values: { '10ft': '0.81 m²', '20ft': '0.81 m²' } },
+  { id: 'termico-material', group: 'Aislamiento térmico', attribute: 'Material', values: { '10ft': 'Acero galvanizado, aislante y placas de yeso laminado', '20ft': 'Acero galvanizado, aislante y placas de yeso laminado' } },
+  { id: 'termico-espesor', group: 'Aislamiento térmico', attribute: 'Espesor', values: { '10ft': '50.8 mm', '20ft': '50.8 mm' } },
+  { id: 'hvac-pasos', group: 'Preparación HVAC', attribute: 'Pasos, soportes y drenajes', values: { '10ft': "Paso de A.C. 1: ducto a 1805.8 mm de altura a nivel de piso terminado y a 1064.9 mm desde la esquina derecha posterior. Paso de A.C. 2: ducto a 1805.8 mm de altura a nivel de piso terminado y a 223.4 mm desde la esquina izquierda posterior. Drenaje hacia exterior de contenedor con pendiente del 2%. Dos soportes para aire acondicionado.", '20ft': "Paso de A.C. 1: ducto a 1805.8 mm de altura a nivel de piso terminado y a 1064.9 mm desde la esquina derecha posterior. Paso de A.C. 2: ducto a 1805.8 mm de altura a nivel de piso terminado y a 223.4 mm desde la esquina izquierda posterior. Drenaje hacia exterior de contenedor con pendiente del 2%. Dos soportes para aire acondicionado." } },
+  { id: 'hvac-condiciones', group: 'Preparación HVAC', attribute: 'Condiciones interiores y exteriores', values: { '10ft': 'Condiciones interiores: contenedor con aislante térmico y sistema de aire acondicionado para correcto funcionamiento y enfriamiento de los racks', '20ft': 'Condiciones interiores: contenedor con aislante térmico y sistema de aire acondicionado para correcto funcionamiento y enfriamiento de los racks' } },
+  { id: 'electrica-canalizaciones', group: 'Preparación eléctrica y tierras', attribute: 'Canalizaciones y acometida', values: { '10ft': '3.0196 m', '20ft': '5.9423 m' } },
+  { id: 'izaje-tara', group: 'Izaje y traslado', attribute: 'Tara', values: { '10ft': '1,145 kg', '20ft': '2,250 kg' } },
+  { id: 'izaje-masa', group: 'Izaje y traslado', attribute: 'Masa máxima de manipulación', values: { '10ft': '15,240 kg', '20ft': '28,240 kg' } },
 ];
 
 export const formatConfig: Record<FormatId, { title: string; configuration: string }> = {
