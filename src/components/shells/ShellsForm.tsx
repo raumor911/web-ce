@@ -14,7 +14,8 @@ export interface PresetEvent {
   location: string;
 }
 
-const ENDPOINT = (import.meta.env.VITE_SHELLS_ENDPOINT as string | undefined) || '';
+// Mismo receptor PHP que Contacto: el script reconoce el contrato shells-v1 y responde con un folio.
+const ENDPOINT = (import.meta.env.VITE_SHELLS_ENDPOINT as string | undefined) ?? '/formulario-creativosespacios.php';
 const STEP1_FIELDS = ['perfil', 'motivo', 'sector', 'estado', 'municipio', 'formato', 'cantidad', 'uso', 'etapa', 'fecha', 'alcance', 'resumen', 'ventana'];
 
 const inputCls =
