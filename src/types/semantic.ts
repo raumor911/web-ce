@@ -92,6 +92,7 @@ export interface OfficeModel {
   price: {
     amount: number;
     currency: string;
+    exclusions: string[];
     type: 'catalog-reference' | 'active-commercial-price' | 'estimate' | 'pending-validation';
     status: 'review-required' | 'verified';
     taxIncluded: boolean | null;

@@ -1,5 +1,17 @@
 import { canonicalPath } from '../../../src/lib/canonicalUrl.mjs';
 import { formatOfficePrice, officeModelPath, OFFICE_PRICE_NOTE, OFFICE_SERVICE_ID } from '../../../src/lib/officeCatalog.mjs';
+import { formatOfficeExclusions } from '../../../src/lib/officePrices.mjs';
+
+/** Precios de oficina terminada para llms.txt y pricebook.md; todo sale de office-prices.json. */
+export function officePriceLines(models) {
+  if (!models.length) return [];
+  const { exclusions, lastReviewedAt: updatedAt } = models[0].price;
+  return [
+    ...models.map(model => `- ${model.name}: ${formatOfficePrice(model.price)} (IVA incluido)`),
+    '',
+    `Precio de catálogo de referencia con IVA incluido, actualizado el ${updatedAt}. No incluye ${formatOfficeExclusions(exclusions)}: se cotizan por separado. Son precios de oficina acondicionada, no la tarifa del contenedor sin acondicionar.`,
+  ];
+}
 
 export function officeModelSummary(model) {
   return `[${model.name}](${officeModelPath(model)}) · ${model.people} personas · ${model.areaM2.toFixed(2)} m² · ${formatOfficePrice(model.price)} de referencia`;
@@ -54,5 +66,6 @@ export function officeSection(knowledge, includeModels = false) {
     `- [Proyectos corporativos a medida](${canonicalPath(corporate.canonicalPath)}): integran varios módulos o distribuciones especiales y requieren evaluación propia.`,
     ...(includeModels ? models.map(model => '- ' + officeModelSummary(model)) : []),
     OFFICE_PRICE_NOTE,
+    '### Precios de oficinas terminadas\n\n' + officePriceLines(models).join('\n'),
   ].join('\n\n') + '\n\n';
 }

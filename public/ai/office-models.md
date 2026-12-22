@@ -16,7 +16,7 @@ Oficina compacta para supervisión, coordinación o equipos pequeños.
 - Climatización: 1 minisplit (capacidad por confirmar)
 - Sanitario: No incluido
 - Características: Acabados de tablaroca en plafón, Piso de SPC, Cancelería de aluminio
-- Precio de referencia: $261,252.00 MXN. Confirmación comercial pendiente.
+- Precio de referencia: $ 261,252.00 MXN. Confirmación comercial pendiente.
 - [Sketch](/images/oficinas-modulares/oficina-20ft-tipo-01-sketch.webp) y [ficha](/images/oficinas-modulares/oficina-20ft-tipo-01-ficha.webp) (catálogo de Creativos Espacios, págs. 12 y 13)
 - [Modelo en la página detallada](/soluciones/oficinas/#oficina-20ft-tipo-01) · [Consulta local en CDMX](/oficinas-moviles-cdmx/)
 
@@ -32,7 +32,7 @@ Oficina compacta con sanitario y mayor privacidad.
 - Climatización: 1 minisplit (capacidad por confirmar)
 - Sanitario: Sanitario de 2.00 m² con aislante térmico, tablaroca RH en muros y plafón y cancelería de aluminio
 - Características: Acabados de tablaroca en plafón, Piso de SPC, Cancelería de aluminio
-- Precio de referencia: $304,045.00 MXN. Confirmación comercial pendiente.
+- Precio de referencia: $ 304,045.00 MXN. Confirmación comercial pendiente.
 - [Sketch](/images/oficinas-modulares/oficina-20ft-tipo-02-sketch.webp) y [ficha](/images/oficinas-modulares/oficina-20ft-tipo-02-ficha.webp) (catálogo de Creativos Espacios, págs. 14 y 15)
 - [Modelo en la página detallada](/soluciones/oficinas/#oficina-20ft-tipo-02) · [Consulta local en CDMX](/oficinas-moviles-cdmx/)
 
@@ -50,7 +50,7 @@ Oficina operativa para equipos de trabajo y supervisión ampliada.
 - Circuitos: 4 circuitos monofásicos
 - Escritorios: 12 escritorios flotantes con cajonera
 - Características: 1 barra para consumo de alimentos, Protecciones de herrería para ventanas, puerta y condensador de minisplit
-- Precio de referencia: $379,855.00 MXN. Confirmación comercial pendiente.
+- Precio de referencia: $ 379,855.00 MXN. Confirmación comercial pendiente.
 - [Sketch](/images/oficinas-modulares/oficina-40ft-tipo-01-sketch.webp) y [ficha](/images/oficinas-modulares/oficina-40ft-tipo-01-ficha.webp) (catálogo de Creativos Espacios, págs. 16 y 17)
 - [Modelo en la página detallada](/soluciones/oficinas/#oficina-40ft-tipo-01) · [Consulta local en CDMX](/oficinas-moviles-cdmx/)
 
@@ -69,7 +69,7 @@ Oficina operativa con sanitario, barra de consumo y capacidad para equipos grand
 - Escritorios: 12 escritorios flotantes con cajonera
 - Puertas: Puerta interior
 - Características: Barra para consumo de alimentos, Acabados de tablaroca en plafón, Piso vinílico de SPC, Cancelería de aluminio, Protección para ventanas, puerta y condensadora
-- Precio de referencia: $442,368.00 MXN. Confirmación comercial pendiente.
+- Precio de referencia: $ 442,368.00 MXN. Confirmación comercial pendiente.
 - [Sketch](/images/oficinas-modulares/oficina-40ft-tipo-02-sketch.webp) y [ficha](/images/oficinas-modulares/oficina-40ft-tipo-02-ficha.webp) (catálogo de Creativos Espacios, págs. 18 y 19)
 - [Modelo en la página detallada](/soluciones/oficinas/#oficina-40ft-tipo-02) · [Consulta local en CDMX](/oficinas-moviles-cdmx/)
 
@@ -88,7 +88,7 @@ Oficina para equipos de operación con área privada.
 - Escritorios: 12 escritorios flotantes con cajonera
 - Puertas: 2 puertas de aluminio
 - Características: Falso plafón y muros divisorios de tablaroca aislados, Piso vinílico de SPC, 1 barra para consumo de alimentos, Protecciones de herrería para ventanas, puerta y condensador de minisplit
-- Precio de referencia: $431,745.00 MXN. Confirmación comercial pendiente.
+- Precio de referencia: $ 431,745.00 MXN. Confirmación comercial pendiente.
 - [Sketch](/images/oficinas-modulares/oficina-40ft-tipo-03-sketch.webp) y [ficha](/images/oficinas-modulares/oficina-40ft-tipo-03-ficha.webp) (catálogo de Creativos Espacios, págs. 20 y 21)
 - [Modelo en la página detallada](/soluciones/oficinas/#oficina-40ft-tipo-03) · [Consulta local en CDMX](/oficinas-moviles-cdmx/)
 
@@ -107,6 +107,6 @@ Oficina de mayor capacidad con sanitario y operación de equipo completo.
 - Escritorios: 13 escritorios flotantes con cajonera
 - Puertas: 3 puertas de aluminio
 - Características: Falso plafón y muros divisorios de tablaroca aislados, Piso vinílico de SPC, Protecciones de herrería para ventanas, puerta y condensador de minisplit
-- Precio de referencia: $464,786.69 MXN. Confirmación comercial pendiente.
+- Precio de referencia: $ 464,786.69 MXN. Confirmación comercial pendiente.
 - [Sketch](/images/oficinas-modulares/oficina-40ft-tipo-04-sketch.webp) y [ficha](/images/oficinas-modulares/oficina-40ft-tipo-04-ficha.webp) (catálogo de Creativos Espacios, págs. 22 y 23)
 - [Modelo en la página detallada](/soluciones/oficinas/#oficina-40ft-tipo-04) · [Consulta local en CDMX](/oficinas-moviles-cdmx/)

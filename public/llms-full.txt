@@ -43,19 +43,30 @@ El contenedor base es la unidad que se acondiciona. Una oficina terminada incorp
 
 - [Proyectos corporativos a medida](/contenedores-one-trip-para-proyectos-corporativos-cdmx/): integran varios módulos o distribuciones especiales y requieren evaluación propia.
 
-- [Oficina 20 FT tipo 01](/soluciones/oficinas/#oficina-20ft-tipo-01) · 7 personas · 14.62 m² · $261,252.00 MXN de referencia
+- [Oficina 20 FT tipo 01](/soluciones/oficinas/#oficina-20ft-tipo-01) · 7 personas · 14.62 m² · $ 261,252.00 MXN de referencia
 
-- [Oficina 20 FT tipo 02](/soluciones/oficinas/#oficina-20ft-tipo-02) · 5 personas · 12.62 m² · $304,045.00 MXN de referencia
+- [Oficina 20 FT tipo 02](/soluciones/oficinas/#oficina-20ft-tipo-02) · 5 personas · 12.62 m² · $ 304,045.00 MXN de referencia
 
-- [Oficina 40 FT tipo 01](/soluciones/oficinas/#oficina-40ft-tipo-01) · 12 personas · 27.28 m² · $379,855.00 MXN de referencia
+- [Oficina 40 FT tipo 01](/soluciones/oficinas/#oficina-40ft-tipo-01) · 12 personas · 27.28 m² · $ 379,855.00 MXN de referencia
 
-- [Oficina 40 FT tipo 02](/soluciones/oficinas/#oficina-40ft-tipo-02) · 12 personas · 27.28 m² · $442,368.00 MXN de referencia
+- [Oficina 40 FT tipo 02](/soluciones/oficinas/#oficina-40ft-tipo-02) · 12 personas · 27.28 m² · $ 442,368.00 MXN de referencia
 
-- [Oficina 40 FT tipo 03](/soluciones/oficinas/#oficina-40ft-tipo-03) · 13 personas · 27.28 m² · $431,745.00 MXN de referencia
+- [Oficina 40 FT tipo 03](/soluciones/oficinas/#oficina-40ft-tipo-03) · 13 personas · 27.28 m² · $ 431,745.00 MXN de referencia
 
-- [Oficina 40 FT tipo 04](/soluciones/oficinas/#oficina-40ft-tipo-04) · 13 personas · 27.28 m² · $464,786.69 MXN de referencia
+- [Oficina 40 FT tipo 04](/soluciones/oficinas/#oficina-40ft-tipo-04) · 13 personas · 27.28 m² · $ 464,786.69 MXN de referencia
 
 Precio de catálogo de referencia con IVA incluido. Vigencia, alcance final y logística se confirman en la cotización.
+
+### Precios de oficinas terminadas
+
+- Oficina 20 FT tipo 01: $ 261,252.00 MXN (IVA incluido)
+- Oficina 20 FT tipo 02: $ 304,045.00 MXN (IVA incluido)
+- Oficina 40 FT tipo 01: $ 379,855.00 MXN (IVA incluido)
+- Oficina 40 FT tipo 02: $ 442,368.00 MXN (IVA incluido)
+- Oficina 40 FT tipo 03: $ 431,745.00 MXN (IVA incluido)
+- Oficina 40 FT tipo 04: $ 464,786.69 MXN (IVA incluido)
+
+Precio de catálogo de referencia con IVA incluido, actualizado el 2026-11-30. No incluye transporte, maniobras, instalación en sitio, personalización y mobiliario: se cotizan por separado. Son precios de oficina acondicionada, no la tarifa del contenedor sin acondicionar.
 
 ## Productos
 

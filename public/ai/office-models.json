@@ -45,13 +45,20 @@
       "industry:temporary-projects"
     ],
     "price": {
-      "amount": 261252,
-      "currency": "MXN",
       "type": "catalog-reference",
       "status": "review-required",
-      "taxIncluded": true,
-      "lastReviewedAt": "2026-11-30",
       "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente.",
+      "amount": 261252,
+      "currency": "MXN",
+      "taxIncluded": true,
+      "exclusions": [
+        "transporte",
+        "maniobras",
+        "instalación en sitio",
+        "personalización",
+        "mobiliario"
+      ],
+      "lastReviewedAt": "2026-11-30",
       "note": "Precio de catálogo de referencia con IVA incluido. Vigencia, alcance final y logística se confirman en la cotización."
     },
     "images": {
@@ -144,13 +151,20 @@
       "industry:temporary-projects"
     ],
     "price": {
-      "amount": 304045,
-      "currency": "MXN",
       "type": "catalog-reference",
       "status": "review-required",
-      "taxIncluded": true,
-      "lastReviewedAt": "2026-11-30",
       "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente.",
+      "amount": 304045,
+      "currency": "MXN",
+      "taxIncluded": true,
+      "exclusions": [
+        "transporte",
+        "maniobras",
+        "instalación en sitio",
+        "personalización",
+        "mobiliario"
+      ],
+      "lastReviewedAt": "2026-11-30",
       "note": "Precio de catálogo de referencia con IVA incluido. Vigencia, alcance final y logística se confirman en la cotización."
     },
     "images": {
@@ -243,13 +257,20 @@
       "industry:temporary-projects"
     ],
     "price": {
-      "amount": 379855,
-      "currency": "MXN",
       "type": "catalog-reference",
       "status": "review-required",
-      "taxIncluded": true,
-      "lastReviewedAt": "2026-11-30",
       "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente.",
+      "amount": 379855,
+      "currency": "MXN",
+      "taxIncluded": true,
+      "exclusions": [
+        "transporte",
+        "maniobras",
+        "instalación en sitio",
+        "personalización",
+        "mobiliario"
+      ],
+      "lastReviewedAt": "2026-11-30",
       "note": "Precio de catálogo de referencia con IVA incluido. Vigencia, alcance final y logística se confirman en la cotización."
     },
     "images": {
@@ -347,13 +368,20 @@
       "industry:temporary-projects"
     ],
     "price": {
-      "amount": 442368,
-      "currency": "MXN",
       "type": "catalog-reference",
       "status": "review-required",
-      "taxIncluded": true,
-      "lastReviewedAt": "2026-11-30",
       "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente.",
+      "amount": 442368,
+      "currency": "MXN",
+      "taxIncluded": true,
+      "exclusions": [
+        "transporte",
+        "maniobras",
+        "instalación en sitio",
+        "personalización",
+        "mobiliario"
+      ],
+      "lastReviewedAt": "2026-11-30",
       "note": "Precio de catálogo de referencia con IVA incluido. Vigencia, alcance final y logística se confirman en la cotización."
     },
     "images": {
@@ -450,13 +478,20 @@
       "industry:temporary-projects"
     ],
     "price": {
-      "amount": 431745,
-      "currency": "MXN",
       "type": "catalog-reference",
       "status": "review-required",
-      "taxIncluded": true,
-      "lastReviewedAt": "2026-11-30",
       "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente.",
+      "amount": 431745,
+      "currency": "MXN",
+      "taxIncluded": true,
+      "exclusions": [
+        "transporte",
+        "maniobras",
+        "instalación en sitio",
+        "personalización",
+        "mobiliario"
+      ],
+      "lastReviewedAt": "2026-11-30",
       "note": "Precio de catálogo de referencia con IVA incluido. Vigencia, alcance final y logística se confirman en la cotización."
     },
     "images": {
@@ -553,13 +588,20 @@
       "industry:temporary-projects"
     ],
     "price": {
-      "amount": 464786.69,
-      "currency": "MXN",
       "type": "catalog-reference",
       "status": "review-required",
-      "taxIncluded": true,
-      "lastReviewedAt": "2026-11-30",
       "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente.",
+      "amount": 464786.69,
+      "currency": "MXN",
+      "taxIncluded": true,
+      "exclusions": [
+        "transporte",
+        "maniobras",
+        "instalación en sitio",
+        "personalización",
+        "mobiliario"
+      ],
+      "lastReviewedAt": "2026-11-30",
       "note": "Precio de catálogo de referencia con IVA incluido. Vigencia, alcance final y logística se confirman en la cotización."
     },
     "images": {

@@ -144,3 +144,30 @@ for (const [name, indexHtml, evidence] of [
     const r = run(aiFixture(t, indexHtml)); assert.equal(r.status, 1); assert.match(r.stderr, evidence);
   });
 }
+
+// Precios de oficina: el HTML inicial trae los precios con el formato único y un Offer coherente por modelo.
+const officeRecords = [
+  { modelId: 'office-model:20ft-type-01', name: 'Oficina 20 FT tipo 01', amount: 1234.5, currency: 'MXN' },
+  { modelId: 'office-model:40ft-type-04', name: 'Oficina 40 FT tipo 04', amount: 98765.43, currency: 'MXN' },
+];
+function officeFixture(t, { text = '$ 1,234.50 MXN $ 98,765.43 MXN', prices = ['1234.50', '98765.43'] } = {}) {
+  const root = fixture(t);
+  write(root, 'src/knowledge/office-prices.json', JSON.stringify(officeRecords));
+  const anchors = ['oficina-20ft-tipo-01', 'oficina-40ft-tipo-04'];
+  const ld = { '@graph': prices.map((price, i) => ({ '@type': 'Product', offers: { '@type': 'Offer', price, priceCurrency: 'MXN', url: domain + '/soluciones/oficinas/#' + anchors[i] } })) };
+  write(root, 'dist/soluciones/oficinas/index.html',
+    '<html><head><title>Oficinas</title><link rel="canonical" href="' + domain + '/soluciones/oficinas/" />' +
+    '<script type="application/ld+json">' + JSON.stringify(ld) + '</script></head><body><h1>Oficinas</h1><p>' + text + '</p></body></html>');
+  return root;
+}
+test('acepta los precios de oficina con formato único y JSON-LD coherente', t => {
+  const r = run(officeFixture(t)); assert.equal(r.status, 0, r.stderr + r.stdout);
+});
+test('rechaza un precio de oficina con otro formato en el HTML inicial', t => {
+  const r = run(officeFixture(t, { text: '$1,234.50 MXN $ 98,765.43 MXN' })); assert.equal(r.status, 1);
+  assert.match(r.stderr, /Precio de oficina ausente.*\$ 1,234\.50 MXN/);
+});
+test('rechaza un Offer cuya cifra difiere de la fuente única', t => {
+  const r = run(officeFixture(t, { prices: ['1234.50', '98765.44'] })); assert.equal(r.status, 1);
+  assert.match(r.stderr, /Offer con price 98765\.43/);
+});

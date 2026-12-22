@@ -18,11 +18,13 @@ import locations from '../knowledge/locations.json';
 import pricebook from '../knowledge/pricebook.json';
 import inventory from '../knowledge/inventory.json';
 import officeModels from '../knowledge/office-models.json';
+import officePrices from '../knowledge/office-prices.json';
 import { resolveOfficeFaq } from '../lib/officeCatalog.mjs';
+import { withOfficePrices } from '../lib/officePrices.mjs';
 
 import { Organization, Service, Product, Configuration, UseCase, FAQ, Claim, Source, CommercialPolicy, Coverage, Industry, Case, Terminology, CanonicalAnswer, Intent, Location, PriceBookEntry, InventoryEntry, OfficeModel } from '../types/semantic';
 
-const publicOfficeModels = (officeModels as unknown as OfficeModel[])
+const publicOfficeModels = withOfficePrices(officeModels as unknown as OfficeModel[], officePrices)
   .filter(model => model.publicationStatus === 'public');
 
 export const Knowledge = {
