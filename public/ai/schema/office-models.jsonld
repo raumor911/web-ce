@@ -46,6 +46,21 @@
               "name": "Creativos Espacios"
             },
             "category": "Oficina modular reubicable",
+            "offers": {
+              "@type": "Offer",
+              "price": "261252.00",
+              "priceCurrency": "MXN",
+              "url": "https://creativosespacios.mx/soluciones/oficinas/#oficina-20ft-tipo-01",
+              "seller": {
+                "@id": "https://creativosespacios.mx/#organization"
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "price": "261252.00",
+                "priceCurrency": "MXN",
+                "valueAddedTaxIncluded": true
+              }
+            },
             "additionalProperty": [
               {
                 "@type": "PropertyValue",
@@ -129,6 +144,21 @@
               "name": "Creativos Espacios"
             },
             "category": "Oficina modular reubicable",
+            "offers": {
+              "@type": "Offer",
+              "price": "304045.00",
+              "priceCurrency": "MXN",
+              "url": "https://creativosespacios.mx/soluciones/oficinas/#oficina-20ft-tipo-02",
+              "seller": {
+                "@id": "https://creativosespacios.mx/#organization"
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "price": "304045.00",
+                "priceCurrency": "MXN",
+                "valueAddedTaxIncluded": true
+              }
+            },
             "additionalProperty": [
               {
                 "@type": "PropertyValue",
@@ -212,6 +242,21 @@
               "name": "Creativos Espacios"
             },
             "category": "Oficina modular reubicable",
+            "offers": {
+              "@type": "Offer",
+              "price": "379855.00",
+              "priceCurrency": "MXN",
+              "url": "https://creativosespacios.mx/soluciones/oficinas/#oficina-40ft-tipo-01",
+              "seller": {
+                "@id": "https://creativosespacios.mx/#organization"
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "price": "379855.00",
+                "priceCurrency": "MXN",
+                "valueAddedTaxIncluded": true
+              }
+            },
             "additionalProperty": [
               {
                 "@type": "PropertyValue",
@@ -300,6 +345,21 @@
               "name": "Creativos Espacios"
             },
             "category": "Oficina modular reubicable",
+            "offers": {
+              "@type": "Offer",
+              "price": "442368.00",
+              "priceCurrency": "MXN",
+              "url": "https://creativosespacios.mx/soluciones/oficinas/#oficina-40ft-tipo-02",
+              "seller": {
+                "@id": "https://creativosespacios.mx/#organization"
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "price": "442368.00",
+                "priceCurrency": "MXN",
+                "valueAddedTaxIncluded": true
+              }
+            },
             "additionalProperty": [
               {
                 "@type": "PropertyValue",
@@ -408,6 +468,21 @@
               "name": "Creativos Espacios"
             },
             "category": "Oficina modular reubicable",
+            "offers": {
+              "@type": "Offer",
+              "price": "431745.00",
+              "priceCurrency": "MXN",
+              "url": "https://creativosespacios.mx/soluciones/oficinas/#oficina-40ft-tipo-03",
+              "seller": {
+                "@id": "https://creativosespacios.mx/#organization"
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "price": "431745.00",
+                "priceCurrency": "MXN",
+                "valueAddedTaxIncluded": true
+              }
+            },
             "additionalProperty": [
               {
                 "@type": "PropertyValue",
@@ -511,6 +586,21 @@
               "name": "Creativos Espacios"
             },
             "category": "Oficina modular reubicable",
+            "offers": {
+              "@type": "Offer",
+              "price": "464786.69",
+              "priceCurrency": "MXN",
+              "url": "https://creativosespacios.mx/soluciones/oficinas/#oficina-40ft-tipo-04",
+              "seller": {
+                "@id": "https://creativosespacios.mx/#organization"
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "price": "464786.69",
+                "priceCurrency": "MXN",
+                "valueAddedTaxIncluded": true
+              }
+            },
             "additionalProperty": [
               {
                 "@type": "PropertyValue",

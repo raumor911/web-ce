@@ -1,8 +1,8 @@
 {
   "name": "Creativos Espacios Knowledge Graph",
   "version": "2.1.0",
-  "knowledgeFingerprint": "324749deeedea2c52d581b810629736ba5573aa18b7a3161e0cebb0d65f6c18b",
-  "generatedAt": "2026-12-04T23:50:07.047Z",
+  "knowledgeFingerprint": "0d696ba7edfb00ebe02fbd925d8bdc4252b3b3a33851bf20c4ea92726c495193",
+  "generatedAt": "2026-12-22T16:26:02.281Z",
   "nodes": [
     {
       "id": "org:creativos-espacios",
@@ -500,13 +500,20 @@
         "industry:temporary-projects"
       ],
       "price": {
-        "amount": 261252,
-        "currency": "MXN",
         "type": "catalog-reference",
         "status": "review-required",
+        "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente.",
+        "amount": 261252,
+        "currency": "MXN",
         "taxIncluded": true,
-        "lastReviewedAt": "2026-11-30",
-        "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente."
+        "exclusions": [
+          "transporte",
+          "maniobras",
+          "instalación en sitio",
+          "personalización",
+          "mobiliario"
+        ],
+        "lastReviewedAt": "2026-11-30"
       },
       "images": {
         "sketch": "/images/oficinas-modulares/oficina-20ft-tipo-01-sketch.webp",
@@ -599,13 +606,20 @@
         "industry:temporary-projects"
       ],
       "price": {
-        "amount": 304045,
-        "currency": "MXN",
         "type": "catalog-reference",
         "status": "review-required",
+        "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente.",
+        "amount": 304045,
+        "currency": "MXN",
         "taxIncluded": true,
-        "lastReviewedAt": "2026-11-30",
-        "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente."
+        "exclusions": [
+          "transporte",
+          "maniobras",
+          "instalación en sitio",
+          "personalización",
+          "mobiliario"
+        ],
+        "lastReviewedAt": "2026-11-30"
       },
       "images": {
         "sketch": "/images/oficinas-modulares/oficina-20ft-tipo-02-sketch.webp",
@@ -698,13 +712,20 @@
         "industry:temporary-projects"
       ],
       "price": {
-        "amount": 379855,
-        "currency": "MXN",
         "type": "catalog-reference",
         "status": "review-required",
+        "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente.",
+        "amount": 379855,
+        "currency": "MXN",
         "taxIncluded": true,
-        "lastReviewedAt": "2026-11-30",
-        "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente."
+        "exclusions": [
+          "transporte",
+          "maniobras",
+          "instalación en sitio",
+          "personalización",
+          "mobiliario"
+        ],
+        "lastReviewedAt": "2026-11-30"
       },
       "images": {
         "sketch": "/images/oficinas-modulares/oficina-40ft-tipo-01-sketch.webp",
@@ -802,13 +823,20 @@
         "industry:temporary-projects"
       ],
       "price": {
-        "amount": 442368,
-        "currency": "MXN",
         "type": "catalog-reference",
         "status": "review-required",
+        "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente.",
+        "amount": 442368,
+        "currency": "MXN",
         "taxIncluded": true,
-        "lastReviewedAt": "2026-11-30",
-        "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente."
+        "exclusions": [
+          "transporte",
+          "maniobras",
+          "instalación en sitio",
+          "personalización",
+          "mobiliario"
+        ],
+        "lastReviewedAt": "2026-11-30"
       },
       "images": {
         "sketch": "/images/oficinas-modulares/oficina-40ft-tipo-02-sketch.webp",
@@ -905,13 +933,20 @@
         "industry:temporary-projects"
       ],
       "price": {
-        "amount": 431745,
-        "currency": "MXN",
         "type": "catalog-reference",
         "status": "review-required",
+        "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente.",
+        "amount": 431745,
+        "currency": "MXN",
         "taxIncluded": true,
-        "lastReviewedAt": "2026-11-30",
-        "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente."
+        "exclusions": [
+          "transporte",
+          "maniobras",
+          "instalación en sitio",
+          "personalización",
+          "mobiliario"
+        ],
+        "lastReviewedAt": "2026-11-30"
       },
       "images": {
         "sketch": "/images/oficinas-modulares/oficina-40ft-tipo-03-sketch.webp",
@@ -1008,13 +1043,20 @@
         "industry:temporary-projects"
       ],
       "price": {
-        "amount": 464786.69,
-        "currency": "MXN",
         "type": "catalog-reference",
         "status": "review-required",
+        "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente.",
+        "amount": 464786.69,
+        "currency": "MXN",
         "taxIncluded": true,
-        "lastReviewedAt": "2026-11-30",
-        "reviewScope": "Transcripción del catálogo; confirmación comercial pendiente."
+        "exclusions": [
+          "transporte",
+          "maniobras",
+          "instalación en sitio",
+          "personalización",
+          "mobiliario"
+        ],
+        "lastReviewedAt": "2026-11-30"
       },
       "images": {
         "sketch": "/images/oficinas-modulares/oficina-40ft-tipo-04-sketch.webp",

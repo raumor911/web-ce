@@ -4,7 +4,7 @@ import { priceTaxLabel, priceUnitLabel, rentalBillingNote } from './prices.js';
 import { canonicalPath, canonicalUrl, CANONICAL_ORIGIN } from '../../../src/lib/canonicalUrl.mjs';
 import { contactLines } from './contact.js';
 import { OFFICE_PRICE_NOTE } from '../../../src/lib/officeCatalog.mjs';
-import { officeModelSummary, renderOfficeModels } from './offices.js';
+import { officeModelSummary, officePriceLines, renderOfficeModels } from './offices.js';
 
 export function generateMarkdown(knowledge, outDir) {
   const aiDir = path.join(outDir, 'ai');
@@ -213,6 +213,9 @@ export function generateMarkdown(knowledge, outDir) {
     
     pricesMd += `\n**Condición de cobro en renta:** ${rentalBillingNote(knowledge)}\n`;
     pricesMd += `\n*Nota: Los precios son referenciales y pueden variar según disponibilidad y ubicación.*\n`;
+    if (knowledge['office-models'].length) {
+      pricesMd += `\n## Oficinas terminadas (MXN)\n\n${officePriceLines(knowledge['office-models']).join('\n')}\n\nDetalle por modelo: [/ai/office-models.md](/ai/office-models.md)\n`;
+    }
     fs.writeFileSync(path.join(aiDir, 'pricebook.md'), pricesMd);
   }
 }

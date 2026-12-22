@@ -1,0 +1,98 @@
+[
+  {
+    "id": "office-price:20ft-type-01",
+    "modelId": "office-model:20ft-type-01",
+    "name": "Oficina 20 FT tipo 01",
+    "amount": 261252,
+    "currency": "MXN",
+    "taxIncluded": true,
+    "exclusions": [
+      "transporte",
+      "maniobras",
+      "instalación en sitio",
+      "personalización",
+      "mobiliario"
+    ],
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "office-price:20ft-type-02",
+    "modelId": "office-model:20ft-type-02",
+    "name": "Oficina 20 FT tipo 02",
+    "amount": 304045,
+    "currency": "MXN",
+    "taxIncluded": true,
+    "exclusions": [
+      "transporte",
+      "maniobras",
+      "instalación en sitio",
+      "personalización",
+      "mobiliario"
+    ],
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "office-price:40ft-type-01",
+    "modelId": "office-model:40ft-type-01",
+    "name": "Oficina 40 FT tipo 01",
+    "amount": 379855,
+    "currency": "MXN",
+    "taxIncluded": true,
+    "exclusions": [
+      "transporte",
+      "maniobras",
+      "instalación en sitio",
+      "personalización",
+      "mobiliario"
+    ],
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "office-price:40ft-type-02",
+    "modelId": "office-model:40ft-type-02",
+    "name": "Oficina 40 FT tipo 02",
+    "amount": 442368,
+    "currency": "MXN",
+    "taxIncluded": true,
+    "exclusions": [
+      "transporte",
+      "maniobras",
+      "instalación en sitio",
+      "personalización",
+      "mobiliario"
+    ],
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "office-price:40ft-type-03",
+    "modelId": "office-model:40ft-type-03",
+    "name": "Oficina 40 FT tipo 03",
+    "amount": 431745,
+    "currency": "MXN",
+    "taxIncluded": true,
+    "exclusions": [
+      "transporte",
+      "maniobras",
+      "instalación en sitio",
+      "personalización",
+      "mobiliario"
+    ],
+    "updatedAt": "2026-11-30"
+  },
+  {
+    "id": "office-price:40ft-type-04",
+    "modelId": "office-model:40ft-type-04",
+    "name": "Oficina 40 FT tipo 04",
+    "amount": 464786.69,
+    "currency": "MXN",
+    "taxIncluded": true,
+    "exclusions": [
+      "transporte",
+      "maniobras",
+      "instalación en sitio",
+      "personalización",
+      "mobiliario"
+    ],
+    "updatedAt": "2026-11-30"
+  }
+]

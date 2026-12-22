@@ -3,6 +3,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { generateKnowledgeFingerprint } from './fingerprint.js';
 import { OFFICE_SERVICE_ID } from '../../src/lib/officeCatalog.mjs';
+import { officePriceErrors, withOfficePrices } from '../../src/lib/officePrices.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -268,7 +269,10 @@ function validateKnowledge() {
 
   const officeService = data.services?.find(service => service.id === OFFICE_SERVICE_ID);
   const officeIntent = data.intents?.find(intent => intent.id === 'intent:need-mobile-office');
-  const officeModels = data['office-models'] ?? [];
+  const rawOfficeModels = data['office-models'] ?? [];
+  const priceErrors = officePriceErrors(data['office-prices'], rawOfficeModels);
+  priceErrors.forEach(reportError);
+  const officeModels = priceErrors.length ? rawOfficeModels : withOfficePrices(rawOfficeModels, data['office-prices']);
   const anchors = new Set();
   for (const model of officeModels) {
     if (!/^office-model:(20|40)ft-type-0[1-4]$/.test(model.id) ||

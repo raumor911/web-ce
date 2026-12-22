@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { canonicalUrl } from '../src/lib/canonicalUrl.mjs';
+import { formatOfficePrice, officePriceNumber } from '../src/lib/officePrices.mjs';
 
 const argv = process.argv.slice(2);
 const root = path.resolve(argv.find(v => !v.startsWith('--')) || process.cwd());
@@ -161,6 +162,38 @@ if (fs.existsSync(path.join(root, 'public/ai'))) {
       const target = path.resolve(dist, '.' + href.split(/[?#]/)[0] + (href.endsWith('/') ? 'index.html' : ''));
       if (!href.startsWith('/') || !target.startsWith(dist + path.sep) || !exists(target)) report('enlace sin destino en dist: ' + href);
     }
+  }
+}
+// Precios de oficina: el HTML inicial (sin JavaScript) debe traer los 6 con el formato único y un Offer coherente en el JSON-LD.
+const officePricesPath = path.join(root, 'src/knowledge/office-prices.json');
+if (exists(officePricesPath)) {
+  const officeHtmlPath = path.join(dist, 'soluciones/oficinas/index.html');
+  if (!exists(officeHtmlPath)) problems.push('Falta dist/soluciones/oficinas/index.html para comprobar los precios de oficina');
+  else {
+    const officePrices = JSON.parse(read(officePricesPath));
+    const officeHtml = read(officeHtmlPath);
+    const officeText = visibleText(officeHtml);
+    const offers = [];
+    for (const m of officeHtml.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+      try {
+        const walk = node => {
+          if (Array.isArray(node)) node.forEach(walk);
+          else if (node && typeof node === 'object') {
+            if (node['@type'] === 'Offer') offers.push(node);
+            Object.values(node).forEach(walk);
+          }
+        };
+        walk(JSON.parse(m[1]));
+      } catch { problems.push('JSON-LD inválido en /soluciones/oficinas/'); }
+    }
+    for (const record of officePrices) {
+      const label = formatOfficePrice(record);
+      if (!officeText.includes(label)) problems.push('Precio de oficina ausente en el HTML inicial de /soluciones/oficinas/: ' + record.name + ' ' + label);
+      const number = officePriceNumber(record);
+      const matching = offers.filter(offer => offer.price === number && offer.priceCurrency === record.currency && offer.url?.endsWith('#' + record.modelId.replace('office-model:', 'oficina-').replace('-type-', '-tipo-')));
+      if (matching.length !== 1) problems.push('El JSON-LD de /soluciones/oficinas/ debe traer un Offer con price ' + number + ' para ' + record.name);
+    }
+    if (offers.length !== officePrices.length) problems.push('El JSON-LD de /soluciones/oficinas/ trae ' + offers.length + ' Offer y se esperaban ' + officePrices.length);
   }
 }
 const failed = results.filter(r => r.status !== 'OK');

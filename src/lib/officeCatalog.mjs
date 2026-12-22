@@ -1,17 +1,12 @@
 import { canonicalPath, canonicalUrl } from './canonicalUrl.mjs';
+import { formatOfficePrice, officeOffer } from './officePrices.mjs';
+
+export { formatOfficePrice };
 
 export const OFFICE_SERVICE_ID = 'service:relocatable-offices';
 export const OFFICE_PRICE_NOTE = 'Precio de catálogo de referencia con IVA incluido. Vigencia, alcance final y logística se confirman en la cotización.';
 
 export const officeModelPath = model => canonicalPath(model.canonicalPath) + '#' + model.anchor;
-
-export function formatOfficePrice({ amount, currency }) {
-  const amountLabel = new Intl.NumberFormat('es-MX', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  }).format(amount);
-  return '$' + amountLabel + ' ' + currency;
-}
 
 export function resolveOfficeFaq(faq, models) {
   let answer;
@@ -87,6 +82,7 @@ export function officeModelListSchema(service, models, brand) {
           image: [origin + model.images.sketch, origin + model.images.sheet],
           brand: { '@type': 'Brand', name: brand },
           category: 'Oficina modular reubicable',
+          offers: officeOffer(model, { url, sellerId: canonicalUrl('/') + '#organization' }),
           additionalProperty: properties.filter(([, value]) => value !== null).map(([name, value, unitText]) => ({
             '@type': 'PropertyValue', name, value, ...(unitText ? { unitText } : {}),
           })),

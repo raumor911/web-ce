@@ -41,7 +41,7 @@ export function validateArtifacts(tmpDir) {
   if (models.length !== 6 || !modelList || modelList.itemListElement.length !== models.length ||
       !models.every((model, i) => model.canonicalPath.endsWith('/#' + model.anchor) &&
         model.localIntentPath.endsWith('/') && modelList.itemListElement[i].item.url.endsWith(model.canonicalPath)) ||
-      /"Offer"|"offers"|"availability"|"priceValidUntil"/.test(JSON.stringify(schema))) {
+      /"availability"|"priceValidUntil"|"aggregateRating"|"review"/.test(JSON.stringify(schema))) {
     throw new Error('Office schema or canonical routes do not match the public office catalog');
   }
   

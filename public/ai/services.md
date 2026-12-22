@@ -20,12 +20,12 @@ Arrendamiento de contenedores usados de 20 y 40 pies para almacenamiento o proye
 Oficinas acondicionadas sobre contenedores marítimos de 20 y 40 pies para obra, logística, industria y proyectos temporales. Creativos Espacios atiende solicitudes de venta y renta; condiciones, disponibilidad, acondicionamiento final y logística se confirman al cotizar.
 
 ### Modelos de oficina terminada
-- [Oficina 20 FT tipo 01](/soluciones/oficinas/#oficina-20ft-tipo-01) · 7 personas · 14.62 m² · $261,252.00 MXN de referencia
-- [Oficina 20 FT tipo 02](/soluciones/oficinas/#oficina-20ft-tipo-02) · 5 personas · 12.62 m² · $304,045.00 MXN de referencia
-- [Oficina 40 FT tipo 01](/soluciones/oficinas/#oficina-40ft-tipo-01) · 12 personas · 27.28 m² · $379,855.00 MXN de referencia
-- [Oficina 40 FT tipo 02](/soluciones/oficinas/#oficina-40ft-tipo-02) · 12 personas · 27.28 m² · $442,368.00 MXN de referencia
-- [Oficina 40 FT tipo 03](/soluciones/oficinas/#oficina-40ft-tipo-03) · 13 personas · 27.28 m² · $431,745.00 MXN de referencia
-- [Oficina 40 FT tipo 04](/soluciones/oficinas/#oficina-40ft-tipo-04) · 13 personas · 27.28 m² · $464,786.69 MXN de referencia
+- [Oficina 20 FT tipo 01](/soluciones/oficinas/#oficina-20ft-tipo-01) · 7 personas · 14.62 m² · $ 261,252.00 MXN de referencia
+- [Oficina 20 FT tipo 02](/soluciones/oficinas/#oficina-20ft-tipo-02) · 5 personas · 12.62 m² · $ 304,045.00 MXN de referencia
+- [Oficina 40 FT tipo 01](/soluciones/oficinas/#oficina-40ft-tipo-01) · 12 personas · 27.28 m² · $ 379,855.00 MXN de referencia
+- [Oficina 40 FT tipo 02](/soluciones/oficinas/#oficina-40ft-tipo-02) · 12 personas · 27.28 m² · $ 442,368.00 MXN de referencia
+- [Oficina 40 FT tipo 03](/soluciones/oficinas/#oficina-40ft-tipo-03) · 13 personas · 27.28 m² · $ 431,745.00 MXN de referencia
+- [Oficina 40 FT tipo 04](/soluciones/oficinas/#oficina-40ft-tipo-04) · 13 personas · 27.28 m² · $ 464,786.69 MXN de referencia
 
 Precio de catálogo de referencia con IVA incluido. Vigencia, alcance final y logística se confirman en la cotización.
 
